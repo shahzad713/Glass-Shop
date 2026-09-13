@@ -40,7 +40,7 @@ export function Component() {
             </h2>
             <p className="mt-2">
               When you submit the contact form, we collect the name, phone
-              number, email address and message you provide. We use this only to
+              number, optional email, service, area and message you provide. We use this only to
               respond to your enquiry and prepare a quotation.
             </p>
           </div>

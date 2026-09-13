@@ -2,7 +2,6 @@ import { business, SITE_URL } from "@/config";
 
 /** Build JSON-LD structured data objects from centralized business data. */
 
-const ORG_ID = `${SITE_URL}/#organization`;
 const LOCALBUSINESS_ID = `${SITE_URL}/#localbusiness`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 
@@ -27,34 +26,16 @@ function postalAddress() {
 export function localBusinessSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": "GlassAndMirrorShop",
+    "@type": "HomeAndConstructionBusiness",
     "@id": LOCALBUSINESS_ID,
     name: business.name,
+    logo: `${SITE_URL}/android-chrome-512x512.png`,
     image: `${SITE_URL}/home-page.jpg`,
     url: SITE_URL,
     telephone: business.phone.tel,
     email: business.email,
     address: postalAddress(),
     areaServed: { "@type": "City", name: "Lahore" },
-    ...(business.social.facebook
-      ? { sameAs: [business.social.facebook] }
-      : {}),
-  };
-}
-
-/** Organization — brand identity. */
-export function organizationSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": ORG_ID,
-    name: business.name,
-    legalName: business.legalName,
-    url: SITE_URL,
-    logo: `${SITE_URL}/android-chrome-512x512.png`,
-    email: business.email,
-    telephone: business.phone.tel,
-    address: postalAddress(),
     ...(business.social.facebook
       ? { sameAs: [business.social.facebook] }
       : {}),
@@ -69,7 +50,7 @@ export function websiteSchema() {
     "@id": WEBSITE_ID,
     url: SITE_URL,
     name: business.name,
-    publisher: { "@id": ORG_ID },
+    publisher: { "@id": LOCALBUSINESS_ID },
     inLanguage: "en",
   };
 }

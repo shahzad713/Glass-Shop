@@ -27,10 +27,9 @@ export function Hero() {
             Glass &amp; Aluminium Work in {primaryCity}
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/85">
-            Labbyak Glass &amp; Aluminium supplies and installs aluminium
-            windows and doors, glass shop fronts, UPVC windows, office
-            partitions, glass railings and glass repair across {primaryCity} —
-            measured on site and fitted by our own team.
+            Labbyak Glass &amp; Aluminium installs and repairs glass, aluminium
+            and UPVC windows, doors and partitions. Based in Bahria Town, serving
+            nearby societies and greater {primaryCity}.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <WhatsAppButton size="lg" />
@@ -41,10 +40,10 @@ export function Hero() {
               Call {business.phone.display}
             </CallButton>
             <Link
-              to="/projects"
+              to="/contact"
               className="inline-flex items-center justify-center rounded-full border border-white/30 px-7 py-4 text-base font-semibold text-white transition-colors hover:bg-white/10"
             >
-              View Projects
+              Get a Quote
             </Link>
           </div>
         </div>

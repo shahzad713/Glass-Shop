@@ -321,9 +321,9 @@ export const services: ServiceItem[] = [
   // Repair
   {
     id: "r1",
-    title: "Emergency Glass Repair",
+    title: "Glass Repair & Replacement",
     category: "Repair & Maintenance",
-    description: "24/7 replacement of broken windows and doors.",
+    description: "Broken window and door glass replacement. Call to confirm availability.",
     imageUrl: "/images/repair-maintenance/glass-polishing.png",
     icon: Wrench,
   },
@@ -457,7 +457,7 @@ export const projects: ProjectItem[] = [
     location: "Bahria Town, Lahore",
     description: "Acoustic glass paneling for studios.",
     fullDescription:
-      "High-performance acoustic glazing to ensure complete sound isolation for recording studios.",
+      "Acoustic glazing installed to reduce sound transmission for recording studios.",
     client: "ARY Network",
     date: "June 2023",
     servicesUsed: ["Acoustic Glass", "Aluminium Partitions"],
@@ -566,7 +566,7 @@ export const team: TeamMember[] = [
     id: "t1",
     name: "Asif Munir",
     role: "CEO & Founder",
-    bio: "20 years of leadership in Pakistan’s glass and aluminium industry. Expert in large-scale commercial facades.",
+    bio: "Coordinates glass and aluminium projects, including commercial facade work.",
     imageUrl: "/images/team/asif-munir.png",
   },
   {
@@ -580,7 +580,7 @@ export const team: TeamMember[] = [
     id: "t3",
     name: "Abrar Hussain",
     role: "Head of Fabrication",
-    bio: "Master craftsman in aluminium and steel joinery with 15 years of hands-on experience.",
+    bio: "Works on aluminium and steel joinery, fabrication and fitting.",
     imageUrl: "/images/team/abrar-hussain.png",
   },
   {

@@ -1,9 +1,10 @@
 import { WhatsAppButton, CallButton } from "./Buttons";
 import { business } from "@/config";
+import { Link } from "react-router-dom";
 
 /** Strong final call-to-action band. Reused across pages. */
 export function CTASection({
-  heading = "Get a Free Quotation",
+  heading = "Get a Quotation",
   subtext = "Call or WhatsApp us with your requirement and location. We measure on site and send you a clear quotation.",
   service,
   area,
@@ -30,6 +31,7 @@ export function CTASection({
           >
             Call {business.phone.display}
           </CallButton>
+          <Link to="/contact" className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/40 px-7 py-4 font-semibold text-white hover:bg-white/10">Request a quote online</Link>
         </div>
       </div>
     </section>

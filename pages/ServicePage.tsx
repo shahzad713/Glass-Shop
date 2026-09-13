@@ -7,9 +7,10 @@ import { OptimizedImage } from "../components/ui/OptimizedImage";
 import { FAQAccordion } from "../components/ui/FAQAccordion";
 import { CTASection } from "../components/ui/CTASection";
 import { WhatsAppButton, CallButton } from "../components/ui/Buttons";
+import { ProjectCard } from "../components/ui/ProjectCard";
 import { GoogleRatingBadge } from "../components/ui/GoogleRatingBadge";
 import { Reveal } from "../components/Reveal";
-import { getServicePage, business, primaryCity } from "@/config";
+import { getServicePage, business, primaryCity, projects } from "@/config";
 import {
   serviceSchema,
   breadcrumbSchema,
@@ -30,6 +31,7 @@ export function Component() {
   if (!page) return <NotFoundView />;
 
   const path = `/${page.slug}`;
+  const relatedProjects = projects.filter((project) => project.servicesUsed?.some((label) => page.projectServices.includes(label))).slice(0, 3);
   const crumbs = [
     { name: "Home", path: "/" },
     { name: "Services", path: "/services" },
@@ -81,6 +83,7 @@ export function Component() {
             <CallButton size="lg" className="bg-white text-graphite-900 hover:bg-graphite-100">
               Call {business.phone.display}
             </CallButton>
+            <Link to={`/contact?service=${page.slug}`} className="inline-flex items-center justify-center rounded-full border border-white/40 px-7 py-4 font-semibold text-white hover:bg-white/10">Get a Quote</Link>
           </div>
           <GoogleRatingBadge variant="light" className="mt-8" />
         </div>
@@ -124,6 +127,21 @@ export function Component() {
           </aside>
         </div>
       </section>
+
+      <section className="bg-surface py-12">
+        <div className="mx-auto max-w-7xl px-6">
+          <h2 className="text-2xl font-bold text-graphite-900">Based in Bahria Town, serving Lahore</h2>
+          <p className="mt-3 max-w-2xl leading-relaxed text-graphite-600">Our base is {business.address.street}, Lahore. We work in Bahria Town, Bahria Orchard and the Lahore societies listed in our <Link to="/#service-areas" className="font-medium underline">service coverage</Link>. Send your area and requirement so we can confirm a site visit and measurement.</p>
+          <p className="mt-3 max-w-2xl leading-relaxed text-graphite-600">After measurement, we provide a written quotation for materials and fitting. Fabrication and installation follow the agreed specification, with a final check of the finished work.</p>
+        </div>
+      </section>
+
+      {relatedProjects.length > 0 && <section className="bg-white py-12">
+        <div className="mx-auto max-w-7xl px-6">
+          <h2 className="mb-8 text-2xl font-bold text-graphite-900">Related project work</h2>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">{relatedProjects.map((project) => <ProjectCard key={project.id} project={project} />)}</div>
+        </div>
+      </section>}
 
       {/* FAQs */}
       {page.faqs.length > 0 && (

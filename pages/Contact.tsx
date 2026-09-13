@@ -1,9 +1,10 @@
 import { useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { MapPin, Phone, Mail, MessageCircle, Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { Seo } from "../components/Seo";
 import { Breadcrumbs } from "../components/ui/Breadcrumbs";
 import { WhatsAppButton, CallButton } from "../components/ui/Buttons";
-import { business, whatsappLink } from "@/config";
+import { business, whatsappLink, servicePages } from "@/config";
 import { breadcrumbSchema, localBusinessSchema } from "../components/schema";
 
 const crumbs = [
@@ -14,11 +15,14 @@ const crumbs = [
 type Status = "idle" | "submitting" | "success" | "error";
 
 export function Component() {
+  const [searchParams] = useSearchParams();
+  const selectedService = servicePages.find((page) => page.slug === searchParams.get("service"));
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string>("");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (status === "submitting") return;
     setStatus("submitting");
     setError("");
 
@@ -30,10 +34,11 @@ export function Component() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
+        signal: AbortSignal.timeout(20000),
       });
 
-      if (!res.ok) {
-        const body = await res.json().catch(() => ({}));
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || body.ok !== true) {
         throw new Error(body.error || "Something went wrong. Please try again.");
       }
 
@@ -41,7 +46,7 @@ export function Component() {
       form.reset();
     } catch (err) {
       setStatus("error");
-      setError(err instanceof Error ? err.message : "Something went wrong.");
+      setError(err instanceof Error && err.name !== "TimeoutError" ? err.message : "The request timed out. Please call or WhatsApp us.");
     }
   }
 
@@ -127,7 +132,7 @@ export function Component() {
           </div>
 
           {/* Form */}
-          <div className="rounded-2xl border border-graphite-100 bg-white p-6 shadow-card md:p-8">
+          <div id="quote-form" className="scroll-mt-28 rounded-2xl border border-graphite-100 bg-white p-6 shadow-card md:p-8" aria-live="polite">
             {status === "success" ? (
               <div className="flex flex-col items-center py-12 text-center">
                 <CheckCircle2 className="h-14 w-14 text-green-600" aria-hidden="true" />
@@ -147,7 +152,7 @@ export function Component() {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+              <form method="post" action="/api/contact" onSubmit={handleSubmit} className="space-y-5" aria-busy={status === "submitting"}>
                 <h2 className="text-lg font-bold text-graphite-900">
                   Request a quotation
                 </h2>
@@ -163,6 +168,14 @@ export function Component() {
                   <Field label="Phone number" name="phone" type="tel" required autoComplete="tel" />
                 </div>
                 <Field label="Email (optional)" name="email" type="email" autoComplete="email" />
+                <div>
+                  <label htmlFor="service" className="mb-1.5 block text-sm font-medium text-graphite-700">Service</label>
+                  <select id="service" name="service" key={selectedService?.slug ?? "general"} defaultValue={selectedService?.whatsappService ?? ""} className="w-full rounded-xl border border-graphite-200 bg-surface px-4 py-3 text-graphite-900">
+                    <option value="">Choose a service (optional)</option>
+                    {servicePages.map((page) => <option key={page.slug} value={page.whatsappService}>{page.h1.replace(" in Lahore", "")}</option>)}
+                    <option value="Other glass or aluminium work">Other glass or aluminium work</option>
+                  </select>
+                </div>
                 <Field label="Area / location in Lahore" name="area" placeholder="e.g. Bahria Town, DHA" />
 
                 <div>
@@ -173,6 +186,7 @@ export function Component() {
                     id="message"
                     name="message"
                     required
+                    maxLength={3000}
                     rows={5}
                     placeholder="Tell us what you need — e.g. aluminium windows for 3 rooms, a glass shop front, shower cabin…"
                     className="w-full rounded-xl border border-graphite-200 bg-surface px-4 py-3 text-graphite-900 outline-none transition-colors placeholder:text-graphite-400 focus:border-glass-400 focus:ring-2 focus:ring-glass-100"
@@ -206,6 +220,8 @@ export function Component() {
                 <p className="text-center text-xs text-graphite-400">
                   Prefer to talk now? Call or WhatsApp {business.phone.display}.
                 </p>
+                <p className="text-center text-xs text-graphite-600">We use your details to respond to your enquiry. <Link to="/privacy-policy" className="underline">Privacy policy</Link></p>
+                <noscript><p>Please call or use the WhatsApp link above to request a quotation when JavaScript is unavailable.</p></noscript>
               </form>
             )}
           </div>
@@ -242,6 +258,7 @@ function Field({
         required={required}
         placeholder={placeholder}
         autoComplete={autoComplete}
+        maxLength={name === "phone" ? 40 : name === "name" ? 100 : 120}
         className="w-full rounded-xl border border-graphite-200 bg-surface px-4 py-3 text-graphite-900 outline-none transition-colors placeholder:text-graphite-400 focus:border-glass-400 focus:ring-2 focus:ring-glass-100"
       />
     </div>

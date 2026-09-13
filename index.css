@@ -20,6 +20,9 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+  main [id] {
+    scroll-margin-top: 6rem;
+  }
   /* Visible keyboard focus everywhere */
   :focus-visible {
     outline: 2px solid theme("colors.glass.500");
@@ -46,5 +49,21 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Keep page content and menu links clear of phone safe areas. */
+.mobile-action-clearance {
+  padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+}
+.mobile-contact-actions {
+  padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+}
+.mobile-menu-content {
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 1280px) {
+  .mobile-action-clearance {
+    padding-bottom: 0;
   }
 }

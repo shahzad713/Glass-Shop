@@ -28,6 +28,7 @@ export const routes: RouteRecord[] = [
       { path: "team", lazy: () => import("./pages/TeamPage") },
       { path: "contact", lazy: () => import("./pages/Contact") },
       { path: "privacy-policy", lazy: () => import("./pages/PrivacyPolicy") },
+      { path: "404", lazy: () => import("./pages/NotFound") },
       // High-intent service-area pages — one template, many slugs.
       {
         path: ":serviceSlug",

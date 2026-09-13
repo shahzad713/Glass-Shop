@@ -18,7 +18,7 @@ export const business = {
 
   tagline: "Glass & Aluminium Work in Lahore",
   description:
-    "Labbyak Glass & Aluminium provides aluminium windows and doors, glass shop fronts, UPVC windows, partitions, railings and glass repair across Lahore.",
+    "Glass, aluminium and UPVC installation and repair in Bahria Town and across Lahore. Contact Labbyak Glass & Aluminium for a site measurement and quotation.",
 
   /** Primary contact number (local + international format). */
   phone: {

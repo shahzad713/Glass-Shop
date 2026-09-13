@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, X, Phone, ChevronDown } from "lucide-react";
 import { mainNav, servicePages, telLink, business } from "@/config";
@@ -10,6 +10,9 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const location = useLocation();
+  const mobileToggleRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const servicesLinkRef = useRef<HTMLAnchorElement>(null);
   const isHome = location.pathname === "/";
   // Solid header everywhere except the top of the home page (transparent hero).
   const solid = scrolled || !isHome || mobileOpen;
@@ -21,11 +24,63 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close menus on route change
+  // Close menus even when navigating to a different section of the same page.
   useEffect(() => {
+    const moveFocus = mobileMenuRef.current?.contains(document.activeElement);
     setMobileOpen(false);
     setServicesOpen(false);
-  }, [location.pathname]);
+    if (moveFocus) {
+      const frame = window.requestAnimationFrame(() => {
+        document.getElementById("main")?.focus({ preventScroll: true });
+      });
+      return () => window.cancelAnimationFrame(frame);
+    }
+  }, [location.key]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const content = document.getElementById("page-content");
+    const previousInert = content?.inert ?? false;
+    const previousOverflow = document.body.style.overflow;
+    if (content) content.inert = true;
+    document.body.style.overflow = "hidden";
+    mobileMenuRef.current?.querySelector<HTMLAnchorElement>("a")?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        mobileToggleRef.current?.focus();
+        setMobileOpen(false);
+      }
+      if (event.key !== "Tab") return;
+      const links = Array.from(mobileMenuRef.current?.querySelectorAll<HTMLAnchorElement>("a[href]") ?? []);
+      const first = mobileToggleRef.current;
+      const last = links.at(-1);
+      if (event.shiftKey && document.activeElement === first && last) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last && first) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    const desktop = window.matchMedia("(min-width: 1280px)");
+    const onDesktop = () => {
+      if (desktop.matches) {
+        setMobileOpen(false);
+        window.requestAnimationFrame(() => document.getElementById("main")?.focus({ preventScroll: true }));
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    desktop.addEventListener("change", onDesktop);
+    return () => {
+      if (content) content.inert = previousInert;
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+      desktop.removeEventListener("change", onDesktop);
+    };
+  }, [mobileOpen]);
 
   return (
     <>
@@ -45,10 +100,10 @@ export function Header() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-6 md:py-4">
           <Link
             to="/"
-            className={`flex items-center gap-2.5 text-lg md:text-xl font-bold tracking-tight ${
+            className={`flex min-w-0 items-center gap-2 text-sm leading-tight sm:gap-2.5 sm:text-lg xl:text-xl font-bold tracking-tight ${
               solid ? "text-graphite-900" : "text-white"
             }`}
-            aria-label="Labbyak Glass & Aluminium — home"
+            aria-label={`${business.name} — home`}
           >
             <img
               src="/brand/labbyak-logo-mark.svg"
@@ -58,12 +113,12 @@ export function Header() {
               className="h-9 w-9 shrink-0"
             />
             <span>
-              Labbyak Glass<span className="text-glass-600"> &amp; Aluminium</span>
+              {business.shortName}<span className="block text-glass-600 sm:inline"> &amp; Aluminium</span>
             </span>
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-6 lg:gap-7" aria-label="Primary">
+          <nav className="hidden xl:flex items-center gap-5" aria-label="Primary">
             {mainNav.map((item) =>
               item.href === "/services" ? (
                 <div
@@ -71,20 +126,32 @@ export function Header() {
                   className="relative"
                   onMouseEnter={() => setServicesOpen(true)}
                   onMouseLeave={() => setServicesOpen(false)}
+                  onFocus={() => setServicesOpen(true)}
+                  onBlur={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setServicesOpen(false);
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape") {
+                      event.preventDefault();
+                      servicesLinkRef.current?.focus();
+                      setServicesOpen(false);
+                    }
+                  }}
                 >
                   <Link
                     to="/services"
+                    ref={servicesLinkRef}
                     className={`flex items-center gap-1 text-sm font-medium transition-colors hover:text-glass-600 ${
                       solid ? "text-graphite-600" : "text-white/90"
                     }`}
-                    aria-haspopup="true"
+                    aria-controls="desktop-services"
                     aria-expanded={servicesOpen}
                   >
                     Services
                     <ChevronDown className="w-4 h-4" aria-hidden="true" />
                   </Link>
                   {servicesOpen && (
-                    <div className="absolute left-1/2 top-full -translate-x-1/2 pt-3">
+                    <div id="desktop-services" className="absolute left-1/2 top-full -translate-x-1/2 pt-3">
                       <div className="grid w-[30rem] grid-cols-2 gap-1 rounded-xl border border-graphite-200 bg-white p-2 shadow-elevated">
                         {servicePages.map((sp) => (
                           <Link
@@ -130,13 +197,15 @@ export function Header() {
           </nav>
 
           {/* Mobile actions */}
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex shrink-0 items-center gap-2 xl:hidden">
             <button
               type="button"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
+              aria-controls="mobile-navigation"
+              ref={mobileToggleRef}
               onClick={() => setMobileOpen((v) => !v)}
-              className="p-2"
+              className="rounded-lg p-2"
             >
               {mobileOpen ? (
                 <X className="w-7 h-7 text-graphite-900" />
@@ -149,12 +218,12 @@ export function Header() {
       </header>
 
       {/* Mobile menu */}
-      <div
-        className={`fixed inset-0 z-40 bg-white transition-transform duration-300 md:hidden ${
-          mobileOpen ? "translate-x-0" : "translate-x-full pointer-events-none"
-        }`}
+      {mobileOpen && <div
+        id="mobile-navigation"
+        ref={mobileMenuRef}
+        className="fixed inset-0 z-40 bg-white xl:hidden"
       >
-        <div className="flex h-full flex-col overflow-y-auto px-6 pb-24 pt-20">
+        <div className="mobile-menu-content flex h-full flex-col overflow-y-auto overscroll-contain px-6 pt-24">
           <nav className="flex flex-col" aria-label="Mobile">
             {mainNav.map((item) => (
               <NavLink
@@ -176,7 +245,7 @@ export function Header() {
             </WhatsAppButton>
           </div>
         </div>
-      </div>
+      </div>}
     </>
   );
 }

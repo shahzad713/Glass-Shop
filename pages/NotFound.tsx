@@ -4,6 +4,8 @@ import { Seo } from "../components/Seo";
 /** Shared 404 body, reused by the catch-all route and unknown service slugs. */
 export function NotFoundView() {
   return (
+    <>
+      <Seo title="Page not found" description="The page you are looking for does not exist or may have moved." path="/404" noindex />
     <section className="flex min-h-[70vh] items-center justify-center bg-surface px-6 py-24">
       <div className="text-center">
         <p className="text-6xl font-bold text-glass-600">404</p>
@@ -29,19 +31,10 @@ export function NotFoundView() {
         </div>
       </div>
     </section>
+    </>
   );
 }
 
 export function Component() {
-  return (
-    <>
-      <Seo
-        title="Page not found"
-        description="The page you are looking for doesn’t exist or may have moved."
-        path="/404"
-        noindex
-      />
-      <NotFoundView />
-    </>
-  );
+  return <NotFoundView />;
 }

@@ -11,7 +11,7 @@ aluminium business in Tauheed Block, Bahria Town, Lahore.
 
 ## Run locally
 
-**Prerequisites:** Node.js 18+
+**Prerequisites:** Node.js 24 (used for the build and native TypeScript contact tests).
 
 ```bash
 npm install
@@ -26,6 +26,8 @@ npm run dev
 | `npm run build` | Generate sitemap, then static prerender build |
 | `npm run preview` | Serve the built site |
 | `npm run typecheck` | `tsc --noEmit` |
+| `npm run audit:seo` | Validate built HTML, links, images, metadata, schema and sitemap; CSV to stdout |
+| `npm run test:contact` | Offline contact API regression tests; no email sent |
 
 ## Configuration
 
@@ -46,12 +48,21 @@ under **Project Settings → Environment Variables**.
 
 - `RESEND_API_KEY` — **server-side only**, no `VITE_` prefix (contact email).
 - `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` — contact-form addresses.
-- `VITE_SITE_URL` — public canonical origin (safe to expose).
+Canonical production origin is configured in `config/site.ts`; `VITE_SITE_URL` is not read by the app.
 
 **Never commit real secrets.** Server secrets must not use the `VITE_` prefix
 (that bundles them into the browser). See `OWNER_ACTIONS.md`.
 
-## Documentation
+## Current SEO reports (local workspace)
+
+These internal reports stay local and are excluded from the public repository.
+
+- `SEO-AUDIT.md` - findings, live observations and official sources
+- `SEO-KEYWORD-MAP.md` - existing-page search intents
+- `SEO-IMPLEMENTATION-REPORT.md` - changes and validation
+- `SEARCH-CONSOLE-ACTION-PLAN.md` - decisions for all 13 excluded URLs
+
+## Earlier documentation
 
 - `FINAL_SEO_AUDIT.md` — full audit report
 - `SEO_FIX_LOG.md` — fixes applied

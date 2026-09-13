@@ -22,7 +22,7 @@ export function WhatsAppButton({
       href={whatsappLink(service, area)}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] font-semibold text-white transition-transform hover:scale-[1.03] active:scale-95 ${pad} ${className}`}
+      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#25D366] font-semibold text-graphite-950 transition-transform hover:scale-[1.03] active:scale-95 ${pad} ${className}`}
     >
       <MessageCircle className="w-5 h-5" aria-hidden="true" />
       {children ?? "WhatsApp Quote"}

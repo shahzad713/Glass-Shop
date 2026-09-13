@@ -11,7 +11,7 @@ export interface FAQ {
 
 export const generalFaqs: FAQ[] = [
   {
-    question: "Do you provide free site measurement before a quotation?",
+    question: "Do you measure on site before a quotation?",
     answer:
       "Yes. Share your location and requirement on WhatsApp or by phone and we arrange a site visit to take exact measurements before preparing a quotation. Accurate measurement avoids fitting problems later.",
   },

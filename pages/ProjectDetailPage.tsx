@@ -6,7 +6,7 @@ import { OptimizedImage } from "../components/ui/OptimizedImage";
 import { ProjectCard } from "../components/ui/ProjectCard";
 import { CTASection } from "../components/ui/CTASection";
 import { Reveal } from "../components/Reveal";
-import { projects } from "@/config";
+import { projects, servicePathForProject } from "@/config";
 import { breadcrumbSchema, localBusinessSchema } from "../components/schema";
 import { absoluteUrl } from "@/config";
 import { NotFoundView } from "./NotFound";
@@ -34,7 +34,6 @@ export function Component() {
       ? project.imageUrl
       : absoluteUrl(project.imageUrl),
     locationCreated: { "@type": "Place", name: project.location },
-    ...(project.date ? { dateCreated: project.date } : {}),
   };
 
   return (
@@ -104,7 +103,7 @@ export function Component() {
                     className="flex items-center gap-1.5 rounded-full border border-graphite-200 bg-surface px-4 py-2 text-sm text-graphite-700"
                   >
                     <Check className="h-4 w-4 text-glass-600" aria-hidden="true" />
-                    {s}
+                    <Link to={servicePathForProject(s)} className="underline underline-offset-4 hover:text-glass-600">{s}</Link>
                   </li>
                 ))}
               </ul>
@@ -138,7 +137,7 @@ export function Component() {
         </section>
       )}
 
-      <CTASection />
+      <CTASection service={project.servicesUsed?.join(", ")} area={project.location} />
     </>
   );
 }

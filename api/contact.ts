@@ -60,7 +60,8 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function safeParse(s: string): Record<string, unknown> {
   try {
-    return JSON.parse(s);
+    const value = JSON.parse(s);
+    return value && typeof value === "object" && !Array.isArray(value) ? value : {};
   } catch {
     return {};
   }
@@ -75,7 +76,7 @@ export default async function handler(req: any, res: any) {
   // Body size guard (Vercel already parses JSON; guard the stringified size).
   const raw =
     typeof req.body === "string" ? req.body : JSON.stringify(req.body ?? {});
-  if (raw.length > MAX_BODY_BYTES) {
+  if (Buffer.byteLength(raw, "utf8") > MAX_BODY_BYTES) {
     return res.status(413).json({ error: "Request too large" });
   }
 
@@ -100,6 +101,7 @@ export default async function handler(req: any, res: any) {
   const phone = clean(body.phone, 40);
   const email = clean(body.email, 120);
   const area = clean(body.area, 120);
+  const service = clean(body.service, 120);
   const message = clean(body.message, 3000);
 
   if (!name || !phone || !message) {
@@ -110,11 +112,14 @@ export default async function handler(req: any, res: any) {
   if (email && !EMAIL_RE.test(email)) {
     return res.status(400).json({ error: "Please enter a valid email address." });
   }
+  if (!/^[+\d\s().-]+$/.test(phone) || !/^\d{7,15}$/.test(phone.replace(/\D/g, ""))) {
+    return res.status(400).json({ error: "Please enter a valid phone or WhatsApp number." });
+  }
 
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     console.error("RESEND_API_KEY is not set");
-    return res.status(500).json({ error: "Email service is not configured yet." });
+    return res.status(503).json({ error: "We could not send your enquiry. Please call or WhatsApp us." });
   }
 
   const resend = new Resend(apiKey);
@@ -126,10 +131,11 @@ export default async function handler(req: any, res: any) {
       <tr><td><strong>Phone</strong></td><td>${esc(phone)}</td></tr>
       <tr><td><strong>Email</strong></td><td>${email ? esc(email) : "-"}</td></tr>
       <tr><td><strong>Area</strong></td><td>${area ? esc(area) : "-"}</td></tr>
+      <tr><td><strong>Service</strong></td><td>${service ? esc(service) : "-"}</td></tr>
       <tr><td valign="top"><strong>Message</strong></td><td>${esc(message).replace(/\n/g, "<br>")}</td></tr>
     </table>
   `;
-  const text = `New website enquiry\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email || "-"}\nArea: ${area || "-"}\n\nMessage:\n${message}`;
+  const text = `New website enquiry\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email || "-"}\nArea: ${area || "-"}\nService: ${service || "-"}\n\nMessage:\n${message}`;
 
   try {
     const { error } = await resend.emails.send({

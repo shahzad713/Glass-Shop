@@ -12,7 +12,7 @@ import { dirname, resolve } from "node:path";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, "..");
 
-const SITE_URL = "https://www.labbyakglass.com";
+const SITE_URL = read("config/site.ts").match(/export const SITE_URL = "([^"]+)"/)[1];
 
 function read(rel) {
   return readFileSync(resolve(root, rel), "utf8");
@@ -51,19 +51,11 @@ const urls = [
   ...projectIds.map((id) => `/projects/${id}`),
 ];
 
-const today = new Date().toISOString().slice(0, 10);
-
-function priorityFor(path) {
-  if (path === "/") return "1.0";
-  if (serviceSlugs.some((s) => path === `/${s}`)) return "0.9";
-  if (["/services", "/projects", "/contact"].includes(path)) return "0.8";
-  return "0.7";
-}
-
+// Omit optional lastmod until accurate per-page content dates are available.
 const body = urls
   .map(
     (p) =>
-      `  <url>\n    <loc>${SITE_URL}${p === "/" ? "/" : p}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${priorityFor(p)}</priority>\n  </url>`,
+      `  <url>\n    <loc>${SITE_URL}${p === "/" ? "/" : p}</loc>\n  </url>`,
   )
   .join("\n");
 

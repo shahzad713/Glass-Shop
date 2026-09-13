@@ -24,6 +24,10 @@ playwright-report/
 test-results/
 
 # Private internal audit and SEO planning documents
+SEO-AUDIT.md
+SEO-KEYWORD-MAP.md
+SEO-IMPLEMENTATION-REPORT.md
+SEARCH-CONSOLE-ACTION-PLAN.md
 CLAUDE.md
 CONTENT_PLAN_LOCAL_SEO.md
 FINAL_SEO_AUDIT.md

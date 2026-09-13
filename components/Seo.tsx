@@ -44,7 +44,7 @@ export function Seo({
       <link rel="canonical" href={canonical} />
       <meta
         name="robots"
-        content={noindex ? "noindex, nofollow" : "index, follow"}
+        content={noindex ? "noindex, follow" : "index, follow"}
       />
 
       {/* Open Graph */}
@@ -64,7 +64,7 @@ export function Seo({
 
       {jsonLd.map((obj, i) => (
         <script key={i} type="application/ld+json">
-          {JSON.stringify(obj)}
+          {JSON.stringify(obj).replace(/</g, "\\u003c")}
         </script>
       ))}
     </Head>

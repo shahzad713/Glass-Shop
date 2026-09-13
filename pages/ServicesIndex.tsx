@@ -6,7 +6,7 @@ import { SectionHeading } from "../components/ui/SectionHeading";
 import { ServiceCard } from "../components/ui/ServiceCard";
 import { CTASection } from "../components/ui/CTASection";
 import { Reveal } from "../components/Reveal";
-import { services, servicePages } from "@/config";
+import { services, servicePages, servicePathForCatalogue } from "@/config";
 import {
   breadcrumbSchema,
   localBusinessSchema,
@@ -94,7 +94,7 @@ export function Component() {
             <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 md:gap-6">
               {items.map((s, i) => (
                 <Reveal key={s.id} delay={(i % 4) * 60}>
-                  <ServiceCard service={s} />
+                  <ServiceCard service={s} href={servicePathForCatalogue(s.id) ?? "/contact"} />
                 </Reveal>
               ))}
             </div>

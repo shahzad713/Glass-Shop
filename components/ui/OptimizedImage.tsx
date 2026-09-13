@@ -14,7 +14,7 @@ type ManifestEntry = { base: string; widths: number[] };
 const IMAGES = manifest as Record<string, ManifestEntry>;
 
 function srcSet(base: string, ext: string, widths: number[]): string {
-  return widths.map((w) => `${base}-${w}.${ext} ${w}w`).join(", ");
+  return widths.map((w) => `${encodeURI(`${base}-${w}.${ext}`)} ${w}w`).join(", ");
 }
 
 /**
@@ -45,8 +45,7 @@ export function OptimizedImage({
       width={width}
       height={height}
       loading={priority ? "eager" : "lazy"}
-      // @ts-expect-error fetchpriority is valid HTML, not yet in all React types
-      fetchpriority={priority ? "high" : undefined}
+      fetchPriority={priority ? "high" : undefined}
       decoding="async"
       sizes={entry ? resolvedSizes : undefined}
       className={className}

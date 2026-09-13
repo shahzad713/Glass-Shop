@@ -10,6 +10,8 @@ import type { FAQ } from "./faqs";
  */
 export interface ServicePage {
   slug: string; // route path without leading slash
+  catalogueIds: string[];
+  projectServices: string[];
   /** <h1> — search-intent aligned. */
   h1: string;
   /** <title> (brand appended by SEO helper). */
@@ -35,6 +37,8 @@ export interface ServicePage {
 export const servicePages: ServicePage[] = [
   {
     slug: "aluminium-windows-lahore",
+    catalogueIds: ["a1"],
+    projectServices: ["Aluminium Windows","Thermal Break Aluminium"],
     h1: "Aluminium Windows in Lahore",
     title: "Aluminium Windows in Lahore",
     metaDescription:
@@ -50,6 +54,14 @@ export const servicePages: ServicePage[] = [
         heading: "Measured and fitted correctly",
         body: "Every window is measured on site before fabrication so it fits the opening cleanly, seals against dust and rain, and operates smoothly. Professional fitting avoids the draughts and alignment problems that come with off-the-shelf sizes.",
       },
+      {
+        heading: "Repair or replace an existing aluminium window?",
+        body: "If the frame is sound, replacing broken glass or renewing failed seals may be enough. A sticking window can also involve alignment or worn hardware, so send photos of the frame, track and affected area before ordering a new window. Describe whether it leaks, jams or will not close; we can discuss what needs inspection.",
+      },
+      {
+        heading: "What affects the window quotation?",
+        body: "Opening size, number of sliding or opening panels, profile section, finish, glass specification and hardware all affect cost. Share the number of windows, approximate width and height, and your area. Final fabrication sizes are taken on site; a price per square foot alone may omit fitting, removal or hardware.",
+      },
     ],
     highlights: [
       "Sliding, casement and fixed aluminium windows",
@@ -59,7 +71,7 @@ export const servicePages: ServicePage[] = [
       "Residential and commercial work",
     ],
     image: "/images/aluminum-steel/aluminum-office-partitions.png",
-    imageAlt: "Modern aluminium window framing installed in a Lahore building",
+    imageAlt: "Aluminium-framed office partitions",
     whatsappService: "aluminium windows",
     ctaHeading: "Need aluminium windows in Lahore?",
     faqs: [
@@ -78,6 +90,8 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "aluminium-doors-lahore",
+    catalogueIds: ["a2","i5"],
+    projectServices: ["Automatic Doors"],
     h1: "Aluminium Doors in Lahore",
     title: "Aluminium Doors in Lahore",
     metaDescription:
@@ -92,6 +106,14 @@ export const servicePages: ServicePage[] = [
       {
         heading: "Built for daily use",
         body: "Commercial doors take constant use, so we focus on solid frames, smooth movement and reliable closers. For entrances we can pair aluminium framing with toughened glass for a clean, secure finish.",
+      },
+      {
+        heading: "Choose around the entrance",
+        body: "A hinged door needs a clear swing area; a sliding door needs enough track length and a suitable opening width. Tell us whether the entrance is for a home, office or busy shop, and whether you need a lock, closer or access for moving stock. These details help define the frame and hardware.",
+      },
+      {
+        heading: "Repair, replacement and price factors",
+        body: "If an existing door drags or closes too hard, its hinges, closer or floor spring may need attention before you consider replacement. For a new door, panel dimensions, glass, frame finish, locks and fitting affect the quotation. Photos of the whole entrance and existing fittings help us assess the next step.",
       },
     ],
     highlights: [
@@ -116,6 +138,8 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "upvc-windows-lahore",
+    catalogueIds: ["u1","u2","u3","u4"],
+    projectServices: ["UPVC Windows"],
     h1: "UPVC Windows in Lahore",
     title: "UPVC Windows in Lahore",
     metaDescription:
@@ -130,6 +154,14 @@ export const servicePages: ServicePage[] = [
       {
         heading: "Styles available",
         body: "Sliding and casement UPVC windows, French doors and wood-finish laminated frames for a timber look without the maintenance. We measure each opening before fabrication.",
+      },
+      {
+        heading: "Match the window to the room",
+        body: "Casement windows open outward or inward according to the chosen system and need clearance; sliding panels suit openings where swing space is limited. For a bedroom facing traffic, discuss the glass unit and seals alongside the frame. Noise reduction depends on the complete installed window and the surrounding building.",
+      },
+      {
+        heading: "What to include in a UPVC quote request",
+        body: "Send the number of openings, approximate sizes, floor level and whether old windows need removal. Profile system, reinforcement, glass unit, opening style, finish and hardware affect price. Ask for these specifications in the written quotation so you can compare equivalent options.",
       },
     ],
     highlights: [
@@ -154,6 +186,8 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "glass-shop-front-lahore",
+    catalogueIds: ["g3","g6","g7"],
+    projectServices: ["Shop Fronts","Display Glass","Toughened Glass"],
     h1: "Glass Shop Fronts in Lahore",
     title: "Glass Shop Fronts in Lahore",
     metaDescription:
@@ -168,6 +202,14 @@ export const servicePages: ServicePage[] = [
       {
         heading: "Commercial-grade installation",
         body: "Shop fronts must be safe and hard-wearing. We use tempered glass and secure fittings, and handle measurement, fabrication and installation so the storefront is fitted cleanly and safely.",
+      },
+      {
+        heading: "Plan the entrance before ordering glass",
+        body: "Share a photo of the full frontage, the clear opening width and where the door should swing. Locks, handles, patch fittings and floor springs affect the glass cut-outs, so their positions need agreement before toughened panels are made. Mention steps, shutters and any restrictions on installation access.",
+      },
+      {
+        heading: "Shop front quotation and replacement",
+        body: "Glass type and thickness, panel sizes, edge work, doors, fittings and access affect cost. For broken panels, send photos of the existing fittings and surrounding frame so we can discuss a matching replacement. Final sizes and fixing positions are confirmed on site.",
       },
     ],
     highlights: [
@@ -192,6 +234,8 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "office-glass-partitions-lahore",
+    catalogueIds: ["g1","a8"],
+    projectServices: ["Glass Partitions","Aluminium Partitions"],
     h1: "Office Glass Partitions in Lahore",
     title: "Office Glass Partitions in Lahore",
     metaDescription:
@@ -206,6 +250,14 @@ export const servicePages: ServicePage[] = [
       {
         heading: "Sound and privacy options",
         body: "For quieter cabins we can advise on thicker glass and better sealing. Frosted or patterned film gives privacy where needed without blocking light.",
+      },
+      {
+        heading: "Plan light, privacy and room access",
+        body: "Share a sketch showing the rooms, ceiling height and proposed doors. Clear glass keeps sightlines open, while frosted film provides visual privacy. If speech privacy matters, discuss door gaps, seals and the ceiling construction as well as the glazing; film by itself does not provide sound insulation.",
+      },
+      {
+        heading: "What changes a partition quotation?",
+        body: "Partition height and length, framed or frameless construction, glass specification, door count, fittings and privacy film determine the scope. Tell us whether the office is occupied and when installers can access it. We measure the layout before agreeing fabrication details.",
       },
     ],
     highlights: [
@@ -230,6 +282,8 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "shower-glass-cabins-lahore",
+    catalogueIds: ["g2"],
+    projectServices: ["Shower Cabins"],
     h1: "Shower Glass Cabins in Lahore",
     title: "Shower Glass Cabins in Lahore",
     metaDescription:
@@ -244,6 +298,14 @@ export const servicePages: ServicePage[] = [
       {
         heading: "Made to measure",
         body: "Because bathrooms vary, every cabin is measured on site so the glass fits neatly against walls and the tray or floor, sealing properly against leaks.",
+      },
+      {
+        heading: "Check the bathroom layout first",
+        body: "Send photos of the shower area, nearby basin or toilet, and the floor or shower tray. Door swing, access for cleaning and the position of the shower head help determine a practical enclosure. Final measurement should reflect the finished tile surfaces and the fittings you choose.",
+      },
+      {
+        heading: "Enclosure pricing and existing cabin repairs",
+        body: "Panel dimensions, glass specification, fixed panels, opening style, hinges and seals affect the quotation. If an existing cabin leaks or its door catches, describe where it happens and share photos of the hinges and seals. This helps distinguish a fitting issue from glass that needs replacement.",
       },
     ],
     highlights: [
@@ -268,6 +330,8 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "glass-railings-lahore",
+    catalogueIds: ["g8","a4"],
+    projectServices: ["Glass Railings"],
     h1: "Glass Railings in Lahore",
     title: "Glass Railings in Lahore",
     metaDescription:
@@ -282,6 +346,14 @@ export const servicePages: ServicePage[] = [
       {
         heading: "Stairs, balconies and terraces",
         body: "Glass railings suit staircases, balconies and rooftop terraces where you want the view kept open. We measure and fit each panel securely.",
+      },
+      {
+        heading: "Discuss the fixing surface and layout",
+        body: "A balcony edge, stair flight and terrace have different fixing conditions. Share photos of the base, the full run and any corners. Glass specification, support spacing, edge details and handrails must suit the installation; appearance alone is not enough to choose the system.",
+      },
+      {
+        heading: "What affects the railing quotation?",
+        body: "The run length, panel sizes, stairs or curves, glass build-up, handrail, fixing system and access affect cost. Existing concrete, steel or masonry may need assessment before a fixing method is agreed. Final measurements and the support arrangement are confirmed before panels are ordered.",
       },
     ],
     highlights: [
@@ -306,10 +378,12 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "glass-repair-lahore",
-    h1: "Glass Repair in Lahore",
-    title: "Glass Repair in Lahore",
+    catalogueIds: ["r1","r2","r3","r4"],
+    projectServices: ["Maintenance"],
+    h1: "Glass Door & Window Repair in Lahore",
+    title: "Glass Door & Window Repair in Lahore",
     metaDescription:
-      "Glass repair in Lahore — replacement of broken windows, doors, shop fronts and partitions, plus door closer fixing and leak sealing. Call or WhatsApp for a quotation.",
+      "Glass door and window repair in Bahria Town and Lahore. Broken glass replacement, office door closers and aluminium window leak sealing. Call for availability.",
     intro:
       "We handle glass repair and replacement across Lahore for windows, doors, shop fronts and partitions. Send a photo of the damage on WhatsApp and we advise on the glass type and an estimate.",
     sections: [
@@ -321,6 +395,18 @@ export const servicePages: ServicePage[] = [
         heading: "Fast, correct replacement",
         body: "We match the correct glass thickness and type for the frame so the replacement is safe and fits properly. For safety glass we use toughened or laminated glass as required.",
       },
+      {
+        heading: "Glass door repair for shops and offices",
+        body: "A door that slams, drags or fails to close may have a closer, floor spring or alignment problem. We handle door closer and floor spring work as well as replacement glass. Send a photo of the whole door and its fittings, and explain the fault so we can discuss inspection and repair.",
+      },
+      {
+        heading: "Aluminium window glass and leak repairs",
+        body: "For an existing aluminium window, identify whether the problem is broken glass, water at the edges or a frame that will not close. Glass replacement and sealing may preserve a usable frame. Include photos of the track, seals and damaged area; frame or hardware faults need assessment before a repair can be confirmed.",
+      },
+      {
+        heading: "Repair availability and quotation",
+        body: "Share your area, photos, approximate panel size and whether the property is a home, shop or office. Glass type, dimensions, matching fittings, access and removal of the damaged panel affect the cost. Call to confirm visit availability; replacement safety glass may need fabrication before fitting.",
+      },
     ],
     highlights: [
       "Broken window and door glass replacement",
@@ -329,8 +415,8 @@ export const servicePages: ServicePage[] = [
       "Window leak sealing",
       "Correct glass type matched to the frame",
     ],
-    image: "/images/repair-maintenance/glass-polishing.png",
-    imageAlt: "Technician replacing broken glass in a window frame in Lahore",
+    image: "/images/repair-maintenance/door-closer-fixing.png",
+    imageAlt: "Door closer and fittings for glass door repairs",
     whatsappService: "glass repair",
     ctaHeading: "Need glass repaired quickly?",
     faqs: [
@@ -344,6 +430,8 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "double-glazed-windows-lahore",
+    catalogueIds: ["u5"],
+    projectServices: ["Insulated Glass","Acoustic Glass"],
     h1: "Double-Glazed Windows in Lahore",
     title: "Double-Glazed Windows in Lahore",
     metaDescription:
@@ -357,7 +445,15 @@ export const servicePages: ServicePage[] = [
       },
       {
         heading: "Frame choices",
-        body: "Double-glazed units fit into aluminium frames for a slim modern look or UPVC frames for the best insulation. We advise on the right combination for your opening and budget.",
+        body: "Double-glazed units fit into aluminium frames for a slim modern look or UPVC frames for improved thermal insulation. We advise on the right combination for your opening and budget.",
+      },
+      {
+        heading: "Replacing single glazing or a misted unit",
+        body: "Condensation between sealed panes can indicate a failed insulated unit; moisture on the room-facing surface can have a different cause. Send photos showing where the moisture sits. Existing frames must have sufficient depth and suitable support for a replacement double-glazed unit, so conversion needs a frame check.",
+      },
+      {
+        heading: "Compare the full window specification",
+        body: "Pane thickness, cavity, glass treatment, frame system, seals and installation affect performance and price. Explain whether heat, road noise or condensation is your main concern. Ask for the proposed unit and frame details in writing; two windows labelled double-glazed can have different specifications.",
       },
     ],
     highlights: [
@@ -382,6 +478,8 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "aluminium-welding-lahore",
+    catalogueIds: ["a3","a5","a6","a7"],
+    projectServices: ["Steel Fabrication","Structural Steel","Safety Grills"],
     h1: "Aluminium Fabrication & Welding in Lahore",
     title: "Aluminium Fabrication & Welding in Lahore",
     metaDescription:
@@ -397,6 +495,14 @@ export const servicePages: ServicePage[] = [
         heading: "Workshop and on-site",
         body: "Fabrication is done safely in the workshop, then delivered and installed on site. We handle the measurement, fabrication and fitting as one job.",
       },
+      {
+        heading: "Define the material and job",
+        body: "Send a sketch or photographs with approximate dimensions and describe the intended use. Aluminium and steel require different fabrication methods and finishes. For repairs, show the damaged joint and surrounding material so the suitability of a repair can be assessed before work is agreed.",
+      },
+      {
+        heading: "Fabrication quotation factors",
+        body: "Material section, thickness, amount of cutting and joining, finish, fixings and site access affect the quotation. Tell us whether the work connects to an existing frame or structure. Loads and fixing requirements need confirmation before a structural item is fabricated.",
+      },
     ],
     highlights: [
       "Custom aluminium and steel fabrication",
@@ -406,7 +512,7 @@ export const servicePages: ServicePage[] = [
       "Residential and commercial",
     ],
     image: "/images/aluminum-steel/structural-steel-framing.png",
-    imageAlt: "Aluminium fabrication and welding work in a Lahore workshop",
+    imageAlt: "Structural steel framing",
     whatsappService: "aluminium fabrication and welding",
     ctaHeading: "Need custom aluminium fabrication?",
     faqs: [
@@ -420,6 +526,8 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "stainless-steel-glass-work-lahore",
+    catalogueIds: ["i3","i4"],
+    projectServices: ["Spider Glazing","Glass Work","High-Rise Installation","Laminated Glass"],
     h1: "Stainless-Steel & Glass Work in Lahore",
     title: "Stainless-Steel & Glass Work in Lahore",
     metaDescription:
@@ -435,6 +543,14 @@ export const servicePages: ServicePage[] = [
         heading: "Durable, clean finish",
         body: "Grade stainless-steel fittings keep their finish over time, which suits entrances, staircases and facades where appearance and durability both matter.",
       },
+      {
+        heading: "Specify fittings with the glass",
+        body: "Share photos or drawings of the entrance, canopy or railing and the intended fixing points. Fitting material, glass build-up, panel dimensions and support arrangement need to work together. For outdoor work, discuss exposure, drainage and access for cleaning when choosing the fittings.",
+      },
+      {
+        heading: "What determines the quotation?",
+        body: "Glass size and specification, fitting grade and quantity, edge finishing, support work and installation access affect price. Existing fittings should be assessed before reuse. Measurements and fixing details are agreed before any made-to-order glass is fabricated.",
+      },
     ],
     highlights: [
       "Stainless-steel spider fittings and standoffs",
@@ -444,7 +560,7 @@ export const servicePages: ServicePage[] = [
       "Indoor and outdoor applications",
     ],
     image: "/images/glass-mirrors/frameless-glass-doors.png",
-    imageAlt: "Stainless-steel spider fittings holding toughened glass in Lahore",
+    imageAlt: "Frameless glass doors with metal fittings",
     whatsappService: "stainless-steel and glass work",
     ctaHeading: "Planning stainless-steel and glass work?",
     faqs: [
@@ -458,6 +574,8 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "fiber-sheds-lahore",
+    catalogueIds: ["f1","f2","f3","f4","f5"],
+    projectServices: ["Fiberglass Sheds","Fiberglass Shed","Fiberglass Dome"],
     h1: "Fiberglass Sheds & Canopies in Lahore",
     title: "Fiberglass Sheds & Canopies in Lahore",
     metaDescription:
@@ -473,6 +591,14 @@ export const servicePages: ServicePage[] = [
         heading: "Weatherproof and durable",
         body: "Fiberglass stands up to sun and rain and needs little maintenance. Structures are fabricated to your span and fitted on site.",
       },
+      {
+        heading: "Plan shade, daylight and drainage",
+        body: "Share the covered area, approximate span and photos of the fixing surfaces. Roof slope, runoff direction and nearby windows matter alongside shade. Translucent sheets admit daylight; discuss sheet choice and ventilation if heat under the canopy is a concern.",
+      },
+      {
+        heading: "Shed and canopy price factors",
+        body: "Covered area, sheet specification, supporting frame, span, height, finishing and access affect the quotation. Mention any old roofing to remove and where water should drain. We measure the site and confirm the support arrangement before fabrication.",
+      },
     ],
     highlights: [
       "Car parking shades",
@@ -482,7 +608,7 @@ export const servicePages: ServicePage[] = [
       "Fabricated to your span and fitted on site",
     ],
     image: "/images/fiberglass-solutions/industrial-fiber-roofing.png",
-    imageAlt: "Fiberglass car parking canopy installed at a Lahore property",
+    imageAlt: "Fiberglass roofing over a steel support structure",
     whatsappService: "fiberglass sheds and canopies",
     ctaHeading: "Need a fiberglass shed or canopy?",
     faqs: [
@@ -500,4 +626,14 @@ export const servicePageSlugs = servicePages.map((p) => p.slug);
 
 export function getServicePage(slug: string): ServicePage | undefined {
   return servicePages.find((p) => p.slug === slug);
+}
+
+/** Map catalogue and project terms to existing commercial pages. */
+export function servicePathForCatalogue(id: string): string | undefined {
+  const page = servicePages.find((p) => p.catalogueIds.includes(id));
+  return page ? `/${page.slug}` : undefined;
+}
+export function servicePathForProject(label: string): string {
+  const page = servicePages.find((p) => p.projectServices.includes(label));
+  return page ? `/${page.slug}` : "/services";
 }

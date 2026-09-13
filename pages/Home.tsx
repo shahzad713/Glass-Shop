@@ -17,10 +17,10 @@ import {
   serviceAreas,
   business,
   site,
+  servicePathForCatalogue,
 } from "@/config";
 import {
   localBusinessSchema,
-  organizationSchema,
   websiteSchema,
   faqSchema,
 } from "../components/schema";
@@ -45,7 +45,6 @@ export function Component() {
         path="/"
         jsonLd={[
           localBusinessSchema(),
-          organizationSchema(),
           websiteSchema(),
           faqSchema(generalFaqs),
         ]}
@@ -74,7 +73,7 @@ export function Component() {
           <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
             {featuredServices.map((s, i) => (
               <Reveal key={s.id} delay={(i % 3) * 80}>
-                <ServiceCard service={s} href="/services" />
+                <ServiceCard service={s} href={servicePathForCatalogue(s.id) ?? "/services"} />
               </Reveal>
             ))}
           </div>
@@ -173,7 +172,7 @@ export function Component() {
       </section>
 
       {/* Areas served */}
-      <section className="bg-white py-16 md:py-24">
+      <section id="service-areas" className="bg-white py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <SectionHeading
             eyebrow="Coverage"
@@ -202,7 +201,7 @@ export function Component() {
         <div className="mx-auto max-w-3xl px-6 text-center">
           <SectionHeading
             eyebrow="Reviews"
-            title="Rated 4.8 on Google"
+            title={`Rated ${business.rating.value} on Google`}
             intro="Our rating reflects genuine reviews from customers across Lahore."
           />
           <div className="flex flex-col items-center gap-6">
