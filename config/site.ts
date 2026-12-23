@@ -1,3 +1,4 @@
+import { houseService, repairService } from "./quotation.js";
 import { business } from "./business";
 
 /**
@@ -38,7 +39,12 @@ export function absoluteUrl(path = "/"): string {
 export function whatsappLink(service?: string, area?: string): string {
   const svc = service ?? "your services";
   const loc = area ? ` in ${area}` : "";
-  const text = `Assalam-o-Alaikum, I visited the ${business.name} website. I need a quotation for ${svc}${loc}.`;
+  let text = `Assalam-o-Alaikum, I visited the ${business.name} website. I need a quotation for ${svc}${loc}.`;
+  if (service === houseService) {
+    text = "Assalam-o-Alaikum, I need a whole-house quotation. Area / phase: __. House size: __ kanal. Current stage: __. Work needed: __. Drawing or window list: yes / no. What do you need for a site visit?";
+  } else if (service === repairService) {
+    text = "Assalam-o-Alaikum, I need a glass repair. Area: __. Affected window or door: __. Type of damage: __.";
+  }
   return `https://wa.me/${business.phone.tel.slice(1)}?text=${encodeURIComponent(text)}`;
 }
 

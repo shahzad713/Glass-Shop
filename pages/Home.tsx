@@ -15,8 +15,7 @@ import {
   benefits,
   generalFaqs,
   serviceAreas,
-  business,
-  site,
+  houseQuote,
   servicePathForCatalogue,
 } from "@/config";
 import {
@@ -34,14 +33,16 @@ export function Component() {
     seen.add(s.category);
     return true;
   });
-  const featuredProjects = projects.slice(0, 6);
+  const featuredProjects = projects
+    .filter((p) => !p.illustration && ["p2", "p4", "p5", "p11", "p13", "p14"].includes(p.id))
+    .sort((a, b) => Number(!!b.residential) - Number(!!a.residential));
 
   return (
     <>
       <Seo
-        title={site.defaultTitle}
+        title="Glass & Aluminium Work in Bahria Town Lahore — Labbyak"
         rawTitle
-        description={site.defaultDescription}
+        description="Based in Bahria Town, we fit windows, doors and glass across Lahore. Request a whole-house quotation, shop front installation or a single repair."
         path="/"
         jsonLd={[
           localBusinessSchema(),
@@ -124,6 +125,9 @@ export function Component() {
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
               Practical work, done properly
             </h2>
+            <p className="mt-4 text-graphite-200">
+              <Link to="/about" className="underline">About Labbyak</Link> · <Link to="/team" className="underline">Meet our team</Link>
+            </p>
           </div>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {benefits.map((b, i) => (
@@ -190,8 +194,23 @@ export function Component() {
                 }`}
               >
                 {a.name}
+                {a.phaseNote && <span className="ml-1 font-normal">{a.phaseNote}</span>}
               </span>
             ))}
+          </div>
+          <div className="mx-auto mt-6 max-w-2xl text-center leading-relaxed text-graphite-600">
+            <p>For a site visit, tell us your area, phase and type of work. We’ll confirm timing and any visit charges before you book. You can enter any location on the form.</p>
+            <ul className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
+              {serviceAreas.map(({ name, example }) => example && (
+                <li key={name}>
+                  <Link className="underline underline-offset-4" to={"/projects/" + example.id}>{name} · {example.label}</Link>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3 font-semibold text-glass-700">
+              <Link to={houseQuote}>Request a house quotation</Link>
+              <Link to="/contact#quote-form">Ask about another job</Link>
+            </div>
           </div>
         </div>
       </section>

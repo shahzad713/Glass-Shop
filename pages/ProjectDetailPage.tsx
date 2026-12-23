@@ -1,14 +1,13 @@
 import { useParams, Link } from "react-router-dom";
-import { MapPin, Calendar, User, Check } from "lucide-react";
+import { MapPin, Calendar, Building2, Check } from "lucide-react";
 import { Seo } from "../components/Seo";
 import { Breadcrumbs } from "../components/ui/Breadcrumbs";
 import { OptimizedImage } from "../components/ui/OptimizedImage";
 import { ProjectCard } from "../components/ui/ProjectCard";
 import { CTASection } from "../components/ui/CTASection";
 import { Reveal } from "../components/Reveal";
-import { projects, servicePathForProject } from "@/config";
+import { absoluteUrl, housePath, houseQuote, projects, servicePathForProject } from "@/config";
 import { breadcrumbSchema, localBusinessSchema } from "../components/schema";
-import { absoluteUrl } from "@/config";
 import { NotFoundView } from "./NotFound";
 
 export function Component() {
@@ -23,16 +22,27 @@ export function Component() {
     { name: "Projects", path: "/projects" },
     { name: project.title, path },
   ];
-  const related = projects.filter((p) => p.id !== project.id).slice(0, 3);
+  const related = projects
+    .filter((p) => p.id !== project.id && !!p.residential === !!project.residential && !p.illustration)
+    .sort((a, b) => overlap(b.servicesUsed) - overlap(a.servicesUsed))
+    .slice(0, 3);
+
+  function overlap(labels: string[] = []) {
+    return labels.filter((label) => project.servicesUsed?.includes(label)).length;
+  }
+
+  const homeWindows = project.residential && project.servicesUsed?.includes("UPVC Windows");
+  const primaryService = servicePathForProject(project.servicesUsed?.[0] ?? "");
+  const quoteTo = homeWindows ? houseQuote : primaryService?.endsWith("-lahore")
+    ? "/contact?service=" + primaryService.slice(1) + "#quote-form"
+    : "/contact#quote-form";
 
   const projectSchema = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     name: project.title,
     description: project.fullDescription ?? project.description,
-    image: project.imageUrl.startsWith("http")
-      ? project.imageUrl
-      : absoluteUrl(project.imageUrl),
+    ...(!project.illustration && { image: absoluteUrl(project.imageUrl) }),
     locationCreated: { "@type": "Place", name: project.location },
   };
 
@@ -42,7 +52,7 @@ export function Component() {
         title={`${project.title} — ${project.location}`}
         description={project.fullDescription ?? project.description}
         path={path}
-        image={project.imageUrl}
+        image={project.illustration ? undefined : project.imageUrl}
         type="article"
         jsonLd={[localBusinessSchema(), breadcrumbSchema(crumbs), projectSchema]}
       />
@@ -64,12 +74,10 @@ export function Component() {
                 {project.date}
               </span>
             )}
-            {project.client && (
-              <span className="flex items-center gap-1.5">
-                <User className="h-4 w-4 text-glass-600" aria-hidden="true" />
-                {project.client}
-              </span>
-            )}
+            <span className="flex items-center gap-1.5">
+              <Building2 className="h-4 w-4 text-glass-600" aria-hidden="true" />
+              {project.propertyType}
+            </span>
           </div>
         </div>
 
@@ -77,7 +85,7 @@ export function Component() {
           <div className="overflow-hidden rounded-3xl bg-graphite-100 shadow-elevated">
             <OptimizedImage
               src={project.imageUrl}
-              alt={`${project.title} — ${project.location}`}
+              alt={project.illustration ? "Illustrative villa exterior" : `${project.title} — ${project.location}`}
               priority
               sizes="(min-width: 1024px) 976px, calc(100vw - 48px)"
               width={1600}
@@ -88,6 +96,14 @@ export function Component() {
         </div>
 
         <div className="mx-auto max-w-3xl px-6 py-12 md:py-16">
+          {project.illustration && <p className="mb-6 text-sm text-graphite-600">Illustrative view of a villa exterior.</p>}
+          {project.need && (
+            <>
+              <h2 className="text-xl font-bold">What the project needed</h2>
+              <p className="mt-2 mb-6 text-graphite-700">{project.need}</p>
+            </>
+          )}
+          <h2 className="mb-2 text-xl font-bold">Scope of work</h2>
           <p className="text-lg leading-relaxed text-graphite-700">
             {project.fullDescription ?? project.description}
           </p>
@@ -104,12 +120,28 @@ export function Component() {
                     className="flex items-center gap-1.5 rounded-full border border-graphite-200 bg-surface px-4 py-2 text-sm text-graphite-700"
                   >
                     <Check className="h-4 w-4 text-glass-600" aria-hidden="true" />
-                    <Link to={servicePathForProject(s)} className="underline underline-offset-4 hover:text-glass-600">{s}</Link>
+                    {servicePathForProject(s)
+                      ? <Link to={servicePathForProject(s)} className="underline underline-offset-4 hover:text-glass-600">{s}</Link>
+                      : s}
                   </li>
                 ))}
               </ul>
             </div>
           )}
+          <aside className="mt-10 rounded-2xl bg-surface p-6">
+            <h2 className="text-xl font-bold">Planning similar work?</h2>
+            <p className="mt-3 leading-relaxed text-graphite-600">
+              {project.planning ?? "Share your area, the approximate dimensions and what you need fitted so we can arrange measurements."}
+            </p>
+            {homeWindows && (
+              <Link className="mt-4 block font-semibold text-glass-700 underline" to={housePath}>
+                See the whole-house window schedule
+              </Link>
+            )}
+            <Link className="mt-5 inline-flex rounded-full bg-graphite-900 px-6 py-3 text-center text-sm font-semibold text-white" to={quoteTo}>
+              Request a similar project
+            </Link>
+          </aside>
         </div>
       </article>
 
@@ -138,7 +170,7 @@ export function Component() {
         </section>
       )}
 
-      <CTASection service={project.servicesUsed?.join(", ")} area={project.location} />
+      <CTASection quoteTo={quoteTo} service={project.servicesUsed?.join(", ")} area={project.location} />
     </>
   );
 }

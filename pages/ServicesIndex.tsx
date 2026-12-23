@@ -6,7 +6,7 @@ import { SectionHeading } from "../components/ui/SectionHeading";
 import { ServiceCard } from "../components/ui/ServiceCard";
 import { CTASection } from "../components/ui/CTASection";
 import { Reveal } from "../components/Reveal";
-import { services, servicePages, servicePathForCatalogue } from "@/config";
+import { housePath, services, servicePages, servicePathForCatalogue } from "@/config";
 import {
   breadcrumbSchema,
   localBusinessSchema,
@@ -46,6 +46,9 @@ export function Component() {
             Glass and aluminium work for homes and businesses across Lahore —
             measured on site and fitted by our own team.
           </p>
+          <Link className="mt-5 inline-block font-semibold underline underline-offset-4" to={housePath}>
+            Plan windows and glass for a 1 or 2 kanal home
+          </Link>
         </div>
       </header>
 
@@ -84,9 +87,12 @@ export function Component() {
         </div>
       </section>
 
+      <p className="mx-auto max-w-7xl px-6 pt-10 text-graphite-600">
+        Comparing materials? <Link to="/products" className="font-semibold underline">Browse glass, frames and fittings</Link>.
+      </p>
       {/* Full catalogue by category */}
       {Object.entries(byCategory).map(([category, items]) => (
-        <section key={category} className="bg-white py-14 even:bg-surface">
+        <section key={category} id={category.toLowerCase().replace(/[^a-z]+/g, "-")} className="bg-white py-14 even:bg-surface">
           <div className="mx-auto max-w-7xl px-6">
             <h2 className="mb-8 text-2xl font-bold tracking-tight text-graphite-900">
               {category}

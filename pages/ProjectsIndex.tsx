@@ -1,9 +1,10 @@
+import { Link } from "react-router-dom";
 import { Seo } from "../components/Seo";
 import { Breadcrumbs } from "../components/ui/Breadcrumbs";
 import { ProjectCard } from "../components/ui/ProjectCard";
 import { CTASection } from "../components/ui/CTASection";
 import { Reveal } from "../components/Reveal";
-import { projects } from "@/config";
+import { housePath, projects } from "@/config";
 import { breadcrumbSchema, localBusinessSchema } from "../components/schema";
 
 const crumbs = [
@@ -34,17 +35,28 @@ export function Component() {
         </div>
       </header>
 
-      <section className="bg-surface py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
-            {projects.map((p, i) => (
-              <Reveal key={p.id} delay={(i % 3) * 70}>
-                <ProjectCard project={p} />
-              </Reveal>
-            ))}
+      {[
+        { id: "residential", name: "Residential projects", residential: true },
+        { id: "commercial", name: "Commercial and public projects", residential: false },
+      ].map((group) => (
+        <section key={group.id} id={group.id} className="bg-surface py-12 md:py-16">
+          <div className="mx-auto max-w-7xl px-6">
+            <h2 className="text-2xl font-bold tracking-tight md:text-3xl">{group.name}</h2>
+            {group.residential && (
+              <Link className="mt-4 inline-block font-semibold text-glass-700 underline" to={housePath}>
+                Plan a whole-house quotation for your home
+              </Link>
+            )}
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-6">
+              {projects.filter((p) => !!p.residential === group.residential).map((p, i) => (
+                <Reveal key={p.id} delay={(i % 3) * 70}>
+                  <ProjectCard project={p} />
+                </Reveal>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ))}
 
       <CTASection />
     </>

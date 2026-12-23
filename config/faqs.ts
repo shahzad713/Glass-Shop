@@ -33,7 +33,7 @@ export const generalFaqs: FAQ[] = [
   {
     question: "Can you repair or replace broken glass in an existing frame?",
     answer:
-      "Yes. We handle glass repair and replacement for windows, doors, shop fronts and partitions. Send a photo of the damage on WhatsApp so we can advise on the glass type and give an estimate.",
+      "Yes. We handle glass repair and replacement for windows, doors, shop fronts and partitions. Send a photo taken from a safe distance on WhatsApp so we can advise on the glass type and give an estimate.",
   },
   {
     question: "How does the quotation process work?",

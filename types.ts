@@ -20,7 +20,11 @@ export interface ProjectItem {
   location: string;
   description: string;
   fullDescription?: string;
-  client?: string;
+  propertyType: string;
+  residential?: boolean;
+  need?: string;
+  planning?: string;
+  illustration?: boolean;
   date?: string;
   servicesUsed?: string[];
   imageUrl: string;

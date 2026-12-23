@@ -1,6 +1,6 @@
 import type { RouteRecord } from "vite-react-ssg";
 import Layout from "./components/Layout";
-import { servicePageSlugs } from "./config";
+import { housePath, servicePageSlugs } from "./config";
 import { projects } from "./data";
 
 /**
@@ -17,6 +17,7 @@ export const routes: RouteRecord[] = [
     children: [
       { index: true, lazy: () => import("./pages/Home") },
       { path: "about", lazy: () => import("./pages/About") },
+      { path: housePath.slice(1), lazy: () => import("./pages/House") },
       { path: "services", lazy: () => import("./pages/ServicesIndex") },
       { path: "projects", lazy: () => import("./pages/ProjectsIndex") },
       {

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { OptimizedImage } from "../components/ui/OptimizedImage";
 import { WhatsAppButton, CallButton } from "../components/ui/Buttons";
 import { GoogleRatingBadge } from "../components/ui/GoogleRatingBadge";
-import { business, primaryCity } from "@/config";
+import { business, housePath, primaryCity } from "@/config";
 
 /** Premium architectural hero. LCP image loads eagerly. */
 export function Hero() {
@@ -27,24 +27,26 @@ export function Hero() {
             Glass &amp; Aluminium Work in {primaryCity}
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/85">
-            Labbyak Glass &amp; Aluminium installs and repairs glass, aluminium
-            and UPVC windows, doors and partitions. Based in Bahria Town, serving
-            nearby societies and greater {primaryCity}.
+            Building or renovating in Bahria Town, Lahore? Share a room list for
+            aluminium or uPVC windows, doors, shower cabins and railings. We can
+            arrange a site visit and a written quotation.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col flex-wrap gap-3 sm:flex-row">
+            <Link to={housePath} className="inline-flex items-center justify-center rounded-full bg-white px-6 py-4 text-center font-semibold text-graphite-900 hover:bg-graphite-100">
+              Request a whole-house quote
+            </Link>
             <WhatsAppButton size="lg" />
             <CallButton
               size="lg"
-              className="bg-white text-graphite-900 hover:bg-graphite-100"
+              className="border border-white/50 text-white hover:bg-white/10"
             >
               Call {business.phone.display}
             </CallButton>
-            <Link
-              to="/contact"
-              className="inline-flex items-center justify-center rounded-full border border-white/30 px-7 py-4 text-base font-semibold text-white transition-colors hover:bg-white/10"
-            >
-              Get a Quote
-            </Link>
+          </div>
+          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-white underline underline-offset-4">
+            <Link to="/projects#residential">See residential projects</Link>
+            <Link to="/glass-repair-lahore">Need a repair?</Link>
+            <Link to="/#service-areas">Areas we serve</Link>
           </div>
         </div>
       </div>

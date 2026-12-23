@@ -10,7 +10,7 @@ import { WhatsAppButton, CallButton } from "../components/ui/Buttons";
 import { ProjectCard } from "../components/ui/ProjectCard";
 import { GoogleRatingBadge } from "../components/ui/GoogleRatingBadge";
 import { Reveal } from "../components/Reveal";
-import { getServicePage, business, primaryCity, projects } from "@/config";
+import { housePath, getServicePage, business, primaryCity, projects } from "@/config";
 import {
   serviceSchema,
   breadcrumbSchema,
@@ -31,7 +31,8 @@ export function Component() {
   if (!page) return <NotFoundView />;
 
   const path = `/${page.slug}`;
-  const relatedProjects = projects.filter((project) => project.servicesUsed?.some((label) => page.projectServices.includes(label))).slice(0, 3);
+  const relatedProjects = projects.filter((project) => !project.illustration && project.servicesUsed?.some((label) => page.projectServices.includes(label))).slice(0, 3);
+  const quoteTo = "/contact?service=" + page.slug + "#quote-form";
   const crumbs = [
     { name: "Home", path: "/" },
     { name: "Services", path: "/services" },
@@ -42,6 +43,7 @@ export function Component() {
     <>
       <Seo
         title={page.title}
+        rawTitle={page.title.includes(" — ")}
         description={page.metaDescription}
         path={path}
         image={page.image}
@@ -83,7 +85,7 @@ export function Component() {
             <CallButton size="lg" className="bg-white text-graphite-900 hover:bg-graphite-100">
               Call {business.phone.display}
             </CallButton>
-            <Link to={`/contact?service=${page.slug}`} className="inline-flex items-center justify-center rounded-full border border-white/40 px-7 py-4 font-semibold text-white hover:bg-white/10">Get a Quote</Link>
+            <Link to={quoteTo} className="inline-flex items-center justify-center rounded-full border border-white/40 px-7 py-4 font-semibold text-white hover:bg-white/10">Get a Quote</Link>
           </div>
           <GoogleRatingBadge variant="light" className="mt-8" />
         </div>
@@ -101,6 +103,11 @@ export function Component() {
                 <p className="mt-3 leading-relaxed text-graphite-600">{s.body}</p>
               </Reveal>
             ))}
+            {page.houseLink && (
+              <Link className="font-semibold text-glass-700 underline underline-offset-4" to={housePath + "#window-schedule"}>
+                {page.houseLink}
+              </Link>
+            )}
           </div>
 
           {/* Highlights sidebar */}
@@ -181,7 +188,7 @@ export function Component() {
         </section>
       )}
 
-      <CTASection heading={page.ctaHeading} service={page.whatsappService} area={primaryCity} />
+      <CTASection quoteTo={quoteTo} heading={page.ctaHeading} service={page.whatsappService} area={primaryCity} />
     </>
   );
 }

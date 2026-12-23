@@ -1,3 +1,4 @@
+import { repairService } from "./quotation.js";
 import type { FAQ } from "./faqs";
 
 /**
@@ -29,6 +30,7 @@ export interface ServicePage {
   /** WhatsApp prefill service label + CTA copy. */
   whatsappService: string;
   ctaHeading: string;
+  houseLink?: string;
   faqs: FAQ[];
   /** Related service page slugs for internal linking. */
   related: string[];
@@ -38,9 +40,10 @@ export const servicePages: ServicePage[] = [
   {
     slug: "aluminium-windows-lahore",
     catalogueIds: ["a1"],
-    projectServices: ["Aluminium Windows","Thermal Break Aluminium"],
+    projectServices: ["Aluminium Windows"],
     h1: "Aluminium Windows in Lahore",
-    title: "Aluminium Windows in Lahore",
+    title: "Aluminium Windows in Lahore — Sliding & Casement Options",
+    houseLink: "Prepare a room-by-room window schedule",
     metaDescription:
       "Custom aluminium windows in Lahore — sliding, casement and fixed frames, measured and fitted for homes and commercial buildings. Call or WhatsApp for a quotation.",
     intro:
@@ -90,10 +93,11 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "aluminium-doors-lahore",
-    catalogueIds: ["a2","i5"],
-    projectServices: ["Automatic Doors"],
+    catalogueIds: ["a2"],
+    projectServices: ["Aluminium Doors"],
     h1: "Aluminium Doors in Lahore",
     title: "Aluminium Doors in Lahore",
+    houseLink: "Include doors in a whole-house quotation",
     metaDescription:
       "Aluminium doors in Lahore for homes, offices and shops — sliding, hinged and heavy-duty frames, measured and professionally fitted. Call or WhatsApp for a quotation.",
     intro:
@@ -102,6 +106,10 @@ export const servicePages: ServicePage[] = [
       {
         heading: "Door types we fabricate",
         body: "Sliding, hinged and heavy-duty aluminium doors for high-traffic entrances, along with glass-fitted aluminium doors for shops and offices. Hardware such as handles, locks and closers is fitted to suit the door's use.",
+      },
+      {
+        heading: "When to arrange a door measurement",
+        body: "Share an approximate opening width and height, the floor finish and the direction the door should open. Request a visit before ordering so we can check the threshold and clearance.",
       },
       {
         heading: "Built for daily use",
@@ -141,12 +149,17 @@ export const servicePages: ServicePage[] = [
     catalogueIds: ["u1","u2","u3","u4"],
     projectServices: ["UPVC Windows"],
     h1: "UPVC Windows in Lahore",
-    title: "UPVC Windows in Lahore",
+    title: "uPVC Windows in Lahore — New Homes & Replacements",
+    houseLink: "Plan windows for a new home or renovation",
     metaDescription:
-      "UPVC windows in Lahore — energy-efficient sliding and casement frames with better heat and sound insulation for homes. Call or WhatsApp for a quotation.",
+      "Compare sliding and casement uPVC windows in Lahore. Request a quote for new openings or replacement windows, including removal and fitting.",
     intro:
       "We supply and install UPVC windows across Lahore. UPVC frames insulate better against heat and noise than standard frames, which makes them a strong choice for bedrooms and homes on busy roads.",
     sections: [
+      {
+        heading: "New openings or replacement windows?",
+        body: "For a new build, list rooms and tell us whether plaster is finished. For replacements, describe the frame to remove, access and any damaged edges. Ask for removal and making good to be listed separately.",
+      },
       {
         heading: "Why choose UPVC",
         body: "UPVC frames are sealed and can be double-glazed, reducing outside noise and helping keep rooms cooler. They do not rust or need repainting, so upkeep is minimal.",
@@ -187,11 +200,11 @@ export const servicePages: ServicePage[] = [
   {
     slug: "glass-shop-front-lahore",
     catalogueIds: ["g3","g6","g7"],
-    projectServices: ["Shop Fronts","Display Glass","Toughened Glass"],
+    projectServices: ["Shop Fronts"],
     h1: "Glass Shop Fronts in Lahore",
-    title: "Glass Shop Fronts in Lahore",
+    title: "Glass Shop Fronts in Lahore — Doors & Display Panels",
     metaDescription:
-      "Glass shop fronts in Lahore — toughened glass storefronts, frameless doors and display glazing for retail and commercial units. Call or WhatsApp for a quotation.",
+      "Request a storefront quote in Lahore for display panels, glass doors, locks and fitting. Share the approximate width, height and a photo of your shop front.",
     intro:
       "We design and install glass shop fronts across Lahore using toughened glass for a clear, secure and professional storefront. A good shop front improves visibility and gives customers confidence in your business.",
     sections: [
@@ -205,7 +218,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         heading: "Plan the entrance before ordering glass",
-        body: "Share a photo of the full frontage, the clear opening width and where the door should swing. Locks, handles, patch fittings and floor springs affect the glass cut-outs, so their positions need agreement before toughened panels are made. Mention steps, shutters and any restrictions on installation access.",
+        body: "Share a photo of the full frontage, the approximate opening width and height, the display panel count and where the door should swing. Locks, handles, patch fittings and floor springs affect the glass cut-outs, so their positions need agreement before toughened panels are made. Mention steps, shutters and any restrictions on installation access.",
       },
       {
         heading: "Shop front quotation and replacement",
@@ -235,7 +248,7 @@ export const servicePages: ServicePage[] = [
   {
     slug: "office-glass-partitions-lahore",
     catalogueIds: ["g1","a8"],
-    projectServices: ["Glass Partitions","Aluminium Partitions"],
+    projectServices: ["Glass Partitions"],
     h1: "Office Glass Partitions in Lahore",
     title: "Office Glass Partitions in Lahore",
     metaDescription:
@@ -286,6 +299,7 @@ export const servicePages: ServicePage[] = [
     projectServices: ["Shower Cabins"],
     h1: "Shower Glass Cabins in Lahore",
     title: "Shower Glass Cabins in Lahore",
+    houseLink: "Planning several bathrooms? Include them in one house quote",
     metaDescription:
       "Shower glass cabins in Lahore — custom frameless tempered glass shower enclosures measured and fitted for your bathroom. Call or WhatsApp for a quotation.",
     intro:
@@ -334,6 +348,7 @@ export const servicePages: ServicePage[] = [
     projectServices: ["Glass Railings"],
     h1: "Glass Railings in Lahore",
     title: "Glass Railings in Lahore",
+    houseLink: "Plan railings alongside your house windows and doors",
     metaDescription:
       "Glass railings in Lahore — frameless and stainless-steel fitted glass balustrades for stairs, balconies and terraces. Call or WhatsApp for a quotation.",
     intro:
@@ -349,7 +364,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         heading: "Discuss the fixing surface and layout",
-        body: "A balcony edge, stair flight and terrace have different fixing conditions. Share photos of the base, the full run and any corners. Glass specification, support spacing, edge details and handrails must suit the installation; appearance alone is not enough to choose the system.",
+        body: "A balcony edge, stair flight and terrace have different fixing conditions. Share approximate run lengths from your plans and photos of the base and corners. Arrange a visit to check the fixing surface before ordering panels. Glass specification, support spacing, edge details and handrails must suit the installation; appearance alone is not enough to choose the system.",
       },
       {
         heading: "What affects the railing quotation?",
@@ -379,13 +394,13 @@ export const servicePages: ServicePage[] = [
   {
     slug: "glass-repair-lahore",
     catalogueIds: ["r1","r2","r3","r4"],
-    projectServices: ["Maintenance"],
+    projectServices: ["Glass Repair"],
     h1: "Glass Door & Window Repair in Lahore",
-    title: "Glass Door & Window Repair in Lahore",
+    title: "Window & Door Glass Repair in Lahore",
     metaDescription:
-      "Glass door and window repair in Bahria Town and Lahore. Broken glass replacement, office door closers and aluminium window leak sealing. Call for availability.",
+      "Broken window or door glass in Lahore? Call or WhatsApp your area and the affected opening for repair availability. Share a photo from a safe distance.",
     intro:
-      "We handle glass repair and replacement across Lahore for windows, doors, shop fronts and partitions. Send a photo of the damage on WhatsApp and we advise on the glass type and an estimate.",
+      "We handle glass repair and replacement across Lahore for windows, doors, shop fronts and partitions. Tell us your area, which opening is affected and what happened. Only take a photo from a safe distance.",
     sections: [
       {
         heading: "Repairs we handle",
@@ -417,7 +432,7 @@ export const servicePages: ServicePage[] = [
     ],
     image: "/images/repair-maintenance/door-closer-fixing.png",
     imageAlt: "Door closer and fittings for glass door repairs",
-    whatsappService: "glass repair",
+    whatsappService: repairService,
     ctaHeading: "Need glass repaired quickly?",
     faqs: [
       {
@@ -431,9 +446,10 @@ export const servicePages: ServicePage[] = [
   {
     slug: "double-glazed-windows-lahore",
     catalogueIds: ["u5"],
-    projectServices: ["Insulated Glass","Acoustic Glass"],
+    projectServices: ["Insulated Glass"],
     h1: "Double-Glazed Windows in Lahore",
-    title: "Double-Glazed Windows in Lahore",
+    title: "Double-Glazed Windows in Lahore — Glass & Frame Choices",
+    houseLink: "Compare glass and frame options on one house schedule",
     metaDescription:
       "Double-glazed windows in Lahore — insulated glass units in aluminium or UPVC frames for better heat and sound control. Call or WhatsApp for a quotation.",
     intro:
@@ -527,7 +543,7 @@ export const servicePages: ServicePage[] = [
   {
     slug: "stainless-steel-glass-work-lahore",
     catalogueIds: ["i3","i4"],
-    projectServices: ["Spider Glazing","Glass Work","High-Rise Installation","Laminated Glass"],
+    projectServices: ["Spider Glazing", "Stainless Steel"],
     h1: "Stainless-Steel & Glass Work in Lahore",
     title: "Stainless-Steel & Glass Work in Lahore",
     metaDescription:
@@ -575,7 +591,7 @@ export const servicePages: ServicePage[] = [
   {
     slug: "fiber-sheds-lahore",
     catalogueIds: ["f1","f2","f3","f4","f5"],
-    projectServices: ["Fiberglass Sheds","Fiberglass Shed","Fiberglass Dome"],
+    projectServices: ["Fiberglass Sheds", "Fiberglass Shed"],
     h1: "Fiberglass Sheds & Canopies in Lahore",
     title: "Fiberglass Sheds & Canopies in Lahore",
     metaDescription:
@@ -633,7 +649,9 @@ export function servicePathForCatalogue(id: string): string | undefined {
   const page = servicePages.find((p) => p.catalogueIds.includes(id));
   return page ? `/${page.slug}` : undefined;
 }
-export function servicePathForProject(label: string): string {
+export function servicePathForProject(label: string): string | undefined {
+  if (label === "Automatic Doors" || label === "ACP Cladding") return "/services#advanced-solutions";
+  if (label === "Fiberglass Dome") return "/services#fiberglass-solutions";
   const page = servicePages.find((p) => p.projectServices.includes(label));
-  return page ? `/${page.slug}` : "/services";
+  return page ? `/${page.slug}` : undefined;
 }

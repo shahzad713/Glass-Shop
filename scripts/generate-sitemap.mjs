@@ -5,6 +5,7 @@
 // sitemap never drifts from the app. Only indexable URLs are listed — the
 // privacy policy is noindex and is intentionally excluded.
 
+import { housePath } from "../config/quotation.js";
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
@@ -39,6 +40,7 @@ const staticPaths = [
   "/",
   "/about",
   "/services",
+  housePath,
   "/projects",
   "/products",
   "/team",
