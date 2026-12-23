@@ -1,0 +1,261 @@
+// Run after npm run build. All contact POSTs and external traffic are intercepted.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import test from "node:test";
+import { chromium } from "playwright";
+import { preview } from "vite";
+import { housePath, houseQuote, houseService } from "../config/quotation.js";
+
+const canonical = "https://www.labbyakglass.com";
+const live = process.env.CHECK_PRODUCTION === "1";
+const sitemap = readFileSync("dist/sitemap.xml", "utf8");
+const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname);
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+await test("production pages and enquiries", async (t) => {
+  const server = live ? null : await preview({
+    appType: "mpa",
+    preview: { host: "127.0.0.1", port: 0, open: false },
+  });
+  if (server) t.after(() => server.close());
+  const origin = live ? canonical : "http://127.0.0.1:" + server.httpServer.address().port;
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const issues = [];
+  const submissions = [];
+  const context = await browser.newContext({
+    baseURL: origin, reducedMotion: "reduce", viewport: { width: 390, height: 844 }, serviceWorkers: "block",
+  });
+  await context.route("**/*", async (route) => {
+    const req = route.request();
+    if (req.url() === origin + "/api/contact" && req.method() === "POST") {
+      submissions.push(req.postDataJSON());
+      await wait(160);
+      return submissions.length === 1
+        ? route.fulfill({ status: 502, json: { error: "Offline delivery failure" } })
+        : route.fulfill({ status: 200, json: { ok: true } });
+    }
+    if (new URL(req.url()).origin !== origin || req.method() !== "GET") return route.abort();
+    return route.continue();
+  });
+  const page = await context.newPage();
+  page.setDefaultTimeout(6000);
+  page.setDefaultNavigationTimeout(30000);
+  page.on("pageerror", (err) => issues.push(err.message));
+  page.on("console", (line) => {
+    if (/hydration|Minified React error|Invalid regular expression/i.test(line.text())) issues.push(line.text().slice(0, 280));
+  });
+  page.on("response", (response) => {
+    if (response.status() >= 400 && ["script", "image", "stylesheet"].includes(response.request().resourceType())) {
+      issues.push(response.status() + " " + response.url());
+    }
+  });
+  const fits = async () => {
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    assert.ok(overflow <= 1, page.url() + " overflows by " + overflow + "px");
+  };
+  async function checkPage(path, reload = false) {
+    if (live) await wait(350);
+    const res = reload ? await page.reload() : await page.goto(path);
+    assert.equal(res.status(), 200, path);
+    assert.equal(res.url(), origin + path);
+    assert.doesNotMatch(res.headers()["x-robots-tag"] ?? "", /noindex|none/i);
+    const html = await res.text();
+    await page.waitForTimeout(100);
+    const [ssg, rendered] = await page.evaluate((source) => {
+      const snapshot = (doc) => {
+        // A scripting-enabled browser keeps <noscript> markup as literal text.
+        const main = doc.querySelector("main")?.cloneNode(true);
+        main?.querySelectorAll("noscript").forEach((el) => el.remove());
+        const all = (sel) => [...doc.querySelectorAll(sel)];
+        const texts = (sel) => all(sel).map((el) => el.textContent.trim());
+        return {
+          title: texts("title"), heading: texts("main h1"),
+          description: all("meta[name=description]").map((el) => el.content),
+          canonical: all("link[rel=canonical]").map((el) => el.href),
+          robots: all("meta[name=robots]").map((el) => el.content),
+          schema: texts("script[type='application/ld+json']").map((s) => JSON.parse(s)["@type"]).sort(),
+          links: all("main a[href]").length, body: main?.textContent.trim().replace(/\s+/g, " "),
+        };
+      };
+      return [snapshot(new DOMParser().parseFromString(source, "text/html")), snapshot(document)];
+    }, html);
+    for (const data of [ssg, rendered]) {
+      assert.deepEqual(data.canonical, [canonical + path], path);
+      assert.deepEqual(data.robots, ["index, follow"], path);
+      for (const key of ["title", "heading", "description"]) assert.ok(data[key].length === 1 && data[key][0], path + " " + key);
+      assert.ok(data.body?.length > 100 && data.links && data.schema.includes("Organization"), path);
+    }
+    assert.deepEqual(rendered, ssg, path);
+    await fits();
+  }
+
+  await t.test("every sitemap entry has matching initial and rendered content", async () => {
+    assert.ok(paths.length && paths.includes(housePath) && paths.includes("/projects/p1"));
+    assert.equal(new Set(paths).size, paths.length);
+    const xml = await context.request.get(origin + "/sitemap.xml");
+    assert.equal(xml.status(), 200);
+    assert.equal((await xml.text()).replaceAll("\r", ""), sitemap.replaceAll("\r", ""));
+    const robots = await context.request.get(origin + "/robots.txt");
+    assert.ok((await robots.text()).includes("Sitemap: " + canonical + "/sitemap.xml"));
+    for (const path of paths) await checkPage(path);
+  });
+
+  await t.test("direct loads, refreshes and real 404s", async () => {
+    for (const path of ["/", "/about", "/services", housePath, "/projects", "/projects/p1", "/products",
+      "/team", "/contact", "/aluminium-windows-lahore"]) {
+      await page.goto(path);
+      await checkPage(path, true);
+    }
+    for (const path of ["/projects/p15", "/unknown-test-route"]) {
+      assert.equal((await page.goto(path)).status(), 404);
+    }
+    await page.goto("/privacy-policy");
+    assert.match(await page.locator("meta[name=robots]").getAttribute("content"), /noindex/);
+  });
+
+  await page.addInitScript(() => {
+    window.events = [];
+    window.consent = true;
+    window.labbyakAnalytics = {
+      hasConsent: () => window.consent,
+      track: (event) => window.events.push(event),
+    };
+    document.addEventListener("click", (event) => {
+      if (event.target.closest('a[href^="tel:"],a[href^="https://wa.me/"]')) event.preventDefault();
+    });
+  });
+  const events = () => page.evaluate(() => window.events);
+  const service = page.locator("#service");
+  const submit = page.locator('form button[type="submit"]');
+  const go = async (path) => {
+    await page.goto(path);
+    await page.waitForTimeout(250);
+    await fits();
+  };
+  const selected = async (expected) => {
+    await page.waitForFunction((value) => document.querySelector("#service")?.value === value, expected);
+    assert.equal(await page.locator("link[rel=canonical]").getAttribute("href"), canonical + "/contact");
+    assert.equal(await page.locator('[name="size"]').isVisible(), expected === houseService);
+  };
+  for (const width of [360, 390, 1440]) {
+    await t.test("navigation, keyboard and layout at " + width + "px", async () => {
+      await page.setViewportSize({ width, height: width === 360 ? 760 : 900 });
+      await go("/");
+      if (width < 1280) {
+        const toggle = page.getByRole("button", { name: "Open menu" });
+        await toggle.press("Enter");
+        await page.waitForSelector("#mobile-navigation a:focus");
+        await page.keyboard.press("Escape");
+        assert.equal(await toggle.evaluate((el) => el === document.activeElement), true);
+      }
+      await page.getByText("Request a whole-house quote", { exact: true }).press("Enter");
+      await page.waitForURL(origin + housePath);
+      await fits();
+      await page.locator('main a[href="/projects/p11"]').click();
+      await page.waitForURL("**/projects/p11");
+      await fits();
+      await page.getByText("Request a similar project").click();
+      await page.waitForURL(origin + houseQuote);
+      await selected(houseService);
+      await fits();
+      await page.locator("#name").focus();
+      await page.keyboard.press("Tab");
+      assert.equal(await page.evaluate(() => document.activeElement.id), "phone");
+      if (width < 1280) {
+        const bar = page.locator(".mobile-contact-actions");
+        assert.equal(await bar.evaluate((el) => getComputedStyle(el).position), "static");
+        assert.ok((await bar.boundingBox()).y > (await page.locator("#message").boundingBox()).y);
+      }
+      await page.goBack();
+      await page.waitForURL("**/projects/p11");
+      if (process.env.SCREEN_DIR) {
+        for (const [label, path] of [["home", "/"], ["house", housePath], ["quote", houseQuote]]) {
+          await go(path);
+          await page.screenshot({ path: join(process.env.SCREEN_DIR, label + width + ".png") });
+        }
+      }
+    });
+  }
+
+  await t.test("repair WhatsApp, windows call and commercial quote", async () => {
+    await go("/glass-repair-lahore");
+    const wa = page.locator('main a[href^="https://wa.me/"]').first();
+    const url = new URL(await wa.getAttribute("href"));
+    assert.equal(url.pathname, "/923020999713");
+    assert.match(url.searchParams.get("text"), /Area:.*damage/);
+    assert.doesNotMatch(url.searchParams.get("text"), /kanal/);
+    await wa.click();
+    assert.deepEqual(await events(), [{ name: "click_whatsapp", page_type: "service", placement: "content", service: "glass-repair-lahore" }]);
+    await go("/aluminium-windows-lahore");
+    const call = page.locator('main a[href="tel:+923020999713"]').first();
+    await call.click();
+    await page.evaluate(() => { window.consent = false; });
+    await call.click();
+    assert.deepEqual(await events(), [{ name: "click_call", page_type: "service", placement: "content", service: "aluminium-windows-lahore" }]);
+    await go("/glass-shop-front-lahore");
+    await page.locator('main a[href*="contact?service="]').first().click();
+    await selected("a glass shop front");
+    await go("/contact?service=invalid");
+    await selected("");
+  });
+
+  await t.test("mock submission, retry, duplicate guard, consent and safe events", async () => {
+    await page.setViewportSize({ width: 360, height: 760 });
+    await go(houseQuote);
+    await selected(houseService);
+    assert.equal(await page.locator(".mobile-contact-actions a").last().getAttribute("href"), houseQuote);
+    const draft = new URL(await page.locator('form a[href^="https://wa.me/"]').getAttribute("href"));
+    assert.equal(draft.pathname, "/923020999713");
+    assert.match(draft.searchParams.get("text"), /whole-house.*kanal.*stage/);
+    await submit.click();
+    assert.equal(await page.evaluate(() => document.activeElement.id), "name");
+    await page.fill("#name", "Offline Example");
+    await page.fill("#phone", "123");
+    await page.fill("#message", "Private request");
+    await submit.click();
+    assert.equal(await page.evaluate(() => document.activeElement.id), "phone");
+    assert.equal(submissions.length, 0);
+    await page.fill("#phone", "+1 (202) 555-0100");
+    await page.fill("#area", "Example only");
+    for (const [key, value] of Object.entries({ size: "1 kanal", stage: "Renovation", start: "Later", drawings: "Yes" })) {
+      await page.selectOption('[name="' + key + '"]', value);
+    }
+    await page.fill('[name="units"]', "3");
+    for (const scope of ["Doors", "Railings"]) await page.getByLabel(scope, { exact: true }).check();
+    await submit.evaluate((button) => { button.click(); button.click(); });
+    await page.waitForSelector("#quote-error:focus");
+    assert.equal(submissions.length, 1);
+    assert.equal(await page.inputValue("#message"), "Private request");
+    assert.equal(await page.inputValue('[name="size"]'), "1 kanal");
+    await submit.click();
+    await page.waitForSelector("#quote-success:focus");
+    assert.equal(submissions.length, 2);
+    assert.deepEqual(submissions[0], submissions[1]);
+    assert.deepEqual(submissions[1], {
+      name: "Offline Example", phone: "+1 (202) 555-0100", email: "", area: "Example only", company: "",
+      message: "Private request", service: houseService, size: "1 kanal", stage: "Renovation",
+      scope: ["Doors", "Railings"], start: "Later", drawings: "Yes", units: "3",
+    });
+    assert.deepEqual(await events(), [
+      { name: "quote_start", page_type: "contact", service: "whole-house" },
+      { name: "quote_error", error_class: "delivery" },
+      { name: "generate_lead", service: "whole-house", size_band: "1_kanal", stage: "renovation" },
+    ]);
+    await page.getByText("Send another message").click();
+    await page.evaluate(() => { window.consent = false; });
+    await service.selectOption("glass repair");
+    assert.equal(await page.locator(".mobile-contact-actions a").last().getAttribute("href"), "/contact?service=glass-repair-lahore#quote-form");
+    await page.fill("#name", "Second Example");
+    await page.fill("#phone", "2025550100");
+    await page.fill("#message", "Repair quotation");
+    await submit.click();
+    await page.waitForSelector("#quote-success");
+    assert.equal(submissions.length, 3);
+    assert.equal(submissions[2].service, "glass repair");
+    assert.ok(!("size" in submissions[2]) && !("scope" in submissions[2]));
+    assert.equal((await events()).length, 3);
+  });
+  assert.deepEqual(issues, []);
+});
