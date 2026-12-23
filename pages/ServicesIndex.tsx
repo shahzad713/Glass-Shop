@@ -31,7 +31,7 @@ export function Component() {
     <>
       <Seo
         title="Glass & Aluminium Services in Lahore"
-        description="Full range of glass and aluminium services in Lahore — aluminium and UPVC windows, glass shop fronts, partitions, railings, shower cabins, fiberglass sheds and glass repair."
+        description="Find a glass contractor in Lahore for aluminium and uPVC windows, tempered glass installation, partitions, railings, shower cabins, shop fronts and repairs."
         path="/services"
         jsonLd={[localBusinessSchema(), breadcrumbSchema(crumbs)]}
       />
@@ -40,7 +40,7 @@ export function Component() {
         <div className="mx-auto max-w-7xl px-6">
           <Breadcrumbs crumbs={crumbs} />
           <h1 className="mt-5 text-3xl font-bold tracking-tight md:text-5xl">
-            Our Services
+            Glass &amp; aluminium services in Lahore
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-white/85">
             Glass and aluminium work for homes and businesses across Lahore —
@@ -49,6 +49,10 @@ export function Component() {
           <Link className="mt-5 inline-block font-semibold underline underline-offset-4" to={housePath}>
             Plan windows and glass for a 1 or 2 kanal home
           </Link>
+          <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+            <Link className="underline underline-offset-4" to="/commercial-glass-aluminium-lahore">Commercial projects and BOQs</Link>
+            <Link className="underline underline-offset-4" to="/service-areas-lahore">Site visits in Lahore</Link>
+          </div>
         </div>
       </header>
 

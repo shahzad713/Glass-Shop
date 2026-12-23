@@ -119,8 +119,10 @@ export function Component() {
           <div className="mt-10 max-w-3xl space-y-4 leading-relaxed text-graphite-600">
             <h2 className="text-2xl font-bold text-graphite-900">Before you agree a price</h2>
             <p>Ask for the quantity and cost per opening, frame profile and finish, glass, locks, hinges, fitting and removal. Check exclusions, delivery and installation timing. Site measurements confirm the final sizes before fabrication.</p>
+            <p>For a villa with double-height glazing, mark the elevation, access for lifting and which panels need to open. Ask your architect to identify privacy glass, matching frame finishes and any openings that need their own detail before comparing bids.</p>
+            <p>For several buildings, use the <Link className={linkStyle} to="/commercial-glass-aluminium-lahore">project BOQ guide</Link> to separate repeated units from one-off openings.</p>
             <p>For a renovation, see the <Link className={linkStyle} to="/projects/p11">Valencia Town window replacement</Link>. For new units, see the <Link className={linkStyle} to="/projects/p4">Askari 11 apartment windows</Link>.</p>
-            <p>Based in Bahria Town, we arrange visits across Lahore. <Link className={linkStyle} to="/#service-areas">Check areas we serve</Link> and include your phase if you’re in DHA.</p>
+            <p>Based in Bahria Town, we arrange visits across Lahore. <Link className={linkStyle} to="/service-areas-lahore">Check areas we serve</Link> and include your phase if you’re in DHA.</p>
           </div>
         </div>
       </section>

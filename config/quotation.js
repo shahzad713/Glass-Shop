@@ -1,4 +1,8 @@
 // Shared by the static site, sitemap generator and Node contact handler.
+export const areasPath = "/service-areas-lahore";
+export const commercialPath = "/commercial-glass-aluminium-lahore";
+export const commercialService = "Commercial glazing & project BOQ";
+export const commercialQuote = "/contact?service=commercial#quote-form";
 export const housePath = "/house-glass-aluminium-work-lahore";
 export const houseService = "Whole-house glass & windows";
 export const houseQuote = "/contact?service=whole-house#quote-form";

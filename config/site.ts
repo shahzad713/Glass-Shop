@@ -1,4 +1,4 @@
-import { houseService, repairService } from "./quotation.js";
+import { commercialService, houseService, repairService } from "./quotation.js";
 import { business } from "./business";
 
 /**
@@ -42,6 +42,8 @@ export function whatsappLink(service?: string, area?: string): string {
   let text = `Assalam-o-Alaikum, I visited the ${business.name} website. I need a quotation for ${svc}${loc}.`;
   if (service === houseService) {
     text = "Assalam-o-Alaikum, I need a whole-house quotation. Area / phase: __. House size: __ kanal. Current stage: __. Work needed: __. Drawing or window list: yes / no. What do you need for a site visit?";
+  } else if (service === commercialService) {
+    text = "Assalam-o-Alaikum, I need a commercial glazing quotation. Site / phase: __. Building type and floors: __. Work and quantities: __. BOQ / drawings available: __. Required date: __. Please confirm the next step for measurements.";
   } else if (service === repairService) {
     text = "Assalam-o-Alaikum, I need a glass repair. Area: __. Affected window or door: __. Type of damage: __.";
   }

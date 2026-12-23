@@ -5,7 +5,7 @@ import { Reveal } from "../components/Reveal";
 import { SectionHeading } from "../components/ui/SectionHeading";
 import { OptimizedImage } from "../components/ui/OptimizedImage";
 import { ProjectGallery } from "../components/ui/ProjectGallery";
-import { GoogleRatingBadge } from "../components/ui/GoogleRatingBadge";
+import { GoogleProfile } from "../components/ui/GoogleProfile";
 import { FAQAccordion } from "../components/ui/FAQAccordion";
 import { CTASection } from "../components/ui/CTASection";
 import {
@@ -38,7 +38,7 @@ export function Component() {
       <Seo
         title="Glass & Aluminium Work in Bahria Town Lahore — Labbyak"
         rawTitle
-        description="Based in Bahria Town, we fit windows, doors and glass across Lahore. Request a whole-house quotation, shop front installation or a single repair."
+        description="Our glass shop in Bahria Town, Lahore fits aluminium and uPVC windows, doors and shower cabins. Request a whole-house quote, shop front or repair."
         path="/"
         image="/images/design/residential-glazing.jpg"
         jsonLd={[
@@ -104,6 +104,9 @@ export function Component() {
           />
           <ProjectGallery items={featuredProjects} />
           <div className="mt-10 text-center">
+            <Link className="mb-5 block font-semibold text-glass-700 underline underline-offset-4" to="/commercial-glass-aluminium-lahore">
+              Planning a commercial build? Prepare a glazing brief
+            </Link>
             <Link
               to="/projects"
               className="inline-flex rounded-full border border-graphite-300 px-8 py-3 text-sm font-semibold text-graphite-900 transition-colors hover:bg-graphite-900 hover:text-white"
@@ -198,6 +201,9 @@ export function Component() {
             ))}
           </div>
           <div className="mx-auto mt-6 max-w-2xl text-center leading-relaxed text-graphite-600">
+            <Link className="mb-4 inline-block font-semibold text-glass-700 underline underline-offset-4" to="/service-areas-lahore">
+              Plan a site visit in your area
+            </Link>
             <p>For a site visit, tell us your area, phase and type of work. We’ll confirm timing and any visit charges before you book. You can enter any location on the form.</p>
             <ul className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
               {serviceAreas.map(({ name, example }) => example && (
@@ -214,19 +220,7 @@ export function Component() {
         </div>
       </section>
 
-      {/* Reviews — link to genuine Google profile, no invented quotes here */}
-      <section className="bg-surface py-16 md:py-24">
-        <div className="mx-auto max-w-3xl px-6 text-center">
-          <SectionHeading
-            eyebrow="Reviews"
-            title="Customer reviews"
-            intro="Read what customers have shared about their experience with Labbyak."
-          />
-          <div className="flex justify-center">
-            <GoogleRatingBadge variant="dark" />
-          </div>
-        </div>
-      </section>
+      <GoogleProfile />
 
       {/* FAQs */}
       <section className="bg-white py-16 md:py-24">

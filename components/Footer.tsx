@@ -92,6 +92,11 @@ export function Footer() {
             <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">
               Connect
             </h2>
+            <div className="mb-5 flex flex-col items-start gap-3 text-sm">
+              <a href={business.maps.placeUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">Google Maps</a>
+              <a href={business.maps.directionsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">Get directions</a>
+              <a href={business.maps.profileUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">Google Business Profile</a>
+            </div>
             {business.social.facebook && (
               <a
                 href={business.social.facebook}

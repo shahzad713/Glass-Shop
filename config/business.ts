@@ -1,3 +1,5 @@
+import { googleLinks } from "./googleMaps.js";
+
 /**
  * SINGLE SOURCE OF TRUTH for all editable business details.
  *
@@ -10,9 +12,10 @@
  * null until the owner confirms them.
  */
 
+const name = "Labbyak Glass & Aluminium";
 export const business = {
   /** Exact legal / brand name — British spelling "Aluminium" per owner. */
-  name: "Labbyak Glass & Aluminium",
+  name,
   shortName: "Labbyak Glass",
   wordmark: { title: "Labbyak", subtitle: "Glass & Aluminium" },
   legalName: "Labbyak Glass & Aluminium",
@@ -53,14 +56,12 @@ export const business = {
 
   /**
    * Existing verified Google Maps embed src (from current Contact section).
-   * Used for the map iframe only. `placeUrl` links to the profile/reviews.
+   * Public links use the verified shop identifier.
    */
   maps: {
     embedSrc:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3407.197730726345!2d74.18429597629948!3d31.353522374290797!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391855efdafb81a1%3A0x11a0eb1b9624fbee!2sLabbyak%20Glass%20And%20Aluminum!5e0!3m2!1sen!2sus!4v1765293616212!5m2!1sen!2sus",
-    /** Public link to the Google Business Profile (search by place). */
-    placeUrl:
-      "https://www.google.com/maps/search/?api=1&query=Labbyak%20Glass%20And%20Aluminium%20Bahria%20Town%20Lahore",
+    ...googleLinks(name, "Bahria Town, Lahore"),
   },
 
   /**

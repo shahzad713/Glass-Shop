@@ -15,7 +15,7 @@ export function Component() {
   return (
     <>
       <Seo
-        title="Our Projects in Lahore"
+        title="Glass & Aluminium Projects in Lahore"
         description="Completed glass and aluminium projects across Lahore — villas, offices, shop fronts, apartments and commercial buildings in Bahria Town, DHA and beyond."
         path="/projects"
         jsonLd={[localBusinessSchema(), breadcrumbSchema(crumbs)]}
@@ -44,6 +44,11 @@ export function Component() {
             {group.residential && (
               <Link className="mt-4 inline-block font-semibold text-glass-700 underline" to={housePath}>
                 Plan a whole-house quotation for your home
+              </Link>
+            )}
+            {!group.residential && (
+              <Link className="mt-4 inline-block font-semibold text-glass-700 underline" to="/commercial-glass-aluminium-lahore">
+                Prepare a commercial quotation from drawings or a BOQ
               </Link>
             )}
             <div className="mt-8">

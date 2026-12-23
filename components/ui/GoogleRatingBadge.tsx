@@ -12,10 +12,10 @@ export function GoogleRatingBadge({
   const light = variant === "light";
   return (
     <a
-      href={business.maps.placeUrl}
+      href={business.maps.reviewsUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center gap-2.5 rounded-full border px-4 py-2 ${
+      className={`inline-flex min-h-11 items-center gap-2.5 rounded-full border px-4 py-2 ${
         light
           ? "border-white/25 bg-white/10 backdrop-blur-sm text-white"
           : "border-graphite-200 bg-white text-graphite-800 shadow-card"

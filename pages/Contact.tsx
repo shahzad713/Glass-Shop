@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import type { ContactSelection } from "../components/Layout";
-import { Link, useOutletContext } from "react-router-dom";
+import { Link, useLocation, useOutletContext } from "react-router-dom";
 import { MapPin, Phone, Mail, MessageCircle, Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { Seo } from "../components/Seo";
 import { Breadcrumbs } from "../components/ui/Breadcrumbs";
 import { WhatsAppButton, CallButton } from "../components/ui/Buttons";
+import { MapActions, ReviewActions } from "../components/ui/GoogleProfile";
 import { HouseFields } from "../components/HouseFields";
 import { acceptedEnquiry, emit, serviceCode } from "../components/enquiryEvents";
-import { business, telLink, houseService, serviceAreas, whatsappLink, servicePages } from "@/config";
+import { areaChoices, areaCode, business, commercialService, telLink, houseService, whatsappLink, servicePages } from "@/config";
 import { breadcrumbSchema, localBusinessSchema } from "../components/schema";
 
 const crumbs = [
@@ -24,6 +25,9 @@ export function Component() {
   const started = useRef(false);
   const sending = useRef(false);
   const house = service === houseService;
+  const commercial = service === commercialService;
+  const requestedArea = new URLSearchParams(useLocation().search).get("area");
+  const area = areaChoices.find((name) => areaCode(name) === requestedArea) ?? "";
 
   useEffect(() => {
     if (status === "success") document.getElementById("quote-success")?.focus();
@@ -86,7 +90,8 @@ export function Component() {
   return (
     <>
       <Seo
-        title="Contact Us"
+        title="Glass Shop in Tauheed Block, Bahria Town Lahore"
+        rawTitle
         description={"Contact " + business.name + " in Lahore for a quotation. Call or WhatsApp " + business.phone.display + " or send your requirement through the form."}
         path="/contact"
         jsonLd={[localBusinessSchema(), breadcrumbSchema(crumbs)]}
@@ -99,8 +104,7 @@ export function Component() {
             Contact Us
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-white/85">
-            Tell us your requirement and location. We measure on site and send you
-            a clear quotation.
+            Find our glass shop in Tauheed Block, Bahria Town, Lahore. Call before visiting or request a measurement at your property.
           </p>
         </div>
       </header>
@@ -111,7 +115,7 @@ export function Component() {
           <div className="min-w-0 space-y-6">
             <div className="rounded-2xl border border-graphite-100 bg-white p-6 shadow-card">
               <h2 className="text-lg font-bold text-graphite-900">Get in touch</h2>
-              <Link to="/#service-areas" className="mt-3 inline-block text-sm font-semibold text-glass-700 underline">Check areas we serve</Link>
+              <Link to="/service-areas-lahore" className="mt-3 inline-block text-sm font-semibold text-glass-700 underline">Check areas we serve</Link>
               <ul className="mt-5 space-y-4 text-graphite-600">
                 <li className="flex gap-3">
                   <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-glass-600" aria-hidden="true" />
@@ -162,6 +166,10 @@ export function Component() {
                 referrerPolicy="no-referrer"
                 allowFullScreen
               />
+              <div className="space-y-5 p-5">
+                <MapActions />
+                <div className="border-t border-graphite-100 pt-5"><ReviewActions /></div>
+              </div>
             </div>
           </div>
 
@@ -208,15 +216,22 @@ export function Component() {
                     <select id="service" name="service" value={service} onChange={(event) => setService(event.target.value)} className="w-full rounded-xl border border-graphite-200 bg-surface px-2 py-3 text-graphite-900 sm:px-4">
                       <option value="">Choose a service (optional)</option>
                       <option value={houseService}>{houseService}</option>
+                      <option value={commercialService}>{commercialService}</option>
                       {servicePages.map((page) => <option key={page.slug} value={page.whatsappService}>{page.h1.replace(" in Lahore", "")}</option>)}
                       <option value="Other glass or aluminium work">Other glass or aluminium work</option>
                     </select>
                   </div>
-                  <Field label="Area / phase in Lahore" name="area" placeholder="Select or type any location" />
+                  <Field key={area} defaultValue={area} label="Area, block, phase or city" name="area" placeholder="Select or type any location" />
                   <datalist id="areas">
-                    {serviceAreas.map(({ name }) => <option key={name} value={name} />)}
+                    {areaChoices.map((name) => <option key={name} value={name} />)}
                   </datalist>
+                  {area && <p className="text-sm text-graphite-600">Add your block or phase above. We’ll check site access, timing and any visit charges with you.</p>}
                   <HouseFields active={house} />
+                  {commercial && (
+                    <p className="rounded-xl bg-surface p-4 text-sm leading-relaxed text-graphite-700" id="boq-guidance">
+                      Include building type, floors or units, glazing quantities, BOQ revision and target handover date if known. We can discuss drawings privately.
+                    </p>
+                  )}
 
                   <div>
                     <label htmlFor="message" className="mb-1.5 block text-sm font-medium text-graphite-700">
@@ -224,11 +239,12 @@ export function Component() {
                     </label>
                     <textarea
                       id="message"
+                      aria-describedby={commercial ? "boq-guidance" : undefined}
                       name="message"
                       required
                       maxLength={3000}
                       rows={5}
-                      placeholder={house ? "List rooms, openings and any fitting details you know." : "Tell us what you need, e.g. windows for 3 rooms or a glass shop front."}
+                      placeholder={house ? "List rooms, openings and any fitting details you know." : commercial ? "e.g. 2 office floors, 6 meeting rooms and a glazed entrance" : "Tell us what you need, e.g. windows for 3 rooms or a glass shop front."}
                       className="w-full rounded-xl border border-graphite-200 bg-surface px-4 py-3 text-graphite-900 outline-none transition-colors placeholder:text-graphite-400 focus:border-glass-400 focus:ring-2 focus:ring-glass-100"
                     />
                   </div>
@@ -282,6 +298,7 @@ function Field({
   required = false,
   placeholder,
   autoComplete,
+  defaultValue,
 }: {
   label: string;
   name: string;
@@ -289,6 +306,7 @@ function Field({
   required?: boolean;
   placeholder?: string;
   autoComplete?: string;
+  defaultValue?: string;
 }) {
   return (
     <div>
@@ -305,6 +323,7 @@ function Field({
         required={required}
         placeholder={placeholder}
         autoComplete={autoComplete}
+        defaultValue={defaultValue}
         maxLength={name === "phone" ? 40 : name === "name" ? 100 : 120}
         className="w-full rounded-xl border border-graphite-200 bg-surface px-4 py-3 text-graphite-900 outline-none transition-colors placeholder:text-graphite-400 focus:border-glass-400 focus:ring-2 focus:ring-glass-100"
       />

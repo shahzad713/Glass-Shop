@@ -138,6 +138,11 @@ export function Component() {
                 See the whole-house window schedule
               </Link>
             )}
+            {!project.residential && (
+              <Link className="mt-4 block font-semibold text-glass-700 underline" to="/commercial-glass-aluminium-lahore">
+                Plan a combined glazing quotation for your building
+              </Link>
+            )}
             <Link className="mt-5 inline-flex rounded-full bg-graphite-900 px-6 py-3 text-center text-sm font-semibold text-white" to={quoteTo}>
               Request a similar project
             </Link>

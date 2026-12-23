@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, X, Phone, ChevronDown } from "lucide-react";
-import { housePath, mainNav, servicePages, telLink, business } from "@/config";
+import { areasPath, commercialPath, housePath, mainNav, servicePages, telLink, business } from "@/config";
 import { WhatsAppButton } from "./ui/Buttons";
 
 /** Sticky header with services dropdown + accessible mobile navigation. */
@@ -153,10 +153,12 @@ export function Header() {
                   </Link>
                   {servicesOpen && (
                     <div id="desktop-services" className="absolute left-1/2 top-full -translate-x-1/2 pt-3">
-                      <div className="grid w-[30rem] grid-cols-2 gap-1 rounded-xl border border-graphite-200 bg-white p-2 shadow-elevated">
+                      <div className="grid max-h-[calc(100svh-7rem)] w-[30rem] grid-cols-2 gap-1 overflow-y-auto rounded-xl border border-graphite-200 bg-white p-2 shadow-elevated">
                         <Link className="col-span-2 rounded-lg bg-surface px-3 py-3 text-sm font-semibold text-graphite-900 hover:text-glass-700" to={housePath}>
                           Whole-house glass &amp; windows
                         </Link>
+                        <Link className="rounded-lg bg-surface px-3 py-3 text-sm font-semibold hover:text-glass-700" to={commercialPath}>Commercial projects</Link>
+                        <Link className="rounded-lg bg-surface px-3 py-3 text-sm font-semibold hover:text-glass-700" to={areasPath}>Site visits &amp; areas</Link>
                         {servicePages.map((sp) => (
                           <Link
                             key={sp.slug}
@@ -229,7 +231,11 @@ export function Header() {
       >
         <div className="mobile-menu-content flex h-full flex-col overflow-y-auto overscroll-contain px-6 pt-24">
           <nav className="flex flex-col" aria-label="Mobile">
-            {mainNav.map((item) => (
+            {[...mainNav,
+              { label: "Whole-house quotations", href: housePath },
+              { label: "Commercial projects", href: commercialPath },
+              { label: "Site visits & areas", href: areasPath },
+            ].map((item) => (
               <NavLink
                 key={item.href}
                 to={item.href}

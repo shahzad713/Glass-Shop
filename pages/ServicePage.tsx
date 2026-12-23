@@ -103,6 +103,11 @@ export function Component() {
                 <p className="mt-3 leading-relaxed text-graphite-600">{s.body}</p>
               </Reveal>
             ))}
+            {["office-glass-partitions-lahore", "glass-shop-front-lahore", "aluminium-welding-lahore"].includes(page.slug) && (
+              <Link className="font-semibold text-glass-700 underline underline-offset-4" to="/commercial-glass-aluminium-lahore">
+                Request a combined commercial quotation from a BOQ
+              </Link>
+            )}
             {page.houseLink && (
               <Link className="font-semibold text-glass-700 underline underline-offset-4" to={housePath + "#window-schedule"}>
                 {page.houseLink}
@@ -138,7 +143,7 @@ export function Component() {
       <section className="bg-surface py-12">
         <div className="mx-auto max-w-7xl px-6">
           <h2 className="text-2xl font-bold text-graphite-900">Based in Bahria Town, serving Lahore</h2>
-          <p className="mt-3 max-w-2xl leading-relaxed text-graphite-600">Our base is {business.address.street}, Lahore. We work in Bahria Town, Bahria Orchard and the Lahore societies listed in our <Link to="/#service-areas" className="font-medium underline">service coverage</Link>. Send your area and requirement so we can confirm a site visit and measurement.</p>
+          <p className="mt-3 max-w-2xl leading-relaxed text-graphite-600">Our base is {business.address.street}, Lahore. We work in Bahria Town, Bahria Orchard and the Lahore societies listed in our <Link to="/service-areas-lahore" className="font-medium underline">service coverage</Link>. Send your area and requirement so we can confirm a site visit and measurement.</p>
           <p className="mt-3 max-w-2xl leading-relaxed text-graphite-600">After measurement, we provide a written quotation for materials and fitting. Fabrication and installation follow the agreed specification, with a final check of the finished work.</p>
         </div>
       </section>

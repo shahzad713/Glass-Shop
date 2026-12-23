@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { MessageCircle, Phone, ClipboardList } from "lucide-react";
 import { PageService } from "./ui/Buttons";
-import { trackContactClick } from "./enquiryEvents";
-import { housePath, houseQuote, houseService, servicePages, getServicePage, primaryCity, telLink, whatsappLink } from "@/config";
+import { trackContactClick, trackProfileVisit } from "./enquiryEvents";
+import { commercialPath, commercialQuote, commercialService, housePath, houseQuote, houseService, servicePages, getServicePage, primaryCity, telLink, whatsappLink } from "@/config";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 
@@ -50,7 +50,7 @@ function ScrollToTop() {
 function MobileContactActions({ service }: { service?: string }) {
   const { pathname } = useLocation();
   const slug = servicePages.find((page) => page.whatsappService === service)?.slug;
-  const quoteLink = service === houseService ? houseQuote : slug
+  const quoteLink = service === houseService ? houseQuote : service === commercialService ? commercialQuote : slug
     ? "/contact?service=" + slug + "#quote-form"
     : "/contact#quote-form";
   const actionClass = "flex min-h-11 items-center justify-center gap-1 rounded-xl px-1 text-xs min-[360px]:gap-1.5 min-[360px]:px-2 font-semibold sm:text-sm";
@@ -88,12 +88,14 @@ export interface ContactSelection {
 export default function Layout() {
   const { pathname, search } = useLocation();
   const preset = pathname === "/contact" ? new URLSearchParams(search).get("service") : null;
-  const initialService = preset === "whole-house" ? houseService : getServicePage(preset ?? "")?.whatsappService ?? "";
+  const initialService = preset === "whole-house" ? houseService : preset === "commercial"
+    ? commercialService : getServicePage(preset ?? "")?.whatsappService ?? "";
+  useEffect(() => { trackProfileVisit(search); }, [search]);
   // All query variants hydrate from the same static /contact document.
   const [service, setService] = useState("");
   useEffect(() => { setService(initialService); }, [initialService, pathname]);
   const context = pathname === "/contact" ? service || undefined
-    : pathname === housePath ? houseService : getServicePage(pathname.slice(1))?.whatsappService;
+    : pathname === housePath ? houseService : pathname === commercialPath ? commercialService : getServicePage(pathname.slice(1))?.whatsappService;
   return (
     <PageService.Provider value={context}>
       <div className="flex min-h-screen flex-col" onClickCapture={trackContactClick}>

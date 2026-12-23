@@ -5,7 +5,8 @@ import { join } from "node:path";
 import test from "node:test";
 import { chromium } from "playwright";
 import { preview } from "vite";
-import { housePath, houseQuote, houseService } from "../config/quotation.js";
+import { googleLinks } from "../config/googleMaps.js";
+import { areasPath, commercialPath, commercialService, housePath, houseQuote, houseService } from "../config/quotation.js";
 
 const canonical = "https://www.labbyakglass.com";
 const live = process.env.CHECK_PRODUCTION === "1";
@@ -36,6 +37,7 @@ await test("production pages and enquiries", async (t) => {
         ? route.fulfill({ status: 502, json: { error: "Offline delivery failure" } })
         : route.fulfill({ status: 200, json: { ok: true } });
     }
+    if (req.url() === origin + "/api/google-reviews") return route.fulfill({ status: 204 });
     if (new URL(req.url()).origin !== origin || req.method() !== "GET") return route.abort();
     return route.continue();
   });
@@ -85,7 +87,7 @@ await test("production pages and enquiries", async (t) => {
       assert.deepEqual(data.canonical, [canonical + path], path);
       assert.deepEqual(data.robots, ["index, follow"], path);
       for (const key of ["title", "heading", "description"]) assert.ok(data[key].length === 1 && data[key][0], path + " " + key);
-      assert.ok(data.body?.length > 100 && data.links && data.schema.includes("Organization"), path);
+      assert.ok(data.body?.length > 100 && data.links && data.schema.includes("LocalBusiness"), path);
     }
     assert.deepEqual(rendered, ssg, path);
     await fits();
@@ -103,7 +105,7 @@ await test("production pages and enquiries", async (t) => {
   });
 
   await t.test("direct loads, refreshes and real 404s", async () => {
-    for (const path of ["/", "/about", "/services", housePath, "/projects", "/projects/p1", "/products",
+    for (const path of ["/", "/about", "/services", areasPath, commercialPath, housePath, "/projects", "/projects/p1", "/products",
       "/team", "/contact", "/aluminium-windows-lahore"]) {
       await page.goto(path);
       await checkPage(path, true);
@@ -123,7 +125,7 @@ await test("production pages and enquiries", async (t) => {
       track: (event) => window.events.push(event),
     };
     document.addEventListener("click", (event) => {
-      if (event.target.closest('a[href^="tel:"],a[href^="https://wa.me/"]')) event.preventDefault();
+      if (event.target.closest('a[href^="tel:"],a[target="_blank"]')) event.preventDefault();
     });
   });
   const events = () => page.evaluate(() => window.events);
@@ -279,7 +281,7 @@ await test("production pages and enquiries", async (t) => {
     assert.deepEqual(await events(), [
       { name: "quote_start", page_type: "contact", service: "whole-house" },
       { name: "quote_error", error_class: "delivery" },
-      { name: "generate_lead", service: "whole-house", size_band: "1_kanal", stage: "renovation" },
+      { name: "generate_lead", service: "whole-house", project_type: "residential", size_band: "1_kanal", stage: "renovation" },
     ]);
     await page.getByText("Send another message").click();
     await page.evaluate(() => { window.consent = false; });
@@ -294,6 +296,118 @@ await test("production pages and enquiries", async (t) => {
     assert.equal(submissions[2].service, "glass repair");
     assert.ok(!("size" in submissions[2]) && !("scope" in submissions[2]));
     assert.equal((await events()).length, 3);
+  });
+  await t.test("Lahore visit planning, optional coverage and commercial BOQ on small and large screens", async () => {
+    for (const width of [320, 360, 390, 1440]) {
+      await page.setViewportSize({ width, height: width < 400 ? 800 : 920 });
+      for (const [path, name] of [[areasPath, "areas"], [commercialPath, "commercial"]]) {
+        await go(path);
+        await page.evaluate(() => document.fonts.ready);
+        await fits();
+        if (process.env.SCREEN_DIR) await page.screenshot({ path: join(process.env.SCREEN_DIR, name + width + ".png") });
+      }
+      const draft = new URL(await page.locator('main a[href^="https://wa.me/"]').first().getAttribute("href"));
+      assert.match(draft.searchParams.get("text"), /commercial glazing.*BOQ/i);
+      await page.getByText("Request a commercial quote", { exact: true }).click();
+      await selected(commercialService);
+      await page.waitForSelector("#boq-guidance");
+      await fits();
+      await go(areasPath);
+      const area = page.getByLabel("Area or society");
+      const work = page.getByLabel("Work needed");
+      await area.selectOption("Canal Garden");
+      await page.getByText(/check whether a visit is possible/).waitFor();
+      assert.equal(await page.locator('script[type="application/ld+json"]').evaluateAll((tags) =>
+        tags.some((el) => el.textContent.includes("Canal Garden"))), false);
+      await area.selectOption("DHA Lahore");
+      await work.selectOption("whole-house");
+      await page.getByText("Continue to quotation").click();
+      await selected(houseService);
+      assert.equal(await page.inputValue("#area"), "DHA Lahore");
+      await page.fill("#area", "Other city");
+      await service.selectOption(commercialService);
+      assert.equal(await page.inputValue("#area"), "Other city");
+      await fits();
+    }
+    await go("/contact?area=untrusted&service=invalid");
+    assert.equal(await page.inputValue("#area"), "");
+  });
+
+  await t.test("verified profile, live content fallback, GBP attribution and commercial lead", async () => {
+    const landing = "/?utm_source=google&utm_medium=organic&utm_campaign=gbp";
+    const google = googleLinks("Labbyak Glass & Aluminium", "Bahria Town, Lahore");
+    await go(landing);
+    const profile = page.locator("#google-reviews");
+    await profile.scrollIntoViewIfNeeded();
+    assert.equal(await page.locator("link[rel=canonical]").getAttribute("href"), canonical + "/");
+    const schema = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((s) => JSON.parse(s));
+    const entity = schema.find((s) => s["@type"] === "LocalBusiness");
+    assert.ok(entity.sameAs.includes(google.profileUrl));
+    assert.equal(entity.hasMap, google.placeUrl);
+    assert.equal(entity.aggregateRating, undefined);
+    assert.equal(new URL(google.writeUrl).searchParams.get("placeid"), google.placeId);
+    assert.equal(new URL(google.directionsUrl).searchParams.get("destination_place_id"), google.placeId);
+    assert.equal(new URL(entity.hasMap).searchParams.get("query_place_id"), "ChIJoYH72u9VGDkR7vsklhvroBE");
+    for (const [label, href] of [
+      ["Get directions", google.directionsUrl], ["Google Maps", google.placeUrl],
+      ["Read our Google reviews", google.reviewsUrl], ["Write a review", google.writeUrl],
+    ]) {
+      const button = profile.getByRole("link", { name: label, exact: true }).first();
+      assert.equal(await button.getAttribute("href"), href);
+      await button.click();
+    }
+    await page.locator("footer").getByText("Google Business Profile", { exact: true }).click();
+    assert.deepEqual((await events()).map((e) => e.name), [
+      "gbp_visit", "click_directions", "click_maps", "click_read_reviews", "click_write_review", "click_google_profile",
+    ]);
+    assert.ok((await events()).every((e) => e.source === "gbp"));
+    await page.locator('main a[href="' + commercialPath + '"]').first().click();
+    await page.getByText("Request a commercial quote", { exact: true }).click();
+    await selected(commercialService);
+    await page.fill("#name", "Private business");
+    await page.fill("#phone", "2025550100");
+    await page.fill("#message", "Private BOQ");
+    await submit.click();
+    await page.waitForSelector("#quote-success");
+    assert.equal(submissions.at(-1).service, commercialService);
+    const log = await events();
+    assert.equal(log.filter((e) => e.name === "generate_lead").length, 1);
+    assert.deepEqual(log.at(-1), { name: "generate_lead", service: "commercial", project_type: "commercial",
+      source: "gbp", size_band: "unknown", stage: "unknown" });
+    assert.doesNotMatch(JSON.stringify(log), /Private|BOQ|202555|https:|utm_|@/);
+    await go("/?utm_source=google&utm_medium=organic&utm_campaign=other");
+    assert.deepEqual(await events(), []);
+    await page.evaluate(() => { window.consent = false; });
+    await profile.getByText("Get directions").click();
+    assert.deepEqual(await events(), []);
+  });
+
+  await t.test("visitor sees attributed results only when the reviews API is available", async () => {
+    await page.setViewportSize({ width: 360, height: 820 });
+    let reviewCalls = 0;
+    await page.route("**/api/google-reviews", (route) => {
+      reviewCalls++;
+      return route.fulfill({ json: { rating: 3, count: 2, providers: [], reviews: [{
+        name: "Test author", source: "https://www.google.com/maps/reviews/example",
+        profile: "https://www.google.com/maps/contrib/example", text: "Test-only <markup>", rating: 1,
+      }] } });
+    });
+    await go("/");
+    assert.equal(reviewCalls, 0);
+    const panel = page.locator("#google-reviews");
+    await panel.scrollIntoViewIfNeeded();
+    await panel.getByText("Test-only <markup>", { exact: true }).waitFor();
+    assert.equal(await panel.locator("article").count(), 1);
+    assert.equal(await panel.locator("article a").count(), 2);
+    assert.equal(reviewCalls, 1);
+    await fits();
+    await page.unroute("**/api/google-reviews");
+    await page.route("**/api/google-reviews", (route) => route.fulfill({ status: 502 }));
+    await go("/");
+    await panel.scrollIntoViewIfNeeded();
+    await panel.getByText("Read our Google reviews", { exact: true }).waitFor();
+    assert.equal(await panel.locator("article").count(), 0);
+    await fits();
   });
   assert.deepEqual(issues, []);
 });

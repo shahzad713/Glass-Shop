@@ -27,6 +27,7 @@ export const footerCompanyNav: NavLink[] = [
   { label: "About", href: "/about" },
   { label: "Projects", href: "/projects" },
   { label: "Team", href: "/team" },
+  { label: "Service areas", href: "/service-areas-lahore" },
   { label: "Contact", href: "/contact" },
   { label: "Privacy Policy", href: "/privacy-policy" },
 ];

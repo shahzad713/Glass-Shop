@@ -30,8 +30,7 @@ export function Component() {
         <div className="prose-custom mx-auto max-w-3xl space-y-6 px-6 text-graphite-600 leading-relaxed">
           <p>
             This policy explains what information Labbyak Glass &amp; Aluminium
-            collects through this website and how it is used. We keep this simple
-            and only collect what we need to respond to your enquiry.
+            collects through this website and how it is used.
           </p>
 
           <div>
@@ -69,6 +68,25 @@ export function Component() {
             </p>
           </div>
 
+          <div id="google-maps">
+            <h2 className="text-xl font-bold text-graphite-900">Google Maps terms of use and privacy</h2>
+            <p className="mt-2">
+              The map and customer reviews use Google Maps. By using these features you agree to the{" "}
+              <a className="underline" href="https://policies.google.com/terms">Google Terms of Service</a> and{" "}
+              <a className="underline" href="https://www.google.com/help/terms_maps/">Google Maps Additional Terms</a>.
+              Loading the map, review avatars or links can share your IP address and browser details with Google.
+              The <a className="underline" href="https://policies.google.com/privacy">Google Privacy Policy</a> applies.
+              Reviews are posted and managed on Google. Our review request sends no quotation details.
+            </p>
+          </div>
+          <div>
+            <h2 className="text-xl font-bold text-graphite-900">Optional measurement</h2>
+            <p className="mt-2">
+              When enabled and with your consent, we count visits from our Google Business Profile,
+              map and review clicks, contact actions and quotation outcomes. We use broad project categories
+              and exclude your contact details, draft messages and form text from analytics.
+            </p>
+          </div>
           <div>
             <h2 className="text-xl font-bold text-graphite-900">Data retention</h2>
             <p className="mt-2">

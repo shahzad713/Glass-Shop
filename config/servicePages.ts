@@ -45,7 +45,7 @@ export const servicePages: ServicePage[] = [
     title: "Aluminium Windows in Lahore — Sliding & Casement Options",
     houseLink: "Prepare a room-by-room window schedule",
     metaDescription:
-      "Custom aluminium windows in Lahore — sliding, casement and fixed frames, measured and fitted for homes and commercial buildings. Call or WhatsApp for a quotation.",
+      "Compare sliding, casement and fixed aluminium windows in Lahore. Send opening sizes for a quote covering frames, glass, hardware and installation.",
     intro:
       "We fabricate and install aluminium windows across Lahore for both homes and commercial buildings. Aluminium frames are slim, strong and low-maintenance, making them a practical choice for larger openings and modern facades.",
     sections: [
@@ -99,7 +99,7 @@ export const servicePages: ServicePage[] = [
     title: "Aluminium Doors in Lahore",
     houseLink: "Include doors in a whole-house quotation",
     metaDescription:
-      "Aluminium doors in Lahore for homes, offices and shops — sliding, hinged and heavy-duty frames, measured and professionally fitted. Call or WhatsApp for a quotation.",
+      "Compare sliding and hinged aluminium doors for homes, offices and shops in Lahore. Ask for a site measurement and a quote including hardware and fitting.",
     intro:
       "We make and fit aluminium doors for homes, offices and commercial entrances across Lahore. Aluminium is strong, light and holds its finish, which suits doors that are opened and closed all day.",
     sections: [
@@ -252,7 +252,7 @@ export const servicePages: ServicePage[] = [
     h1: "Office Glass Partitions in Lahore",
     title: "Office Glass Partitions in Lahore",
     metaDescription:
-      "Office glass partitions in Lahore — frameless and framed 12mm toughened glass partitions with optional frosted film for privacy. Call or WhatsApp for a quotation.",
+      "Plan office glass partitions in Lahore. Compare framed and frameless meeting rooms, privacy film and door fittings. Request a site visit and written quote.",
     intro:
       "We install office glass partitions across Lahore to create bright, modern workspaces without heavy walls. Glass partitions let light through while still dividing meeting rooms, cabins and open areas.",
     sections: [
@@ -281,7 +281,7 @@ export const servicePages: ServicePage[] = [
       "Offices, clinics and commercial spaces",
     ],
     image: "/images/glass-mirrors/office-glass-partitions.png",
-    imageAlt: "Frameless glass office partitions dividing a modern Lahore workspace",
+    imageAlt: "Glass office partitions along a corridor with glazed meeting rooms",
     whatsappService: "office glass partitions",
     ctaHeading: "Modernise your office with glass partitions",
     faqs: [
@@ -330,7 +330,7 @@ export const servicePages: ServicePage[] = [
       "Measured to your bathroom size",
     ],
     image: "/images/glass-mirrors/shower-glass-enclosures.png",
-    imageAlt: "Frameless tempered glass shower enclosure fitted in a Lahore bathroom",
+    imageAlt: "Clear shower enclosure with a hinged glass door beside a vanity",
     whatsappService: "a shower glass cabin",
     ctaHeading: "Get a made-to-measure shower cabin",
     faqs: [
@@ -359,7 +359,7 @@ export const servicePages: ServicePage[] = [
         body: "Choose frameless glass balustrades or glass panels with stainless-steel fittings and handrails. Toughened or laminated glass is used for strength and safety.",
       },
       {
-        heading: "Stairs, balconies and terraces",
+        heading: "Glass staircase railings, balconies and terraces",
         body: "Glass railings suit staircases, balconies and rooftop terraces where you want the view kept open. We measure and fit each panel securely.",
       },
       {
@@ -480,7 +480,7 @@ export const servicePages: ServicePage[] = [
       "Measured and fitted on site",
     ],
     image: "/images/upvc-solutions/soundproof-glazing.png",
-    imageAlt: "Double-glazed window unit fitted in a Lahore home",
+    imageAlt: "Cutaway of a multi-pane glazing unit and its frame",
     whatsappService: "double-glazed windows",
     ctaHeading: "Interested in double-glazed windows?",
     faqs: [

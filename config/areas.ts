@@ -18,7 +18,7 @@ const coverage: ServiceArea[] = [
     example: { id: "p2", label: "Phase 6 office partitions" },
   },
   { name: "Valencia Town", approved: true, example: { id: "p11", label: "Replacement windows" } },
-  { name: "Fazaia Housing", approved: true },
+  { name: "Fazaia Housing Scheme", approved: true },
   { name: "Johar Town", approved: true },
   { name: "Askari 11", approved: true },
   { name: "Zaitoon Colony", approved: true },
@@ -26,3 +26,13 @@ const coverage: ServiceArea[] = [
 
 export const serviceAreas = coverage.filter((area) => area.approved);
 export const primaryCity = "Lahore";
+
+// These are enquiry choices only. Keep them out of approved coverage and JSON-LD.
+export const visitRequests = [
+  "Canal Garden", "Sukh Chayn Gardens", "Izmir Town", "Jubilee Town", "LDA Avenue 1",
+  "DHA Rahbar", "DHA EME", "Etihad Town", "New Lahore City", "Wapda Town",
+  "AWT Housing Scheme", "NFC Phase 2", "Sui Gas Housing Society Phase 2",
+];
+
+export const areaChoices = [...serviceAreas.map(({ name }) => name), ...visitRequests];
+export const areaCode = (name: string) => name.toLowerCase().replaceAll(" ", "-");

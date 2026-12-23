@@ -20,7 +20,7 @@ export function Component() {
     <>
       <Seo
         title="About Labbyak Glass & Aluminium"
-        description="Labbyak Glass & Aluminium is a Lahore-based glass and aluminium business in Tauheed Block, Bahria Town — supplying and fitting windows, doors, shop fronts, partitions and glass work for homes and businesses."
+        description="Meet the team at our Tauheed Block shop in Bahria Town, Lahore. See how we measure, fabricate and fit windows, doors and glass for homes and businesses."
         path="/about"
         jsonLd={[localBusinessSchema(), breadcrumbSchema(crumbs)]}
       />
@@ -152,6 +152,7 @@ export function Component() {
             <h2 className="text-2xl font-bold tracking-tight text-graphite-900">
               Areas we serve
             </h2>
+            <Link to="/service-areas-lahore" className="mt-4 inline-block font-semibold text-glass-700 underline">Check site visit arrangements</Link>
             <div className="mt-5 flex flex-wrap gap-2.5">
               {serviceAreas.map((a) => (
                 <span
@@ -180,7 +181,7 @@ export function Component() {
               </li>
               <li className="flex gap-3">
                 <Star className="mt-0.5 h-5 w-5 shrink-0 text-bronze-400" aria-hidden="true" />
-                <a href={business.maps.placeUrl} target="_blank" rel="noopener noreferrer" className="underline">
+                <a href={business.maps.reviewsUrl} target="_blank" rel="noopener noreferrer" className="underline">
                   Read our Google reviews
                 </a>
               </li>

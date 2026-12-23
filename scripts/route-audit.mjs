@@ -4,6 +4,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, extname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { googleLinks } from "../config/googleMaps.js";
 import { parse } from "parse5";
 import { decodeXML } from "entities";
 
@@ -14,6 +15,7 @@ if (!SITE || !existsSync(DIST)) {
   console.error("Route audit failed: production SITE_URL or built dist directory is missing.");
   process.exit(1);
 }
+const google = googleLinks("Labbyak Glass & Aluminium", "Bahria Town, Lahore");
 const ORIGIN = new URL(SITE).origin;
 const NOINDEX_ROUTES = new Set(["/404", "/privacy-policy"]);
 const globalErrors = [];
@@ -56,6 +58,18 @@ const pages = walk(DIST).sort().map((file) => {
   const robots = robotTags.map((node) => attr(node, "content") || "").join(", ");
   const h1s = document.nodes.filter((node) => node.tagName === "h1");
   const errors = [];
+  const main = document.nodes.find((node) => node.tagName === "main");
+  const headings = main ? descendants(main).filter((n) => /^h[1-6]$/.test(n.tagName)) : [];
+  let lastLevel = 0;
+  for (const heading of headings) {
+    const level = Number(heading.tagName[1]);
+    if (level > lastLevel + 1) errors.push("Heading skips a level at " + compact(content(heading)));
+    lastLevel = level;
+  }
+  for (const img of document.nodes.filter((n) => n.tagName === "img")) {
+    if (attr(img, "alt") === undefined) errors.push("Image missing alt attribute");
+    if (!(Number(attr(img, "width")) > 0 && Number(attr(img, "height")) > 0)) errors.push("Image missing dimensions " + attr(img, "src"));
+  }
   for (const [label, matches] of [["title", titles], ["meta description", descriptions], ["canonical", canonicals]]) {
     if (matches.length !== 1) errors.push("Expected one " + label + "; found " + matches.length);
   }
@@ -174,7 +188,11 @@ function validateSchema(page, node) {
   if ("aggregateRating" in node || "review" in node || hasType(node, "Review") || hasType(node, "AggregateRating")) {
     page.errors.push("Rating/review schema is forbidden: no verified eligible rating source is configured");
   }
-  if (hasType(node, "Organization")) {
+  if (hasType(node, "LocalBusiness")) {
+    if (node.hasMap !== google.placeUrl || !Array.isArray(node.sameAs) ||
+        !node.sameAs.includes(google.profileUrl) || !node.sameAs.includes(google.placeUrl)) {
+      page.errors.push("Business identity does not link to its verified profile and map");
+    }
     for (const field of ["@id", "name", "url", "telephone", "email", "logo", "image"]) {
       if (!nonempty(node[field])) page.errors.push("Business schema missing " + field);
     }
@@ -257,7 +275,16 @@ for (const page of pages) {
       catch { return false; }
     })
   )) page.errors.push("No incoming crawlable links");
-  if (!page.noindex && !page.schemaTypes.has("Organization")) page.errors.push("Indexable page missing Organization schema");
+  if (["/", "/contact"].includes(page.route)) {
+    const hrefs = new Set(page.document.nodes.filter((n) => n.tagName === "a").map((n) => attr(n, "href")));
+    for (const key of ["profileUrl", "placeUrl", "directionsUrl", "reviewsUrl", "writeUrl"]) {
+      if (!hrefs.has(google[key])) page.errors.push("Missing profile action " + key);
+    }
+  }
+  if (page.route.endsWith("-lahore") && page.route !== "/service-areas-lahore" && !page.schemaTypes.has("Service")) {
+    page.errors.push("Missing service schema");
+  }
+  if (!page.noindex && !page.schemaTypes.has("LocalBusiness")) page.errors.push("Indexable page missing LocalBusiness schema");
   if (!page.noindex && page.route !== "/" && !page.schemaTypes.has("BreadcrumbList")) page.errors.push("Indexable inner page missing BreadcrumbList schema");
   if (page.route === "/" && !page.schemaTypes.has("WebSite")) page.errors.push("Homepage missing WebSite schema");
 }

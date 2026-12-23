@@ -22,11 +22,11 @@ const areaServed = [
   ...serviceAreas.map(({ name }) => ({ "@type": "Place", name })),
 ];
 
-// Keep the existing entity ID. The published block is not a complete storefront address.
+// The owner confirmed the physical shop. Keep one stable entity across all pages.
 export function localBusinessSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "LocalBusiness",
     "@id": LOCALBUSINESS_ID,
     name: business.name,
     logo: `${SITE_URL}/android-chrome-512x512.png`,
@@ -36,9 +36,8 @@ export function localBusinessSchema() {
     email: business.email,
     address: postalAddress(),
     areaServed,
-    ...(business.social.facebook
-      ? { sameAs: [business.social.facebook] }
-      : {}),
+    hasMap: business.maps.placeUrl,
+    sameAs: [business.maps.profileUrl, business.maps.placeUrl, business.social.facebook].filter(Boolean),
   };
 }
 
