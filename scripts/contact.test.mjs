@@ -224,6 +224,48 @@ await test('contact endpoint (offline)', async (t) => {
     assert.ok(!delivery.html.includes('<img '));
   });
 
+  await t.test('all house options reach both email versions without shortening the requirement', async () => {
+    const message = "x".repeat(3000);
+    const details = {
+      service: 'Whole-house glass & windows', size: '2 kanal', stage: 'Grey structure',
+      scope: ['Doors', 'uPVC windows'], start: '1–3 months', drawings: 'Yes', units: '4',
+    };
+    const result = await request({ ...valid, ...details, message });
+    assert.equal(result.status, 200);
+    const delivery = sent.at(-1);
+    for (const [label, value] of Object.entries({
+      'Plot size': '2 kanal', 'Current stage': 'Grey structure', 'Work needed': 'Doors, uPVC windows',
+      'Drawings or window list': 'Yes', 'Expected start': '1–3 months', Units: '4',
+    })) {
+      assert.ok(delivery.text.includes(label + ': ' + value));
+      assert.ok(delivery.html.includes('<strong>' + label + '</strong></td><td>' + value + '</td>'));
+    }
+    assert.ok(delivery.text.endsWith(message));
+    assert.ok(delivery.html.includes('Whole-house glass &amp; windows'));
+    assert.equal((await request({ ...valid, service: details.service })).status, 200);
+    assert.equal((await request({ ...valid, size: '2 kanal', scope: ['Doors'] })).status, 200);
+    assert.doesNotMatch(sent.at(-1).text, /Plot size|Work needed/);
+  });
+
+  await t.test('rejects invalid house choices and malformed lists before delivery', async () => {
+    const count = sent.length;
+    for (const invalid of [
+      { size: 'unknown' }, { stage: {} }, { units: '-2' }, { units: 10 }, { drawings: false },
+      { start: '<b>now</b>' }, { scope: 'Doors' }, { scope: [null] }, { scope: ['Other'] },
+    ]) {
+      const result = await request({ ...valid, service: 'Whole-house glass & windows', ...invalid });
+      assert.equal(result.status, 400);
+    }
+    assert.equal(sent.length, count);
+  });
+
+  await t.test('provider HTTP success with no message ID is not acceptance', async () => {
+    const previous = fetchResponse;
+    fetchResponse = () => new Response('{}', { status: 200 });
+    try { assert.equal((await request()).status, 502); }
+    finally { fetchResponse = previous; }
+  });
+
   await t.test('email is optional and omitted from reply-to when absent', async () => {
     const result = await request({ ...valid, email: '', area: '', service: '' });
     assert.equal(result.status, 200);

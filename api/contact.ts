@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+import { houseFields, houseService, scopeOptions } from "../config/quotation.js";
 
 /**
  * Serverless contact endpoint (Vercel Node function).
@@ -67,6 +68,27 @@ function safeParse(s: string): Record<string, unknown> {
   }
 }
 
+function houseDetails(body: Record<string, unknown>): [string, string][] | null {
+  const rows: [string, string][] = [];
+  for (const [name, field] of Object.entries(houseFields)) {
+    const value = body[name];
+    if (value === undefined || value === "") continue;
+    if (typeof value !== "string" || !field.options.includes(value)) return null;
+    rows.push([field.label, value]);
+  }
+  const scope = body.scope === undefined ? [] : body.scope;
+  if (!Array.isArray(scope) || scope.length > scopeOptions.length ||
+      scope.some((item) => !scopeOptions.includes(item))) return null;
+  if (scope.length) rows.push(["Work needed", [...new Set(scope)].join(", ")]);
+
+  const units = body.units;
+  if (units !== undefined && units !== "") {
+    if (typeof units !== "string" || !/^[1-9][0-9]{0,5}$/.test(units)) return null;
+    rows.push(["Units", units]);
+  }
+  return rows;
+}
+
 export default async function handler(req: any, res: any) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -116,6 +138,11 @@ export default async function handler(req: any, res: any) {
     return res.status(400).json({ error: "Please enter a valid phone or WhatsApp number." });
   }
 
+  const details = service === houseService ? houseDetails(body) : [];
+  if (!details) {
+    return res.status(400).json({ error: "Please check your house details and try again." });
+  }
+
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     console.error("RESEND_API_KEY is not set");
@@ -124,6 +151,10 @@ export default async function handler(req: any, res: any) {
 
   const resend = new Resend(apiKey);
 
+  const extraHtml = details.map(([label, value]) =>
+    "<tr><td><strong>" + esc(label) + "</strong></td><td>" + esc(value) + "</td></tr>"
+  ).join("");
+  const extraText = details.map(([label, value]) => "\n" + label + ": " + value).join("");
   const html = `
     <h2>New website enquiry &mdash; Labbyak Glass &amp; Aluminium</h2>
     <table cellpadding="6" style="border-collapse:collapse;font-family:sans-serif">
@@ -132,13 +163,14 @@ export default async function handler(req: any, res: any) {
       <tr><td><strong>Email</strong></td><td>${email ? esc(email) : "-"}</td></tr>
       <tr><td><strong>Area</strong></td><td>${area ? esc(area) : "-"}</td></tr>
       <tr><td><strong>Service</strong></td><td>${service ? esc(service) : "-"}</td></tr>
+      ${extraHtml}
       <tr><td valign="top"><strong>Message</strong></td><td>${esc(message).replace(/\n/g, "<br>")}</td></tr>
     </table>
   `;
-  const text = `New website enquiry\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email || "-"}\nArea: ${area || "-"}\nService: ${service || "-"}\n\nMessage:\n${message}`;
+  const text = `New website enquiry\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email || "-"}\nArea: ${area || "-"}\nService: ${service || "-"}${extraText}\n\nMessage:\n${message}`;
 
   try {
-    const { error } = await resend.emails.send({
+    const { data, error } = await resend.emails.send({
       from: `Labbyak Website <${FROM_EMAIL}>`,
       to: [TO_EMAIL],
       replyTo: email && EMAIL_RE.test(email) ? email : undefined,
@@ -147,16 +179,16 @@ export default async function handler(req: any, res: any) {
       text,
     });
 
-    if (error) {
-      console.error("Resend error:", error);
+    if (error || !data?.id) {
+      console.error("Email provider did not confirm the enquiry");
       return res
         .status(502)
         .json({ error: "Could not send your message. Please call or WhatsApp us." });
     }
 
     return res.status(200).json({ ok: true });
-  } catch (err) {
-    console.error("Contact handler error:", err);
+  } catch {
+    console.error("Enquiry delivery failed");
     return res.status(500).json({ error: "Something went wrong. Please try again." });
   }
 }

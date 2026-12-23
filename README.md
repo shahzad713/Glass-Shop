@@ -14,7 +14,7 @@ aluminium business in Tauheed Block, Bahria Town, Lahore.
 **Prerequisites:** Node.js 24 (used for the build and native TypeScript contact tests).
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -34,12 +34,31 @@ npm run dev
 All editable business facts live in `config/` (single source of truth) — never
 hardcode them in components:
 
-- `config/business.ts` — name, phone, address, rating, maps, social
+- `config/business.ts` — name, phone, address, maps, social
 - `config/site.ts` — canonical URL, SEO defaults, link helpers
 - `config/servicePages.ts`, `config/faqs.ts`, `config/areas.ts`, etc.
 - `data.ts` — services, projects, team, products
 
-See `CLAUDE.md` for the full project guide and content/SEO/security rules.
+### Browser checks
+
+Run the production build first. Install the matching Chromium shell with
+`npx playwright install chromium --only-shell`. Run `npm run test:browser`
+to check the static site using Vite in multi-page mode. With `CHECK_PRODUCTION=1`
+the same suite checks the canonical host. Playwright intercepts contact POSTs
+and blocks third-party requests in both modes. The API tests separately mock
+the email provider. Neither suite confirms delivery to the inbox.
+
+### Optional enquiry analytics
+
+Tracking is off by default. No tag, cookies, automatic outbound tracking or form
+capture are installed. To enable approved measurement, supply a first-party
+`window.labbyakAnalytics` adapter during app startup with a synchronous
+`hasConsent()` returning true only while measurement consent is active and
+a `track(event)` function. Forward only the named fields in
+`components/enquiryEvents.ts`. Disable provider auto-capture of URLs, referrers,
+link text, form values and destinations. Do not register additional click or
+submit listeners. Count calls and WhatsApp clicks as intent. Only confirmed
+email acceptance triggers `generate_lead`. Qualification is recorded separately.
 
 ## Environment variables
 

@@ -23,6 +23,9 @@
   main [id] {
     scroll-margin-top: 6rem;
   }
+  html {
+    scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+  }
   /* Visible keyboard focus everywhere */
   :focus-visible {
     outline: 2px solid theme("colors.glass.500");
@@ -50,6 +53,11 @@
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* On the form page the quick links are in normal flow, clear of every input. */
+.mobile-action-clearance:has(#quote-form) {
+  padding-bottom: 0;
 }
 
 /* Keep page content and menu links clear of phone safe areas. */

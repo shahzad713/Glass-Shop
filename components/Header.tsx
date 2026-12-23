@@ -113,7 +113,7 @@ export function Header() {
               className="h-9 w-9 shrink-0"
             />
             <span>
-              {business.shortName}<span className="block text-glass-600 sm:inline"> &amp; Aluminium</span>
+              {business.shortName}<span className={solid ? "block text-glass-600 sm:inline" : "block text-glass-200 sm:inline"}> &amp; Aluminium</span>
             </span>
           </Link>
 
@@ -173,7 +173,7 @@ export function Header() {
                   className={({ isActive }) =>
                     `text-sm font-medium transition-colors hover:text-glass-600 ${
                       isActive
-                        ? "text-glass-600"
+                        ? (solid ? "text-glass-600" : "text-glass-200")
                         : solid
                           ? "text-graphite-600"
                           : "text-white/90"

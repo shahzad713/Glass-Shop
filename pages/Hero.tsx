@@ -26,7 +26,7 @@ export function Hero() {
           <h1 className="text-4xl font-bold leading-tight tracking-tight text-white md:text-6xl">
             Glass &amp; Aluminium Work in {primaryCity}
           </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/85">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
             Building or renovating in Bahria Town, Lahore? Share a room list for
             aluminium or uPVC windows, doors, shower cabins and railings. We can
             arrange a site visit and a written quotation.
@@ -38,7 +38,7 @@ export function Hero() {
             <WhatsAppButton size="lg" />
             <CallButton
               size="lg"
-              className="border border-white/50 text-white hover:bg-white/10"
+              className="hidden border border-white/50 text-white hover:bg-white/10 sm:inline-flex"
             >
               Call {business.phone.display}
             </CallButton>

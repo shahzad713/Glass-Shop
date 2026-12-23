@@ -1,7 +1,9 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { MessageCircle, Phone, ClipboardList } from "lucide-react";
-import { getServicePage, primaryCity, telLink, whatsappLink } from "@/config";
+import { PageService } from "./ui/Buttons";
+import { trackContactClick } from "./enquiryEvents";
+import { housePath, houseQuote, houseService, servicePages, getServicePage, primaryCity, telLink, whatsappLink } from "@/config";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 
@@ -24,6 +26,7 @@ function ScrollToTop() {
     const scrollToTarget = () => {
       const target = document.getElementById(targetId);
       if (!target) return false;
+      if (target instanceof HTMLElement && target.hasAttribute("tabindex")) target.focus({ preventScroll: true });
       target.scrollIntoView({ block: "start" });
       observer?.disconnect();
       window.clearTimeout(timeout);
@@ -44,23 +47,25 @@ function ScrollToTop() {
   return null;
 }
 
-function MobileContactActions() {
-  const { pathname, search } = useLocation();
-  const service = getServicePage(pathname.replace(/^\/|\/$/g, ""))
-    ?? (pathname === "/contact" ? getServicePage(new URLSearchParams(search).get("service") ?? "") : undefined);
-  const quoteLink = service
-    ? `/contact?service=${encodeURIComponent(service.slug)}#quote-form`
+function MobileContactActions({ service }: { service?: string }) {
+  const { pathname } = useLocation();
+  const slug = servicePages.find((page) => page.whatsappService === service)?.slug;
+  const quoteLink = service === houseService ? houseQuote : slug
+    ? "/contact?service=" + slug + "#quote-form"
     : "/contact#quote-form";
   const actionClass = "flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-semibold sm:text-sm";
 
   return (
-    <nav aria-label="Quick contact" className="mobile-contact-actions fixed inset-x-0 bottom-0 z-30 border-t border-graphite-200 bg-white/95 px-3 pt-2 backdrop-blur-md xl:hidden">
+    <nav aria-label="Quick contact" className={
+      "mobile-contact-actions inset-x-0 bottom-0 z-30 border-t border-graphite-200 bg-white/95 px-3 pt-2 backdrop-blur-md xl:hidden" +
+      (pathname === "/contact" ? "" : " fixed")
+    }>
       <div className="mx-auto grid max-w-xl grid-cols-3 gap-2">
         <a href={telLink} className={`${actionClass} bg-surface text-graphite-900`}>
           <Phone className="h-4 w-4" aria-hidden="true" />
           Call
         </a>
-        <a href={whatsappLink(service?.whatsappService, primaryCity)} target="_blank" rel="noopener noreferrer" className={`${actionClass} bg-[#25D366] text-graphite-950`}>
+        <a href={whatsappLink(service, primaryCity)} target="_blank" rel="noopener noreferrer" className={`${actionClass} bg-[#25D366] text-graphite-950`}>
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
           WhatsApp
         </a>
@@ -73,19 +78,35 @@ function MobileContactActions() {
   );
 }
 
+export interface ContactSelection {
+  initialService: string;
+  service: string;
+  setService: (value: string) => void;
+}
+
 /** Root layout: header + routed content + footer. */
 export default function Layout() {
+  const { pathname, search } = useLocation();
+  const preset = pathname === "/contact" ? new URLSearchParams(search).get("service") : null;
+  const initialService = preset === "whole-house" ? houseService : getServicePage(preset ?? "")?.whatsappService ?? "";
+  // All query variants hydrate from the same static /contact document.
+  const [service, setService] = useState("");
+  useEffect(() => { setService(initialService); }, [initialService, pathname]);
+  const context = pathname === "/contact" ? service || undefined
+    : pathname === housePath ? houseService : getServicePage(pathname.slice(1))?.whatsappService;
   return (
-    <div className="flex min-h-screen flex-col">
-      <ScrollToTop />
-      <Header />
-      <div id="page-content" className="mobile-action-clearance flex flex-grow flex-col">
-        <main id="main" tabIndex={-1} className="flex-grow">
-          <Outlet />
-        </main>
-        <Footer />
-        <MobileContactActions />
+    <PageService.Provider value={context}>
+      <div className="flex min-h-screen flex-col" onClickCapture={trackContactClick}>
+        <ScrollToTop />
+        <Header />
+        <div id="page-content" className="mobile-action-clearance flex flex-grow flex-col">
+          <main id="main" tabIndex={-1} className="flex-grow">
+            <Outlet context={{ initialService, service, setService } satisfies ContactSelection} />
+          </main>
+          <Footer />
+          <MobileContactActions service={context} />
+        </div>
       </div>
-    </div>
+    </PageService.Provider>
   );
 }

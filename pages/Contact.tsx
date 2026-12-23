@@ -1,10 +1,13 @@
-import { useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import type { ContactSelection } from "../components/Layout";
+import { Link, useOutletContext } from "react-router-dom";
 import { MapPin, Phone, Mail, MessageCircle, Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { Seo } from "../components/Seo";
 import { Breadcrumbs } from "../components/ui/Breadcrumbs";
 import { WhatsAppButton, CallButton } from "../components/ui/Buttons";
-import { business, whatsappLink, servicePages } from "@/config";
+import { HouseFields } from "../components/HouseFields";
+import { acceptedEnquiry, emit, serviceCode } from "../components/enquiryEvents";
+import { business, telLink, houseService, serviceAreas, whatsappLink, servicePages } from "@/config";
 import { breadcrumbSchema, localBusinessSchema } from "../components/schema";
 
 const crumbs = [
@@ -15,19 +18,39 @@ const crumbs = [
 type Status = "idle" | "submitting" | "success" | "error";
 
 export function Component() {
-  const [searchParams] = useSearchParams();
-  const selectedService = servicePages.find((page) => page.slug === searchParams.get("service"));
+  const { initialService, service, setService } = useOutletContext<ContactSelection>();
   const [status, setStatus] = useState<Status>("idle");
-  const [error, setError] = useState<string>("");
+  const [error, setError] = useState("");
+  const started = useRef(false);
+  const sending = useRef(false);
+  const house = service === houseService;
+
+  useEffect(() => {
+    if (status === "success") document.getElementById("quote-success")?.focus();
+    if (status === "error") document.getElementById("quote-error")?.focus();
+  }, [status]);
+
+  function startAttempt() {
+    if (started.current) return;
+    started.current = true;
+    emit({ name: "quote_start", page_type: "contact", service: serviceCode(initialService) });
+  }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (status === "submitting") return;
+    if (sending.current) return;
+    startAttempt();
+    sending.current = true;
     setStatus("submitting");
     setError("");
 
     const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form).entries());
+    const fields = new FormData(form);
+    const data = {
+      ...Object.fromEntries(fields),
+      ...(house && { scope: fields.getAll("scope") }),
+    };
+    let failure: "network" | "validation" | "rate_limit" | "delivery" = "network";
 
     try {
       const res = await fetch("/api/contact", {
@@ -37,16 +60,26 @@ export function Component() {
         signal: AbortSignal.timeout(20000),
       });
 
-      const body = await res.json().catch(() => ({}));
-      if (!res.ok || body.ok !== true) {
-        throw new Error(body.error || "Something went wrong. Please try again.");
+      const body = await res.json().catch(() => null);
+      if (!res.ok || body?.ok !== true || fields.get("company")) {
+        failure = res.status === 429 ? "rate_limit"
+          : [400, 413].includes(res.status) ? "validation" : "delivery";
+        throw new Error(res.status === 413 ? "Please shorten your message and try again."
+          : body?.error || "We could not confirm delivery. Please call or WhatsApp us.");
       }
 
+      acceptedEnquiry(fields);
       setStatus("success");
-      form.reset();
+      started.current = false;
     } catch (err) {
+      const timedOut = err instanceof Error && err.name === "TimeoutError";
+      emit({ name: "quote_error", error_class: timedOut ? "timeout" : failure });
       setStatus("error");
-      setError(err instanceof Error && err.name !== "TimeoutError" ? err.message : "The request timed out. Please call or WhatsApp us.");
+      setError(timedOut ? "The request timed out. Please call or WhatsApp us."
+        : failure === "network" ? "Check your connection and try again, or call us."
+        : err instanceof Error ? err.message : "Please try again.");
+    } finally {
+      sending.current = false;
     }
   }
 
@@ -54,7 +87,7 @@ export function Component() {
     <>
       <Seo
         title="Contact Us"
-        description="Contact Labbyak Glass & Aluminium in Lahore for a quotation. Call or WhatsApp 0302 0999713, or send us your requirement through the form. Based in Tauheed Block, Bahria Town."
+        description={"Contact " + business.name + " in Lahore for a quotation. Call or WhatsApp " + business.phone.display + " or send your requirement through the form."}
         path="/contact"
         jsonLd={[localBusinessSchema(), breadcrumbSchema(crumbs)]}
       />
@@ -75,9 +108,10 @@ export function Component() {
       <section className="bg-surface py-16 md:py-24">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[1fr_1.1fr]">
           {/* Contact details */}
-          <div className="space-y-6">
+          <div className="min-w-0 space-y-6">
             <div className="rounded-2xl border border-graphite-100 bg-white p-6 shadow-card">
               <h2 className="text-lg font-bold text-graphite-900">Get in touch</h2>
+              <Link to="/#service-areas" className="mt-3 inline-block text-sm font-semibold text-glass-700 underline">Check areas we serve</Link>
               <ul className="mt-5 space-y-4 text-graphite-600">
                 <li className="flex gap-3">
                   <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-glass-600" aria-hidden="true" />
@@ -99,7 +133,7 @@ export function Component() {
                 <li className="flex gap-3">
                   <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-glass-600" aria-hidden="true" />
                   <a
-                    href={whatsappLink()}
+                    href={whatsappLink(service || undefined)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-glass-600"
@@ -109,7 +143,7 @@ export function Component() {
                 </li>
               </ul>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <WhatsAppButton />
+                <WhatsAppButton service={service || undefined} />
                 <CallButton className="border border-graphite-300 text-graphite-900 hover:bg-graphite-900 hover:text-white">
                   Call now
                 </CallButton>
@@ -125,16 +159,16 @@ export function Component() {
                 height="300"
                 style={{ border: 0 }}
                 loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
+                referrerPolicy="no-referrer"
                 allowFullScreen
               />
             </div>
           </div>
 
           {/* Form */}
-          <div id="quote-form" className="scroll-mt-28 rounded-2xl border border-graphite-100 bg-white p-6 shadow-card md:p-8" aria-live="polite">
+          <div id="quote-form" tabIndex={-1} className="min-w-0 scroll-mt-28 rounded-2xl border border-graphite-100 bg-white p-4 shadow-card sm:p-6 md:p-8">
             {status === "success" ? (
-              <div className="flex flex-col items-center py-12 text-center">
+              <div id="quote-success" tabIndex={-1} role="status" className="flex flex-col items-center py-12 text-center">
                 <CheckCircle2 className="h-14 w-14 text-green-600" aria-hidden="true" />
                 <h2 className="mt-4 text-xl font-bold text-graphite-900">
                   Thank you — message sent
@@ -145,56 +179,64 @@ export function Component() {
                 </p>
                 <button
                   type="button"
-                  onClick={() => setStatus("idle")}
+                  onClick={() => { setService(initialService); setStatus("idle"); document.getElementById("quote-form")?.focus(); }}
                   className="mt-6 rounded-full border border-graphite-300 px-6 py-2.5 text-sm font-semibold text-graphite-900 transition-colors hover:bg-graphite-100"
                 >
                   Send another message
                 </button>
               </div>
             ) : (
-              <form method="post" action="/api/contact" onSubmit={handleSubmit} className="space-y-5" aria-busy={status === "submitting"}>
+              <form method="post" action="/api/contact" onSubmit={handleSubmit} onInput={startAttempt} onChange={startAttempt} className="space-y-5" aria-busy={status === "submitting"}>
                 <h2 className="text-lg font-bold text-graphite-900">
-                  Request a quotation
+                  {house ? "Request a house quotation" : "Request a quotation"}
                 </h2>
 
-                {/* Honeypot — hidden from users, catches bots */}
-                <div className="hidden" aria-hidden="true">
-                  <label htmlFor="company">Company (leave blank)</label>
-                  <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" />
-                </div>
+                <fieldset disabled={status === "submitting"} className="min-w-0 space-y-5">
+                  {/* Honeypot — hidden from users, catches bots */}
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="company">Company (leave blank)</label>
+                    <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" />
+                  </div>
 
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <Field label="Your name" name="name" required autoComplete="name" />
-                  <Field label="Phone number" name="phone" type="tel" required autoComplete="tel" />
-                </div>
-                <Field label="Email (optional)" name="email" type="email" autoComplete="email" />
-                <div>
-                  <label htmlFor="service" className="mb-1.5 block text-sm font-medium text-graphite-700">Service</label>
-                  <select id="service" name="service" key={selectedService?.slug ?? "general"} defaultValue={selectedService?.whatsappService ?? ""} className="w-full rounded-xl border border-graphite-200 bg-surface px-4 py-3 text-graphite-900">
-                    <option value="">Choose a service (optional)</option>
-                    {servicePages.map((page) => <option key={page.slug} value={page.whatsappService}>{page.h1.replace(" in Lahore", "")}</option>)}
-                    <option value="Other glass or aluminium work">Other glass or aluminium work</option>
-                  </select>
-                </div>
-                <Field label="Area / location in Lahore" name="area" placeholder="e.g. Bahria Town, DHA" />
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <Field label="Your name" name="name" required autoComplete="name" />
+                    <Field label="Phone number" name="phone" type="tel" required autoComplete="tel" />
+                  </div>
+                  <Field label="Email (optional)" name="email" type="email" autoComplete="email" />
+                  <div>
+                    <label htmlFor="service" className="mb-1.5 block text-sm font-medium text-graphite-700">Service</label>
+                    <select id="service" name="service" value={service} onChange={(event) => setService(event.target.value)} className="w-full rounded-xl border border-graphite-200 bg-surface px-2 py-3 text-graphite-900 sm:px-4">
+                      <option value="">Choose a service (optional)</option>
+                      <option value={houseService}>{houseService}</option>
+                      {servicePages.map((page) => <option key={page.slug} value={page.whatsappService}>{page.h1.replace(" in Lahore", "")}</option>)}
+                      <option value="Other glass or aluminium work">Other glass or aluminium work</option>
+                    </select>
+                  </div>
+                  <Field label="Area / phase in Lahore" name="area" placeholder="Select or type any location" />
+                  <datalist id="areas">
+                    {serviceAreas.map(({ name }) => <option key={name} value={name} />)}
+                  </datalist>
+                  <HouseFields active={house} />
 
-                <div>
-                  <label htmlFor="message" className="mb-1.5 block text-sm font-medium text-graphite-700">
-                    Your requirement <span className="text-glass-600">*</span>
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    required
-                    maxLength={3000}
-                    rows={5}
-                    placeholder="Tell us what you need — e.g. aluminium windows for 3 rooms, a glass shop front, shower cabin…"
-                    className="w-full rounded-xl border border-graphite-200 bg-surface px-4 py-3 text-graphite-900 outline-none transition-colors placeholder:text-graphite-400 focus:border-glass-400 focus:ring-2 focus:ring-glass-100"
-                  />
-                </div>
-
+                  <div>
+                    <label htmlFor="message" className="mb-1.5 block text-sm font-medium text-graphite-700">
+                      Your requirement <span className="text-glass-600">*</span>
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      required
+                      maxLength={3000}
+                      rows={5}
+                      placeholder={house ? "List rooms, openings and any fitting details you know." : "Tell us what you need, e.g. windows for 3 rooms or a glass shop front."}
+                      className="w-full rounded-xl border border-graphite-200 bg-surface px-4 py-3 text-graphite-900 outline-none transition-colors placeholder:text-graphite-400 focus:border-glass-400 focus:ring-2 focus:ring-glass-100"
+                    />
+                  </div>
+                </fieldset>
                 {status === "error" && (
                   <div
+                    id="quote-error"
+                    tabIndex={-1}
                     role="alert"
                     className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
                   >
@@ -213,12 +255,14 @@ export function Component() {
                   ) : (
                     <>
                       <Send className="h-4 w-4" aria-hidden="true" />
-                      Send message
+                      {house ? "Request a house quotation" : "Send message"}
                     </>
                   )}
                 </button>
-                <p className="text-center text-xs text-graphite-400">
-                  Prefer to talk now? Call or WhatsApp {business.phone.display}.
+                <p className="text-center text-sm font-medium text-glass-700">
+                  <a href={telLink} className="underline">Call {business.phone.display}</a>
+                  {" or "}
+                  <a href={whatsappLink(service || undefined)} className="underline" target="_blank" rel="noopener noreferrer">{house ? "open a WhatsApp draft" : "message us on WhatsApp"}</a>.
                 </p>
                 <p className="text-center text-xs text-graphite-600">We use your details to respond to your enquiry. <Link to="/privacy-policy" className="underline">Privacy policy</Link></p>
                 <noscript><p>Please call or use the WhatsApp link above to request a quotation when JavaScript is unavailable.</p></noscript>
@@ -255,6 +299,9 @@ function Field({
         id={name}
         name={name}
         type={type}
+        list={name === "area" ? "areas" : undefined}
+        pattern={type === "tel" ? "(?=(?:[^0-9]*[0-9]){7,15}[^0-9]*$)[0-9+ .\\(\\)\\-]+" : undefined}
+        title={type === "tel" ? "Enter a phone number with 7 to 15 digits" : undefined}
         required={required}
         placeholder={placeholder}
         autoComplete={autoComplete}

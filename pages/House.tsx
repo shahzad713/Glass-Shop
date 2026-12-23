@@ -49,7 +49,7 @@ export function Component() {
       <header className="bg-graphite-900 pt-28 pb-16 text-white md:pt-32 md:pb-20">
         <div className="mx-auto max-w-7xl px-6">
           <Breadcrumbs crumbs={crumbs} />
-          <h1 className="mt-5 max-w-4xl text-3xl font-bold tracking-tight md:text-5xl">{heading}</h1>
+          <h1 className="mt-5 max-w-4xl text-balance text-3xl font-bold tracking-tight md:text-5xl">{heading}</h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/85">
             Send your area and a list of rooms for an itemised quotation. Add doors, shower cabins or railings to the same request so you can plan measurements together.
           </p>

@@ -1,3 +1,4 @@
+import { usePageService } from "./ui/Buttons";
 import { Link } from "react-router-dom";
 import { Facebook, MapPin, Phone, MessageCircle } from "lucide-react";
 import {
@@ -9,6 +10,7 @@ import {
 } from "@/config";
 
 export function Footer() {
+  const service = usePageService();
   const year = new Date().getFullYear();
   return (
     <footer className="border-t border-graphite-800 bg-graphite-950 text-graphite-300">
@@ -42,7 +44,7 @@ export function Footer() {
                 {business.phone.international}
               </a>
               <a
-                href={whatsappLink()}
+                href={whatsappLink(service)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 hover:text-white"
