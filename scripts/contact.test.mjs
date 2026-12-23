@@ -224,6 +224,17 @@ await test('contact endpoint (offline)', async (t) => {
     assert.ok(!delivery.html.includes('<img '));
   });
 
+  await t.test('commercial scope and visit request reach the notification without house fields', async () => {
+    const result = await request({ ...valid, service: 'Commercial glazing & project BOQ', area: 'DHA Lahore', message: 'Test office, two floors' });
+    assert.equal(result.status, 200);
+    const delivery = sent.at(-1);
+    assert.match(delivery.text, /Commercial glazing & project BOQ/);
+    assert.match(delivery.html, /Commercial glazing &amp; project BOQ/);
+    assert.match(delivery.text, /DHA Lahore/);
+    assert.match(delivery.text, /Test office, two floors/);
+    assert.doesNotMatch(delivery.text, /Plot size|Work needed/);
+  });
+
   await t.test('all house options reach both email versions without shortening the requirement', async () => {
     const message = "x".repeat(3000);
     const details = {

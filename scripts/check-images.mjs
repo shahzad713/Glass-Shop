@@ -1,7 +1,7 @@
 import sharp from "sharp";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-const srcFiles = ["pages/Hero.tsx","data.ts","config/servicePages.ts","config/business.ts","config/areas.ts","config/content.ts"];
+const srcFiles = ["pages/Hero.tsx","pages/Commercial.tsx","pages/Home.tsx","pages/House.tsx","data.ts","config/servicePages.ts","config/business.ts","config/areas.ts","config/content.ts"];
 const refs = new Set();
 for (const f of srcFiles) {
   if(!existsSync(f)) continue;
