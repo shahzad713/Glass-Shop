@@ -68,9 +68,9 @@ export function Component() {
             priority
             width={1600}
             height={900}
-            className="h-full w-full object-cover opacity-30"
+            className="h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-graphite-950 via-graphite-950/80 to-graphite-900/60" />
+          <div className="service-shade absolute inset-0" />
         </div>
         <div className="relative z-10 mx-auto max-w-7xl px-6 pt-28 pb-14 md:pt-32 md:pb-20">
           <Breadcrumbs crumbs={crumbs} />
@@ -80,7 +80,7 @@ export function Component() {
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/85">
             {page.intro}
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 md:flex-row md:flex-wrap">
             <WhatsAppButton service={page.whatsappService} area={primaryCity} size="lg" />
             <CallButton size="lg" className="bg-white text-graphite-900 hover:bg-graphite-100">
               Call {business.phone.display}

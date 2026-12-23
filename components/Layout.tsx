@@ -53,7 +53,7 @@ function MobileContactActions({ service }: { service?: string }) {
   const quoteLink = service === houseService ? houseQuote : slug
     ? "/contact?service=" + slug + "#quote-form"
     : "/contact#quote-form";
-  const actionClass = "flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-semibold sm:text-sm";
+  const actionClass = "flex min-h-11 items-center justify-center gap-1 rounded-xl px-1 text-xs min-[360px]:gap-1.5 min-[360px]:px-2 font-semibold sm:text-sm";
 
   return (
     <nav aria-label="Quick contact" className={
@@ -65,7 +65,7 @@ function MobileContactActions({ service }: { service?: string }) {
           <Phone className="h-4 w-4" aria-hidden="true" />
           Call
         </a>
-        <a href={whatsappLink(service, primaryCity)} target="_blank" rel="noopener noreferrer" className={`${actionClass} bg-[#25D366] text-graphite-950`}>
+        <a href={whatsappLink(service, primaryCity)} target="_blank" rel="noopener noreferrer" className={`${actionClass} bg-[#126654] text-white`}>
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
           WhatsApp
         </a>

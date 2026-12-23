@@ -179,6 +179,44 @@ await test("production pages and enquiries", async (t) => {
     });
   }
 
+  await t.test("design examples and accessible gallery on mobile and desktop", async () => {
+    for (const width of [360, 1440]) {
+      await page.setViewportSize({ width, height: width === 360 ? 760 : 900 });
+      await go("/");
+      const hero = page.locator(".hero-photo");
+      const decoded = (img) => img.evaluate(async (el) => {
+        await el.decode();
+        return el.currentSrc;
+      });
+      assert.match(await decoded(hero), /residential-glazing/);
+      await page.getByRole("button", { name: "Next design" }).press("Enter");
+      await page.waitForSelector('.hero-photo[alt*="sliding"]');
+      assert.match(await decoded(hero), /aluminium-sliding-windows/);
+      await page.getByRole("button", { name: "Previous design" }).click();
+      await page.waitForSelector('.hero-photo[alt*="villa"]');
+      await page.getByText("See residential projects", { exact: true }).first().click();
+      await page.waitForURL("**/projects#residential");
+      const expand = page.locator('#residential button[aria-haspopup=dialog]').first();
+      await expand.press("Enter");
+      const viewer = page.getByRole("dialog", { name: "Project gallery" });
+      await viewer.waitFor();
+      const link = viewer.getByRole("link");
+      const href = await link.getAttribute("href");
+      assert.match(href, /^\/projects\/p\d+$/);
+      await decoded(viewer.locator("img"));
+      await page.keyboard.press("ArrowRight");
+      await viewer.locator('a:not([href="' + href + '"])').waitFor();
+      await decoded(viewer.locator("img"));
+      await fits();
+      if (process.env.SCREEN_DIR) await page.screenshot({ path: join(process.env.SCREEN_DIR, "viewer" + width + ".png") });
+      await viewer.getByRole("button", { name: "Previous project" }).click();
+      assert.equal(await link.getAttribute("href"), href);
+      await page.keyboard.press("Escape");
+      await viewer.waitFor({ state: "hidden" });
+      assert.equal(await expand.evaluate((el) => el === document.activeElement), true);
+    }
+  });
+
   await t.test("repair WhatsApp, windows call and commercial quote", async () => {
     await go("/glass-repair-lahore");
     const wa = page.locator('main a[href^="https://wa.me/"]').first();

@@ -1,9 +1,8 @@
 import { Link } from "react-router-dom";
 import { Seo } from "../components/Seo";
 import { Breadcrumbs } from "../components/ui/Breadcrumbs";
-import { ProjectCard } from "../components/ui/ProjectCard";
+import { ProjectGallery } from "../components/ui/ProjectGallery";
 import { CTASection } from "../components/ui/CTASection";
-import { Reveal } from "../components/Reveal";
 import { housePath, projects } from "@/config";
 import { breadcrumbSchema, localBusinessSchema } from "../components/schema";
 
@@ -47,12 +46,8 @@ export function Component() {
                 Plan a whole-house quotation for your home
               </Link>
             )}
-            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-6">
-              {projects.filter((p) => !!p.residential === group.residential).map((p, i) => (
-                <Reveal key={p.id} delay={(i % 3) * 70}>
-                  <ProjectCard project={p} />
-                </Reveal>
-              ))}
+            <div className="mt-8">
+              <ProjectGallery items={projects.filter((p) => !!p.residential === group.residential)} />
             </div>
           </div>
         </section>

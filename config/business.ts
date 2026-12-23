@@ -14,6 +14,7 @@ export const business = {
   /** Exact legal / brand name — British spelling "Aluminium" per owner. */
   name: "Labbyak Glass & Aluminium",
   shortName: "Labbyak Glass",
+  wordmark: { title: "Labbyak", subtitle: "Glass & Aluminium" },
   legalName: "Labbyak Glass & Aluminium",
 
   tagline: "Glass & Aluminium Work in Lahore",

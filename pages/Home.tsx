@@ -3,8 +3,8 @@ import { Hero } from "./Hero";
 import { Seo } from "../components/Seo";
 import { Reveal } from "../components/Reveal";
 import { SectionHeading } from "../components/ui/SectionHeading";
-import { ServiceCard } from "../components/ui/ServiceCard";
-import { ProjectCard } from "../components/ui/ProjectCard";
+import { OptimizedImage } from "../components/ui/OptimizedImage";
+import { ProjectGallery } from "../components/ui/ProjectGallery";
 import { GoogleRatingBadge } from "../components/ui/GoogleRatingBadge";
 import { FAQAccordion } from "../components/ui/FAQAccordion";
 import { CTASection } from "../components/ui/CTASection";
@@ -23,19 +23,15 @@ import {
   websiteSchema,
   faqSchema,
 } from "../components/schema";
-import { MapPin, Building2, MessageSquare, Star } from "lucide-react";
+import { MapPin, Building2, Ruler, FileText, ArrowUpRight } from "lucide-react";
 
 export function Component() {
-  // Homepage services: one representative card per category
-  const seen = new Set<string>();
-  const featuredServices = services.filter((s) => {
-    if (seen.has(s.category)) return false;
-    seen.add(s.category);
-    return true;
-  });
-  const featuredProjects = projects
-    .filter((p) => !p.illustration && ["p2", "p4", "p5", "p11", "p13", "p14"].includes(p.id))
-    .sort((a, b) => Number(!!b.residential) - Number(!!a.residential));
+  const featuredServices = ["a1", "u2", "g2", "g8", "g1", "r1"]
+    .map((id) => services.find((s) => s.id === id))
+    .filter((service) => !!service);
+  const featuredProjects = ["p11", "p2", "p14", "p4", "p13", "p5"]
+    .map((id) => projects.find((p) => p.id === id))
+    .filter((p) => p && !p.illustration);
 
   return (
     <>
@@ -44,6 +40,7 @@ export function Component() {
         rawTitle
         description="Based in Bahria Town, we fit windows, doors and glass across Lahore. Request a whole-house quotation, shop front installation or a single repair."
         path="/"
+        image="/images/design/residential-glazing.jpg"
         jsonLd={[
           localBusinessSchema(),
           websiteSchema(),
@@ -55,36 +52,44 @@ export function Component() {
 
       {/* Trust strip */}
       <section className="border-b border-graphite-100 bg-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-6 py-8 md:grid-cols-4">
-          <TrustItem icon={<Star className="h-5 w-5" />} label="Quotation details" value="Materials & fitting" />
-          <TrustItem icon={<MapPin className="h-5 w-5" />} label="Based in" value="Bahria Town, Lahore" />
-          <TrustItem icon={<Building2 className="h-5 w-5" />} label="We serve" value="Homes & Businesses" />
-          <TrustItem icon={<MessageSquare className="h-5 w-5" />} label="Quotation" value="Call or WhatsApp" />
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-3 gap-y-6 px-6 py-7 md:grid-cols-4 md:divide-x md:divide-graphite-100 md:py-9">
+          <TrustItem icon={<MapPin />} label="Based in" value="Bahria Town, Lahore" />
+          <TrustItem icon={<Building2 />} label="Projects" value="Homes & businesses" />
+          <TrustItem icon={<Ruler />} label="Measurements" value="On-site visits" />
+          <TrustItem icon={<FileText />} label="Written quotes" value="Materials & fitting" />
         </div>
       </section>
 
       {/* Services */}
       <section className="bg-surface py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <SectionHeading
-            eyebrow="What we do"
-            title="Our Services"
-            intro="Glass and aluminium solutions for residential and commercial projects across Lahore."
-          />
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
-            {featuredServices.map((s, i) => (
-              <Reveal key={s.id} delay={(i % 3) * 80}>
-                <ServiceCard service={s} href={servicePathForCatalogue(s.id) ?? "/services"} />
-              </Reveal>
-            ))}
-          </div>
-          <div className="mt-10 text-center">
-            <Link
-              to="/services"
-              className="inline-flex rounded-full border border-graphite-300 px-8 py-3 text-sm font-semibold text-graphite-900 transition-colors hover:bg-graphite-900 hover:text-white"
-            >
-              View All Services
+          <div className="mb-9 flex flex-wrap items-end justify-between gap-5">
+            <div>
+              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-glass-600">Our services</p>
+              <h2 className="text-3xl">Windows, glass &amp; fittings</h2>
+            </div>
+            <Link className="inline-flex items-center gap-2 border-b border-graphite-400 py-2 text-sm font-semibold hover:text-glass-600" to="/services">
+              View all services <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
+          </div>
+          <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredServices.map((service) => (
+              <Link key={service.id} to={servicePathForCatalogue(service.id) ?? "/services"} className="group">
+                <div className="aspect-[3/2] overflow-hidden rounded-xl bg-graphite-100">
+                  <OptimizedImage
+                    src={service.imageUrl}
+                    alt=""
+                    width={600}
+                    height={400}
+                    sizes="(min-width: 1280px) 395px, (min-width: 1024px) 32vw, (min-width: 640px) 47vw, 90vw"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+                <h3 className="mt-4 flex items-center justify-between gap-2 text-lg font-medium tracking-tight text-graphite-900 group-hover:text-glass-600">
+                  {service.title} <ArrowUpRight aria-hidden="true" size={20} />
+                </h3>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -97,13 +102,7 @@ export function Component() {
             title="Featured Projects"
             intro="A selection of glass and aluminium work completed for homes and businesses in Lahore."
           />
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
-            {featuredProjects.map((p, i) => (
-              <Reveal key={p.id} delay={(i % 3) * 80}>
-                <ProjectCard project={p} />
-              </Reveal>
-            ))}
-          </div>
+          <ProjectGallery items={featuredProjects} />
           <div className="mt-10 text-center">
             <Link
               to="/projects"
@@ -252,13 +251,13 @@ function TrustItem({
   value: string;
 }) {
   return (
-    <div className="flex items-center gap-3">
-      <span className="inline-flex shrink-0 rounded-lg bg-glass-50 p-2 text-glass-600">
+    <div className="flex items-center gap-2 sm:gap-4 md:justify-center">
+      <span className="hidden shrink-0 text-glass-600 min-[380px]:inline-flex [&>svg]:h-6 [&>svg]:w-6 [&>svg]:stroke-[1.5]">
         {icon}
       </span>
       <div>
-        <p className="text-xs text-graphite-500">{label}</p>
-        <p className="text-sm font-semibold text-graphite-900">{value}</p>
+        <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-graphite-500">{label}</p>
+        <p className="text-[13px] font-semibold text-graphite-900 lg:text-[15px]">{value}</p>
       </div>
     </div>
   );

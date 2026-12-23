@@ -22,6 +22,7 @@ export function ServiceCard({
           alt={service.title}
           width={800}
           height={480}
+          sizes="(min-width: 1280px) 292px, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, (min-width: 480px) 50vw, 100vw"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
         <span className="absolute right-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[10px] font-semibold text-graphite-800 shadow-sm md:text-xs">
@@ -35,11 +36,11 @@ export function ServiceCard({
               <service.icon className="h-5 h-5 w-5" aria-hidden="true" />
             </span>
           )}
-          <h3 className="text-sm font-bold leading-snug text-graphite-900 group-hover:text-glass-600 md:text-base">
+          <h3 className="text-base font-semibold leading-snug text-graphite-900 group-hover:text-glass-600 md:text-base">
             {service.title}
           </h3>
         </div>
-        <p className="line-clamp-3 flex-1 text-xs leading-relaxed text-graphite-500 md:text-sm">
+        <p className="line-clamp-3 flex-1 text-sm leading-relaxed text-graphite-600">
           {service.description}
         </p>
         {href && (

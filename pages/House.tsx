@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Seo } from "../components/Seo";
 import { Breadcrumbs } from "../components/ui/Breadcrumbs";
 import { FAQAccordion } from "../components/ui/FAQAccordion";
+import { OptimizedImage } from "../components/ui/OptimizedImage";
 import { CTASection } from "../components/ui/CTASection";
 import { WhatsAppButton } from "../components/ui/Buttons";
 import { breadcrumbSchema, faqSchema, localBusinessSchema, serviceSchema } from "../components/schema";
@@ -39,6 +40,7 @@ export function Component() {
         rawTitle
         description={description}
         path={housePath}
+        image="/images/design/residential-glazing.jpg"
         jsonLd={[
           localBusinessSchema(),
           serviceSchema({ name: heading, description, path: housePath }),
@@ -46,7 +48,11 @@ export function Component() {
           faqSchema(faqs),
         ]}
       />
-      <header className="bg-graphite-900 pt-28 pb-16 text-white md:pt-32 md:pb-20">
+      <header className="relative isolate overflow-hidden bg-graphite-900 pt-28 pb-16 text-white md:pt-36 md:pb-20">
+        <div className="absolute inset-0 -z-10">
+          <OptimizedImage src="/images/design/residential-glazing.jpg" alt="" priority sizes="(max-width: 767px) and (min-resolution: 2dppx) 480px, (max-width: 767px) 960px, 100vw" width={1672} height={941} className="h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-r from-graphite-950/95 via-graphite-950/75 to-graphite-950/30" />
+        </div>
         <div className="mx-auto max-w-7xl px-6">
           <Breadcrumbs crumbs={crumbs} />
           <h1 className="mt-5 max-w-4xl text-balance text-3xl font-bold tracking-tight md:text-5xl">{heading}</h1>
@@ -54,7 +60,7 @@ export function Component() {
             Send your area and a list of rooms for an itemised quotation. Add doors, shower cabins or railings to the same request so you can plan measurements together.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link to={houseQuote} className="rounded-full bg-white px-6 py-4 text-center font-semibold text-graphite-900 hover:bg-graphite-100">
+            <Link to={houseQuote} className="gold-action">
               Request a house quotation
             </Link>
             <WhatsAppButton service={houseService} size="lg">Start a WhatsApp draft</WhatsAppButton>

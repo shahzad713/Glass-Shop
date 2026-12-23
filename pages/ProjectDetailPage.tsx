@@ -151,7 +151,7 @@ export function Component() {
             <h2 className="mb-8 text-2xl font-bold tracking-tight text-graphite-900">
               More projects
             </h2>
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 md:gap-6">
               {related.map((p, i) => (
                 <Reveal key={p.id} delay={(i % 3) * 80}>
                   <ProjectCard project={p} />

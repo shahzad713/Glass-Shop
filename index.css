@@ -1,10 +1,14 @@
-/* Self-hosted Inter, Latin subset only (no render-blocking Google Fonts
-   request, no unused Cyrillic/Greek/Vietnamese subsets). font-display: swap
-   is baked into each @font-face so text never blocks on the font. */
-@import "@fontsource/inter/latin-400.css";
-@import "@fontsource/inter/latin-500.css";
-@import "@fontsource/inter/latin-600.css";
-@import "@fontsource/inter/latin-700.css";
+/* Self-hosted Latin faces. Inter uses a single variable file for all weights. */
+@import "@fontsource/newsreader/latin-400.css";
+@import "@fontsource/newsreader/latin-400-italic.css";
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+}
 
 @tailwind base;
 @tailwind components;
@@ -13,6 +17,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
     -webkit-text-size-adjust: 100%;
   }
   body {
@@ -23,13 +28,54 @@
   main [id] {
     scroll-margin-top: 6rem;
   }
-  html {
-    scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+  ::selection {
+    @apply bg-glass-100 text-graphite-950;
+  }
+  body:has(dialog[open]) {
+    overflow: hidden;
   }
   /* Visible keyboard focus everywhere */
   :focus-visible {
     outline: 2px solid theme("colors.glass.500");
     outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .gold-action {
+    @apply inline-flex min-h-12 items-center justify-center gap-4 rounded-lg bg-bronze-200 px-6 py-4 text-center text-sm font-semibold text-graphite-950 transition-colors hover:bg-bronze-100;
+  }
+  .gallery-control {
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/60 bg-graphite-950/20 text-white transition-colors hover:bg-white hover:text-graphite-950;
+  }
+  .home-hero {
+    min-height: min(880px, 86svh);
+  }
+  .hero-shade {
+    background:
+      linear-gradient(180deg, rgba(5, 18, 25, .62), transparent 30%, transparent 67%, rgba(3, 15, 21, .6)),
+      linear-gradient(90deg, rgba(5, 19, 26, .82), rgba(6, 19, 25, .50) 38%, rgba(6, 19, 25, .04) 77%);
+  }
+  .service-shade {
+    background: linear-gradient(90deg, rgba(5, 19, 26, .94), rgba(5, 19, 26, .79) 49%, rgba(5, 19, 26, .2)),
+      linear-gradient(180deg, rgba(5, 19, 26, .58), transparent 42%);
+  }
+  @media (max-width: 1023px) {
+    .service-shade {
+      background: linear-gradient(150deg, rgba(5, 19, 26, .9), rgba(5, 19, 26, .72));
+    }
+  }
+  @media (max-width: 767px) {
+    .home-hero {
+      min-height: max(620px, calc(100svh - 60px));
+      justify-content: flex-end;
+    }
+    .hero-photo {
+      object-position: 72% center;
+    }
+    .hero-shade {
+      background: linear-gradient(180deg, rgba(5, 19, 26, .62), rgba(5, 19, 26, .3) 20%, rgba(5, 19, 26, .68) 40%, rgba(5, 19, 26, .9) 98%);
+    }
   }
 }
 
@@ -74,4 +120,27 @@
   .mobile-action-clearance {
     padding-bottom: 0;
   }
+}
+/* Large editorial headings share the display face. Form and card labels stay sans serif. */
+main h1,
+main h2:is(.text-3xl, .text-2xl) {
+  font-family: theme("fontFamily.display");
+  font-weight: 400;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+main h1:not(.font-display) {
+  font-size: clamp(2.35rem, 4.7vw, 4.35rem);
+  line-height: 1.06;
+}
+main h2.text-3xl {
+  font-size: clamp(2.25rem, 3.7vw, 3.45rem);
+  line-height: 1.1;
+}
+main h2.text-2xl {
+  font-size: clamp(1.8rem, 2.7vw, 2.45rem);
+  line-height: 1.15;
+}
+main :is(a, button).rounded-full:not(.gallery-control) {
+  border-radius: .5rem;
 }

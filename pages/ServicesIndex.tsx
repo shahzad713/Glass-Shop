@@ -97,7 +97,7 @@ export function Component() {
             <h2 className="mb-8 text-2xl font-bold tracking-tight text-graphite-900">
               {category}
             </h2>
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 md:gap-6">
+            <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 md:gap-6">
               {items.map((s, i) => (
                 <Reveal key={s.id} delay={(i % 4) * 60}>
                   <ServiceCard service={s} href={servicePathForCatalogue(s.id) ?? "/contact"} />

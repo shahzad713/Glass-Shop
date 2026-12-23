@@ -29,7 +29,7 @@ export function WhatsAppButton({
       href={whatsappLink(service ?? context, area)}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#25D366] font-semibold text-graphite-950 transition-transform hover:scale-[1.03] active:scale-95 ${pad} ${className}`}
+      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#126654] font-semibold text-white transition-colors hover:bg-[#0e5042] ${pad} ${className}`}
     >
       <MessageCircle className="w-5 h-5" aria-hidden="true" />
       {children ?? "WhatsApp Quote"}
@@ -52,7 +52,7 @@ export function CallButton({
   return (
     <a
       href={telLink}
-      className={`inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-transform hover:scale-[1.03] active:scale-95 ${pad} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors ${pad} ${className}`}
     >
       <Phone className="w-5 h-5" aria-hidden="true" />
       {children ?? "Call Now"}

@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, X, Phone, ChevronDown } from "lucide-react";
-import { mainNav, servicePages, telLink, business } from "@/config";
+import { housePath, mainNav, servicePages, telLink, business } from "@/config";
 import { WhatsAppButton } from "./ui/Buttons";
 
 /** Sticky header with services dropdown + accessible mobile navigation. */
@@ -94,10 +94,10 @@ export function Header() {
         className={`fixed top-0 left-0 z-50 w-full transition-colors duration-300 ${
           solid
             ? "bg-white/95 backdrop-blur-md border-b border-graphite-200 shadow-sm"
-            : "bg-transparent"
+            : "border-b border-white/20 bg-transparent"
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-6 md:py-4">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 md:px-6 md:py-5">
           <Link
             to="/"
             className={`flex min-w-0 items-center gap-2 text-sm leading-tight sm:gap-2.5 sm:text-lg xl:text-xl font-bold tracking-tight ${
@@ -110,15 +110,16 @@ export function Header() {
               alt=""
               width={36}
               height={36}
-              className="h-9 w-9 shrink-0"
+              className="h-10 w-10 shrink-0 md:h-11 md:w-11"
             />
-            <span>
-              {business.shortName}<span className={solid ? "block text-glass-600 sm:inline" : "block text-glass-200 sm:inline"}> &amp; Aluminium</span>
+            <span className="grid gap-1 uppercase">
+              <span className="text-lg font-bold leading-none tracking-[0.08em] md:text-xl">{business.wordmark.title}</span>
+              <span className="text-[9px] font-semibold leading-none tracking-[0.18em] md:text-[10px]">{business.wordmark.subtitle}</span>
             </span>
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden xl:flex items-center gap-5" aria-label="Primary">
+          <nav className="hidden xl:flex items-center gap-7" aria-label="Primary">
             {mainNav.map((item) =>
               item.href === "/services" ? (
                 <div
@@ -153,6 +154,9 @@ export function Header() {
                   {servicesOpen && (
                     <div id="desktop-services" className="absolute left-1/2 top-full -translate-x-1/2 pt-3">
                       <div className="grid w-[30rem] grid-cols-2 gap-1 rounded-xl border border-graphite-200 bg-white p-2 shadow-elevated">
+                        <Link className="col-span-2 rounded-lg bg-surface px-3 py-3 text-sm font-semibold text-graphite-900 hover:text-glass-700" to={housePath}>
+                          Whole-house glass &amp; windows
+                        </Link>
                         {servicePages.map((sp) => (
                           <Link
                             key={sp.slug}
@@ -193,7 +197,7 @@ export function Header() {
               <Phone className="w-4 h-4" aria-hidden="true" />
               {business.phone.display}
             </a>
-            <WhatsAppButton size="sm">Get Quote</WhatsAppButton>
+            <WhatsAppButton size="sm" className="header-whatsapp">WhatsApp</WhatsAppButton>
           </nav>
 
           {/* Mobile actions */}
