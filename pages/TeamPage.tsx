@@ -46,15 +46,18 @@ export function Component() {
                       alt={`${m.name} — ${m.role}, Labbyak Glass & Aluminium`}
                       width={600}
                       height={450}
+                      sizes="(min-width: 1280px) 393px, (min-width: 1024px) calc((100vw - 96px) / 3), (min-width: 640px) calc(50vw - 36px), calc(100vw - 48px)"
                       className="h-full w-full object-cover"
                     />
                   </div>
                   <div className="p-5">
                     <h2 className="text-lg font-bold text-graphite-900">{m.name}</h2>
                     <p className="text-sm font-semibold text-glass-600">{m.role}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-graphite-500">
-                      {m.bio}
-                    </p>
+                    {m.bio && (
+                      <p className="mt-2 text-sm leading-relaxed text-graphite-500">
+                        {m.bio}
+                      </p>
+                    )}
                   </div>
                 </article>
               </Reveal>

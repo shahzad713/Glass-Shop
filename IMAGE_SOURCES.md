@@ -28,19 +28,23 @@ source to update its AVIF and WebP files and `config/imageManifest.json`.
 Check files with `node scripts/check-images.mjs`. The existing portrait
 `home-page.jpg` remains on About and as the default social preview.
 
-## Team (`/images/team/*.png`)
+## Team (public/images/team/portraits/)
 
-Existing team images. Confirm identity and permission before reuse. Alt text pattern follows.
-`"{name} â€” {role}, Labbyak Glass & Aluminium"`.
+The owner supplied the six photos and the order of the names. OpenAI ImageGen
+edited the uniforms, helmets and backgrounds for a consistent set of portraits.
+The backgrounds are illustrative. Keep the source photos out of the public site.
 
-| File | Type | Member |
-|------|------|--------|
-| `images/team/asif-munir.png` | Legacy | Asif Munir â€” CEO & Founder |
-| `images/team/tanzeel-ahmad.png` | Legacy | Tanzeel Ahmad â€” Project Director |
-| `images/team/abrar-hussain.png` | Legacy | Abrar Hussain â€” Head of Fabrication |
-| `images/team/shahzad-munir.png` | Legacy | Shahzad Munir â€” Interior Design Lead |
-| `images/team/muzafar-hussain.png` | Legacy | Muzafar Hussain â€” Site Supervisor (DHA) |
-| `images/team/hafiz-ahmad.png` | Legacy | Hafiz Ahmad â€” Senior Technician |
+| Portrait | Member |
+|---|---|
+| `abrar-hussain.jpg` | Abrar Hussain |
+| `yasir-munir.jpg` | Yasir Munir |
+| `shakeel-ahmad.jpg` | Shakeel Ahmad |
+| `shahzad-munir.jpg` | Shahzad Munir |
+| `tanzeel-ahmad.jpg` | Tanzeel Ahmad |
+| `asif-munir.jpg` | Asif Munir |
+
+Run `node scripts/optimize-images.mjs --team-only` to refresh the responsive
+images and manifest after replacing the portrait JPEGs.
 
 ---
 

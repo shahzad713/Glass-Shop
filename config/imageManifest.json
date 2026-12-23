@@ -467,52 +467,52 @@
       800
     ]
   },
-  "/images/team/abrar-hussain.png": {
-    "base": "/images/team/optimized/abrar-hussain",
+  "/images/team/portraits/abrar-hussain.jpg": {
+    "base": "/images/team/portraits/optimized/abrar-hussain",
     "widths": [
       480,
       768,
-      800
+      1024
     ]
   },
-  "/images/team/asif-munir.png": {
-    "base": "/images/team/optimized/asif-munir",
+  "/images/team/portraits/asif-munir.jpg": {
+    "base": "/images/team/portraits/optimized/asif-munir",
     "widths": [
       480,
       768,
-      800
+      1024
     ]
   },
-  "/images/team/hafiz-ahmad.png": {
-    "base": "/images/team/optimized/hafiz-ahmad",
+  "/images/team/portraits/shahzad-munir.jpg": {
+    "base": "/images/team/portraits/optimized/shahzad-munir",
     "widths": [
       480,
       768,
-      800
+      1024
     ]
   },
-  "/images/team/muzafar-hussain.png": {
-    "base": "/images/team/optimized/muzafar-hussain",
+  "/images/team/portraits/shakeel-ahmad.jpg": {
+    "base": "/images/team/portraits/optimized/shakeel-ahmad",
     "widths": [
       480,
       768,
-      800
+      1024
     ]
   },
-  "/images/team/shahzad-munir.png": {
-    "base": "/images/team/optimized/shahzad-munir",
+  "/images/team/portraits/tanzeel-ahmad.jpg": {
+    "base": "/images/team/portraits/optimized/tanzeel-ahmad",
     "widths": [
       480,
       768,
-      800
+      1024
     ]
   },
-  "/images/team/tanzeel-ahmad.png": {
-    "base": "/images/team/optimized/tanzeel-ahmad",
+  "/images/team/portraits/yasir-munir.jpg": {
+    "base": "/images/team/portraits/optimized/yasir-munir",
     "widths": [
       480,
       768,
-      800
+      1024
     ]
   },
   "/images/upvc-solutions/soundproof-glazing.png": {

@@ -117,6 +117,38 @@ await test("production pages and enquiries", async (t) => {
     assert.match(await page.locator("meta[name=robots]").getAttribute("content"), /noindex/);
   });
 
+  await t.test("team portraits match the published order and labels on mobile and desktop", async () => {
+    const names = ["Abrar Hussain", "Yasir Munir", "Shakeel Ahmad", "Shahzad Munir", "Tanzeel Ahmad", "Asif Munir"];
+    for (const width of [360, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/team");
+      const cards = page.locator("main article");
+      assert.deepEqual(await cards.locator("h2").allTextContents(), names);
+      for (const [i, name] of names.entries()) {
+        const portrait = cards.nth(i).locator("picture img");
+        await portrait.scrollIntoViewIfNeeded();
+        const photo = await portrait.evaluate(async (img) => {
+          await img.decode();
+          return { alt: img.alt, path: new URL(img.currentSrc).pathname, ratio: img.clientWidth / img.clientHeight };
+        });
+        const slug = name.toLowerCase().replaceAll(" ", "-");
+        assert.ok(photo.path.startsWith("/images/team/portraits/optimized/" + slug + "-"), photo.path);
+        assert.ok(photo.alt.startsWith(name + " "), photo.alt);
+        assert.ok(Math.abs(photo.ratio - 4 / 3) < 0.01, name);
+      }
+      await fits();
+      if (process.env.SCREEN_DIR) {
+        // Fit the whole grid below the fixed navigation for the saved preview.
+        const height = await page.evaluate(() => document.documentElement.scrollHeight);
+        await page.setViewportSize({ width, height });
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+        await page.locator("main section").first().screenshot({
+          animations: "disabled", path: join(process.env.SCREEN_DIR, "team" + width + ".png"),
+        });
+      }
+    }
+  });
+
   await page.addInitScript(() => {
     window.events = [];
     window.consent = true;

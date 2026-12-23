@@ -10,7 +10,7 @@
 // dynamic import silently skips every card image. Scanning the text is
 // deterministic and catches every referenced asset.
 //
-// Usage: node scripts/optimize-images.mjs
+// Usage: node scripts/optimize-images.mjs [--design-only | --team-only]
 // Requires: sharp (devDependency, build-time only — never shipped to client).
 
 import sharp from "sharp";
@@ -95,17 +95,25 @@ let totalOrig = 0;
 let totalNew = 0;
 const rows = [];
 // Regenerate a single collection without re-encoding unrelated originals.
-const designOnly = process.argv.includes("--design-only");
-const manifest = designOnly
+const collection = process.argv.includes("--team-only")
+  ? "/images/team/"
+  : process.argv.includes("--design-only") ? "/images/design/" : null;
+const manifest = collection
   ? JSON.parse(await readFile(join(ROOT, "config/imageManifest.json"), "utf8"))
   : {};
+
+if (collection) {
+  for (const path of Object.keys(manifest)) {
+    if (path.startsWith(collection) && !found.has(path)) delete manifest[path];
+  }
+}
 
 for (const [set, widths, label] of [
   [heroSet, HERO_WIDTHS, "hero"],
   [cardSet, CARD_WIDTHS, "card"],
 ]) {
   for (const rel of set) {
-    if (designOnly && !rel.startsWith("/images/design/")) continue;
+    if (collection && !rel.startsWith(collection)) continue;
     const abs = join(PUB, rel.replace(/^\//, ""));
     if (!existsSync(abs)) {
       console.warn(`SKIP missing: ${rel}`);
