@@ -1,24 +1,28 @@
-/**
- * Service areas genuinely served. Do NOT invent office locations.
- * `primary` areas get real internal link surfacing; others are listed
- * plainly as coverage.
- */
-export interface ServiceArea {
+/** Only confirmed coverage belongs in this public catalogue. */
+interface ServiceArea {
   name: string;
+  approved: boolean;
   primary?: boolean;
+  phaseNote?: string;
+  example?: { id: string; label: string };
 }
 
-export const serviceAreas: ServiceArea[] = [
-  { name: "Bahria Town Lahore", primary: true },
-  { name: "Bahria Orchard", primary: true },
-  { name: "DHA Lahore" },
-  { name: "Valencia Town" },
-  { name: "Lake City" },
-  { name: "Johar Town" },
-  { name: "Fazaia Housing" },
-  { name: "Zaitoon Colony" },
-  { name: "Askari 11" },
+const coverage: ServiceArea[] = [
+  { name: "Bahria Town Lahore", approved: true, primary: true },
+  { name: "Bahria Orchard", approved: true, primary: true },
+  { name: "Lake City", approved: true, example: { id: "p14", label: "Parking shed" } },
+  {
+    name: "DHA Lahore",
+    approved: true,
+    phaseNote: "Please check availability for your phase.",
+    example: { id: "p2", label: "Phase 6 office partitions" },
+  },
+  { name: "Valencia Town", approved: true, example: { id: "p11", label: "Replacement windows" } },
+  { name: "Fazaia Housing", approved: true },
+  { name: "Johar Town", approved: true },
+  { name: "Askari 11", approved: true },
+  { name: "Zaitoon Colony", approved: true },
 ];
 
-/** City the business is based in and primarily serves. */
+export const serviceAreas = coverage.filter((area) => area.approved);
 export const primaryCity = "Lahore";

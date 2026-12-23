@@ -10,13 +10,13 @@ export interface Crumb {
 export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
   return (
     <nav aria-label="Breadcrumb" className="text-sm">
-      <ol className="flex flex-wrap items-center gap-1 text-graphite-400">
+      <ol className="flex flex-wrap items-center gap-1 opacity-90">
         {crumbs.map((c, i) => {
           const last = i === crumbs.length - 1;
           return (
             <li key={c.path} className="flex items-center gap-1">
               {last ? (
-                <span aria-current="page" className="text-graphite-600 font-medium">
+                <span aria-current="page" className="font-medium">
                   {c.name}
                 </span>
               ) : (

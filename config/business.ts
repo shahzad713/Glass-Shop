@@ -24,14 +24,7 @@ export const business = {
   phone: {
     display: "0302 0999713",
     international: "+92 302 0999713",
-    /** tel: / wa.me digits — no spaces, no leading +. */
-    e164: "923020999713",
     tel: "+923020999713",
-  },
-
-  /** WhatsApp uses the same number as the primary phone. */
-  whatsapp: {
-    e164: "923020999713",
   },
 
   /** Owner-confirmed contact inbox (also the current published shop email). */
@@ -67,18 +60,6 @@ export const business = {
     /** Public link to the Google Business Profile (search by place). */
     placeUrl:
       "https://www.google.com/maps/search/?api=1&query=Labbyak%20Glass%20And%20Aluminium%20Bahria%20Town%20Lahore",
-  },
-
-  /**
-   * Owner-confirmed Google rating — for VISIBLE display only (trust badge,
-   * About page), linking to the genuine Google Business Profile. Deliberately
-   * NOT emitted as aggregateRating/Review JSON-LD: self-serving review snippets
-   * violate Google's structured-data guidelines and were flagged in Search
-   * Console. Do not add this back into schema.ts.
-   */
-  rating: {
-    value: 4.9,
-    count: 40,
   },
 
   /**

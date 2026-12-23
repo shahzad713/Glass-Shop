@@ -165,7 +165,7 @@ export function Component() {
           </div>
           <div className="rounded-2xl border border-graphite-100 bg-white p-6 shadow-card">
             <h2 className="text-2xl font-bold tracking-tight text-graphite-900">
-              Visit or contact us
+              Contact us
             </h2>
             <ul className="mt-5 space-y-4 text-graphite-600">
               <li className="flex gap-3">
@@ -180,9 +180,9 @@ export function Component() {
               </li>
               <li className="flex gap-3">
                 <Star className="mt-0.5 h-5 w-5 shrink-0 text-bronze-400" aria-hidden="true" />
-                <span>
-                  {business.rating.value} / 5 on Google ({business.rating.count} reviews)
-                </span>
+                <a href={business.maps.placeUrl} target="_blank" rel="noopener noreferrer" className="underline">
+                  Read our Google reviews
+                </a>
               </li>
             </ul>
           </div>

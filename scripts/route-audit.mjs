@@ -61,6 +61,8 @@ const pages = walk(DIST).sort().map((file) => {
   }
   if (h1s.length !== 1 || !compact(content(h1s[0] || {}))) errors.push("Expected one nonempty H1; found " + h1s.length);
   if (robotTags.filter((node) => attr(node, "name")?.toLowerCase() === "robots").length !== 1) errors.push("Expected one robots meta tag");
+  const social = tags("meta").filter((node) => attr(node, "property") === "og:url");
+  if (social.length !== 1 || attr(social[0], "content") !== attr(canonicals[0] || {}, "href")) errors.push("Social URL must match canonical");
   const robotWords = words(robots);
   const noindex = robotWords.includes("noindex") || robotWords.includes("none");
   if (noindex !== NOINDEX_ROUTES.has(route)) errors.push("Expected " + (NOINDEX_ROUTES.has(route) ? "noindex" : "index") + " robots directive");
@@ -85,7 +87,7 @@ if (!pages.length) globalErrors.push("No generated HTML pages found");
 for (const route of ["/", ...NOINDEX_ROUTES]) {
   if (!pages.some((page) => page.route === route)) globalErrors.push("Missing built route " + route);
 }
-for (const key of ["route", "title", "description", "canonical"]) {
+for (const key of ["route", "title", "description", "canonical", "h1"]) {
   const groups = new Map();
   for (const page of pages) {
     let value = compact(page[key]);
@@ -172,7 +174,7 @@ function validateSchema(page, node) {
   if ("aggregateRating" in node || "review" in node || hasType(node, "Review") || hasType(node, "AggregateRating")) {
     page.errors.push("Rating/review schema is forbidden: no verified eligible rating source is configured");
   }
-  if (hasType(node, "HomeAndConstructionBusiness")) {
+  if (hasType(node, "Organization")) {
     for (const field of ["@id", "name", "url", "telephone", "email", "logo", "image"]) {
       if (!nonempty(node[field])) page.errors.push("Business schema missing " + field);
     }
@@ -181,6 +183,7 @@ function validateSchema(page, node) {
     for (const field of ["streetAddress", "addressLocality", "addressRegion", "addressCountry"]) {
       if (!nonempty(node.address?.[field])) page.errors.push("Business address missing " + field);
     }
+    if (node["@id"] !== ORIGIN + "/#localbusiness") page.errors.push("Unexpected business ID");
     if (!node.areaServed) page.errors.push("Business schema missing areaServed");
   }
   if (hasType(node, "BreadcrumbList")) {
@@ -198,7 +201,7 @@ function validateSchema(page, node) {
       } catch { page.errors.push("Invalid breadcrumb item URL at position " + (index + 1)); }
     });
   }
-  if (hasType(node, "Service") && (!nonempty(node.name) || !nonempty(node.description) || !nonempty(node.url) || !node.provider?.["@id"])) {
+  if (hasType(node, "Service") && (!nonempty(node.name) || !nonempty(node.description) || !nonempty(node.url) || node.provider?.["@id"] !== ORIGIN + "/#localbusiness")) {
     page.errors.push("Service schema requires name, description, url and provider @id");
   }
   if (hasType(node, "WebSite") && (!nonempty(node.name) || !nonempty(node.url) || !node.publisher?.["@id"])) {
@@ -247,7 +250,14 @@ for (const page of pages) {
       } catch (error) { page.errors.push("Invalid JSON-LD: " + error.message); }
     }
   }
-  if (!page.noindex && !page.schemaTypes.has("HomeAndConstructionBusiness")) page.errors.push("Indexable page missing HomeAndConstructionBusiness schema");
+  if (!page.noindex && page.route !== "/" && !pages.some((source) =>
+    !source.noindex && source !== page && source.document.nodes.some((node) => {
+      if (node.tagName !== "a") return false;
+      try { return new URL(attr(node, "href"), source.canonical).pathname === page.route; }
+      catch { return false; }
+    })
+  )) page.errors.push("No incoming crawlable links");
+  if (!page.noindex && !page.schemaTypes.has("Organization")) page.errors.push("Indexable page missing Organization schema");
   if (!page.noindex && page.route !== "/" && !page.schemaTypes.has("BreadcrumbList")) page.errors.push("Indexable inner page missing BreadcrumbList schema");
   if (page.route === "/" && !page.schemaTypes.has("WebSite")) page.errors.push("Homepage missing WebSite schema");
 }

@@ -55,7 +55,7 @@ export function Component() {
       {/* Trust strip */}
       <section className="border-b border-graphite-100 bg-white">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-6 py-8 md:grid-cols-4">
-          <TrustItem icon={<Star className="h-5 w-5" />} label="Google Rating" value={`${business.rating.value} / 5 (${business.rating.count})`} />
+          <TrustItem icon={<Star className="h-5 w-5" />} label="Quotation details" value="Materials & fitting" />
           <TrustItem icon={<MapPin className="h-5 w-5" />} label="Based in" value="Bahria Town, Lahore" />
           <TrustItem icon={<Building2 className="h-5 w-5" />} label="We serve" value="Homes & Businesses" />
           <TrustItem icon={<MessageSquare className="h-5 w-5" />} label="Quotation" value="Call or WhatsApp" />
@@ -201,19 +201,11 @@ export function Component() {
         <div className="mx-auto max-w-3xl px-6 text-center">
           <SectionHeading
             eyebrow="Reviews"
-            title={`Rated ${business.rating.value} on Google`}
-            intro="Our rating reflects genuine reviews from customers across Lahore."
+            title="Customer reviews"
+            intro="Read what customers have shared about their experience with Labbyak."
           />
-          <div className="flex flex-col items-center gap-6">
+          <div className="flex justify-center">
             <GoogleRatingBadge variant="dark" />
-            <a
-              href={business.maps.placeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex rounded-full border border-graphite-300 px-6 py-3 text-sm font-semibold text-graphite-900 transition-colors hover:bg-graphite-900 hover:text-white"
-            >
-              Read our Google reviews
-            </a>
           </div>
         </div>
       </section>

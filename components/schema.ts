@@ -1,4 +1,4 @@
-import { business, SITE_URL } from "@/config";
+import { absoluteUrl, business, primaryCity, serviceAreas, SITE_URL } from "@/config";
 
 /** Build JSON-LD structured data objects from centralized business data. */
 
@@ -17,25 +17,25 @@ function postalAddress() {
   };
 }
 
-/**
- * LocalBusiness — the primary entity. No aggregateRating/review: self-serving
- * review snippets are invalid per Google's guidelines. The genuine Google
- * rating stays visible for users (linking to the Google Business Profile) but
- * is not emitted as structured data.
- */
+const areaServed = [
+  { "@type": "City", name: primaryCity },
+  ...serviceAreas.map(({ name }) => ({ "@type": "Place", name })),
+];
+
+// Keep the existing entity ID. The published block is not a complete storefront address.
 export function localBusinessSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": "HomeAndConstructionBusiness",
+    "@type": "Organization",
     "@id": LOCALBUSINESS_ID,
     name: business.name,
     logo: `${SITE_URL}/android-chrome-512x512.png`,
     image: `${SITE_URL}/home-page.jpg`,
-    url: SITE_URL,
+    url: absoluteUrl(),
     telephone: business.phone.tel,
     email: business.email,
     address: postalAddress(),
-    areaServed: { "@type": "City", name: "Lahore" },
+    areaServed,
     ...(business.social.facebook
       ? { sameAs: [business.social.facebook] }
       : {}),
@@ -48,7 +48,7 @@ export function websiteSchema() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": WEBSITE_ID,
-    url: SITE_URL,
+    url: absoluteUrl(),
     name: business.name,
     publisher: { "@id": LOCALBUSINESS_ID },
     inLanguage: "en",
@@ -66,7 +66,7 @@ export function breadcrumbSchema(
       "@type": "ListItem",
       position: i + 1,
       name: c.name,
-      item: `${SITE_URL}${c.path === "/" ? "" : c.path}`,
+      item: absoluteUrl(c.path),
     })),
   };
 }
@@ -84,7 +84,7 @@ export function serviceSchema(opts: {
     description: opts.description,
     serviceType: opts.name,
     provider: { "@id": LOCALBUSINESS_ID },
-    areaServed: { "@type": "City", name: "Lahore" },
+    areaServed,
     url: `${SITE_URL}${opts.path}`,
   };
 }

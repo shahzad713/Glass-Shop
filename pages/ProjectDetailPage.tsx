@@ -79,6 +79,7 @@ export function Component() {
               src={project.imageUrl}
               alt={`${project.title} — ${project.location}`}
               priority
+              sizes="(min-width: 1024px) 976px, calc(100vw - 48px)"
               width={1600}
               height={1000}
               className="aspect-[16/10] w-full object-cover"

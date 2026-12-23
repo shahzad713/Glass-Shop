@@ -27,8 +27,7 @@ export const site = {
 /** Build an absolute canonical URL from a route path. */
 export function absoluteUrl(path = "/"): string {
   if (!path.startsWith("/")) path = `/${path}`;
-  // collapse a bare "/" to the origin, otherwise strip trailing slash
-  const clean = path === "/" ? "" : path.replace(/\/+$/, "");
+  const clean = path.replace(/[?#].*$/, "").replace(/\/+$/, "") || "/";
   return `${SITE_URL}${clean}`;
 }
 
@@ -40,7 +39,7 @@ export function whatsappLink(service?: string, area?: string): string {
   const svc = service ?? "your services";
   const loc = area ? ` in ${area}` : "";
   const text = `Assalam-o-Alaikum, I visited the ${business.name} website. I need a quotation for ${svc}${loc}.`;
-  return `https://wa.me/${business.whatsapp.e164}?text=${encodeURIComponent(text)}`;
+  return `https://wa.me/${business.phone.tel.slice(1)}?text=${encodeURIComponent(text)}`;
 }
 
 /** Click-to-call href. */
