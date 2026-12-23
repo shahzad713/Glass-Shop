@@ -32,7 +32,7 @@ const SOURCE_FILES = [
 ];
 
 // The full-bleed LCP hero. Sized for mobile ~430 CSS *2 up to desktop 1920.
-const HERO_IMAGES = new Set(["/home-page.jpg"]);
+const HERO_IMAGES = new Set(["/home-page.jpg", "/images/design/residential-glazing.jpg"]);
 const HERO_WIDTHS = [640, 960, 1280, 1920];
 // Cards render ~200-400px CSS (2-col mobile / 3-col desktop). 480 covers 2x
 // mobile, 768 desktop card @2x, 1024 large / detail-page use.
@@ -94,13 +94,18 @@ async function variants(absSrc, widths) {
 let totalOrig = 0;
 let totalNew = 0;
 const rows = [];
-const manifest = {};
+// Regenerate a single collection without re-encoding unrelated originals.
+const designOnly = process.argv.includes("--design-only");
+const manifest = designOnly
+  ? JSON.parse(await readFile(join(ROOT, "config/imageManifest.json"), "utf8"))
+  : {};
 
 for (const [set, widths, label] of [
   [heroSet, HERO_WIDTHS, "hero"],
   [cardSet, CARD_WIDTHS, "card"],
 ]) {
   for (const rel of set) {
+    if (designOnly && !rel.startsWith("/images/design/")) continue;
     const abs = join(PUB, rel.replace(/^\//, ""));
     if (!existsSync(abs)) {
       console.warn(`SKIP missing: ${rel}`);
@@ -108,7 +113,8 @@ for (const [set, widths, label] of [
     }
     const ext = extname(abs).toLowerCase();
     if (!RASTER.has(ext)) continue;
-    const r = await variants(abs, widths);
+    const design = rel.startsWith("/images/design/");
+    const r = await variants(abs, design && label === "card" ? [480, 768, 1200, 1536] : widths);
     totalOrig += r.origSize;
     totalNew += r.newTotal;
     const relDir = dirname(rel); // e.g. /images/glass-mirrors

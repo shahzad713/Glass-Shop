@@ -1,185 +1,163 @@
 # Image Sources & Licensing
 
-Record of every image asset shipped in `/public`. All assets are **self-hosted**
-(downloaded into `/public`) — no external hotlinks, no Google Images, no
-competitor or watermarked photos. Per `CLAUDE.md`, stock imagery is never
-presented as a completed Labbyak project.
+Files under `public/` are served locally. Existing files and their project
+associations were retained from the previous catalogue. **Legacy** describes
+provenance in this repository. It does not certify the subject, copyright,
+completion of work or permission for a new use. Check rights before promoting
+client or landmark photography. **Illustrative** means a category example.
 
-Legend:
-- **Real** — genuine Labbyak project / product / team photo supplied by the owner.
-- **Illustrative** — a genuine local asset reused as a nearest-match thumbnail
-  for a service that has no dedicated photo yet. Not passed off as a specific
-  completed job; represents the service category generically.
+## Design examples (`public/images/design/`)
 
-> Replace any `Illustrative` entry with a genuine photo when the owner provides
-> one, and flip its row to `Real`.
+Eight original AI-generated design examples made with OpenAI ImageGen.
+These are used for service illustrations and the residential introduction.
+Keep them separate from the completed-project catalogue and client references.
 
----
+| JPEG source | Application |
+|---|---|
+| `residential-glazing.jpg` | Homepage, house introduction and their social previews |
+| `aluminium-sliding-windows.jpg` | Aluminium windows and homepage example |
+| `aluminium-doors.jpg` | Aluminium doors |
+| `upvc-windows.jpg` | uPVC windows |
+| `balcony-glass.jpg` | Balcony railings and homepage example |
+| `glass-shop-front.jpg` | Shop front and illustrative commercial glazing application |
+| `glass-replacement.jpg` | Glass repair |
+| `car-porch-canopy.jpg` | Parking canopies and sheds |
 
-## Brand / global
-
-| File | Type | Used on | Notes |
-|------|------|---------|-------|
-| `home-page.jpg` | Real | Home hero, default OG image, LocalBusiness schema `image` | Owner-supplied facade/hero photo. |
-| `favicon.svg` | Real | Favicon, Organization schema `logo` | Brand mark. |
-
----
+Run `node scripts/optimize-images.mjs --design-only` after replacing a design
+source to update its AVIF and WebP files and `config/imageManifest.json`.
+Check files with `node scripts/check-images.mjs`. The existing portrait
+`home-page.jpg` remains on About and as the default social preview.
 
 ## Team (`/images/team/*.png`)
 
-Owner-supplied portraits of real team members. Alt text pattern:
-`"{name} — {role}, Labbyak Glass & Aluminium"`.
+Existing team images. Confirm identity and permission before reuse. Alt text pattern follows.
+`"{name} â€” {role}, Labbyak Glass & Aluminium"`.
 
 | File | Type | Member |
 |------|------|--------|
-| `images/team/asif-munir.png` | Real | Asif Munir — CEO & Founder |
-| `images/team/tanzeel-ahmad.png` | Real | Tanzeel Ahmad — Project Director |
-| `images/team/abrar-hussain.png` | Real | Abrar Hussain — Head of Fabrication |
-| `images/team/shahzad-munir.png` | Real | Shahzad Munir — Interior Design Lead |
-| `images/team/muzafar-hussain.png` | Real | Muzafar Hussain — Site Supervisor (DHA) |
-| `images/team/hafiz-ahmad.png` | Real | Hafiz Ahmad — Senior Technician |
+| `images/team/asif-munir.png` | Legacy | Asif Munir â€” CEO & Founder |
+| `images/team/tanzeel-ahmad.png` | Legacy | Tanzeel Ahmad â€” Project Director |
+| `images/team/abrar-hussain.png` | Legacy | Abrar Hussain â€” Head of Fabrication |
+| `images/team/shahzad-munir.png` | Legacy | Shahzad Munir â€” Interior Design Lead |
+| `images/team/muzafar-hussain.png` | Legacy | Muzafar Hussain â€” Site Supervisor (DHA) |
+| `images/team/hafiz-ahmad.png` | Legacy | Hafiz Ahmad â€” Senior Technician |
 
 ---
 
 ## Projects (portfolio)
 
-Genuine Labbyak project photos (owner-supplied). Shown on Projects index and
-project detail pages.
+Existing files linked from the Projects index and detail pages.
 
 | File | Type | Project |
 |------|------|---------|
-| `luxuryvilla.jpg` | Real | Bahria Town Luxury Villa |
-| `Corporate-Office-Interiors .jpg` | Real | Corporate Office Interiors |
-| `Eiffel-Tower-Bahria-Town-Lahore.jpg` | Real | Eiffel Tower Bahria Town Lahore |
-| `images/projects/askari-11-apartments.png` | Real | Askari 11 Apartments |
-| `MM-Alam-Road-Boutique.jpg` | Real | MM Alam Road Boutique |
-| `Industrial-Fiber-Shed .jpg` | Real | Industrial Fiber Shed |
-| `Bhira-University-Lahore .webp` | Real | University Campus Glazing |
-| `Winterland-Park.jpg` | Real | Winterland Park |
-| `Ary-studios.webp` | Real | Ary Studios Soundproofing |
-| `Motorway-Toll-Plaza.jpg` | Real | Motorway Toll Plaza |
-| `Valencia-Town-Residence.avif` | Real | Valencia Town Residence |
-| `Zaitoon-Colony-Commercial.avif` | Real | Zaitoon Colony Commercial |
-| `FazaiaHousingGym.jpg` | Real | Fazaia Housing Gym |
-| `lake-city.avif` | Real | Lake City Villa |
-| `Medical-Center-Entrance.jpg` | Real | Medical Center Entrance |
-| `Bahria-Mosque.jpg` | Real | Bahria Mosque |
-| `Packages-Mall-Kiosks.jpg` | Real | Packages Mall Kiosks |
+| `luxuryvilla.jpg` | Illustrative | Bahria Town Luxury Villa |
+| `Corporate-Office-Interiors .jpg` | Legacy | Corporate Office Interiors |
+| `Eiffel-Tower-Bahria-Town-Lahore.jpg` | Legacy | Eiffel Tower Bahria Town Lahore |
+| `images/projects/askari-11-apartments.png` | Legacy | Askari 11 Apartments |
+| `MM-Alam-Road-Boutique.jpg` | Legacy | MM Alam Road Boutique |
+| `Industrial-Fiber-Shed .jpg` | Legacy | Industrial Fiber Shed |
+| `Bhira-University-Lahore .webp` | Legacy | University Campus Glazing |
+| `Winterland-Park.jpg` | Legacy | Winterland Park |
+| `Ary-studios.webp` | Legacy | Ary Studios Soundproofing |
+| `Motorway-Toll-Plaza.jpg` | Legacy | Motorway Toll Plaza |
+| `Valencia-Town-Residence.avif` | Legacy | Valencia Town Residence |
+| `Zaitoon-Colony-Commercial.avif` | Legacy | Zaitoon Colony Commercial |
+| `FazaiaHousingGym.jpg` | Legacy | Fazaia Housing Gym |
+| `lake-city.avif` | Legacy | Lake City Villa |
+| `Medical-Center-Entrance.jpg` | Legacy | Medical Center Entrance |
+| `Bahria-Mosque.jpg` | Legacy | Bahria Mosque |
+| `Packages-Mall-Kiosks.jpg` | Legacy | Packages Mall Kiosks |
 
 ---
 
 ## Products (`/public/*.jpg`)
 
-Owner-supplied product / material catalogue photos (Products page).
+Existing catalogue photos on the Products page.
 
 | File | Type | Product |
 |------|------|---------|
-| `Tempered-Glass-12mm.jpg` | Real | Tempered Glass 12mm |
-| `Aluminum-Sliding-Profile .jpg` | Real | Aluminium Sliding Profile |
-| `UPVC-Window-Frame .jpg` | Real | UPVC Window Frame |
-| `Fiberglass-Sheet.jpg` | Real | Fiberglass Sheet |
-| `Spider-Fittings-(SS).jpg` | Real | Spider Fittings (SS) |
-| `Door-Closer-Machine.jpg` | Real | Door Closer Machine |
-| `Frosted-Glass-Film.jpg` | Real | Frosted Glass Film |
-| `Silicon-Sealant.jpg` | Real | Silicon Sealant |
+| `Tempered-Glass-12mm.jpg` | Legacy | Tempered Glass 12mm |
+| `Aluminum-Sliding-Profile .jpg` | Legacy | Aluminium Sliding Profile |
+| `UPVC-Window-Frame .jpg` | Legacy | UPVC Window Frame |
+| `Fiberglass-Sheet.jpg` | Legacy | Fiberglass Sheet |
+| `Spider-Fittings-(SS).jpg` | Legacy | Spider Fittings (SS) |
+| `Door-Closer-Machine.jpg` | Legacy | Door Closer Machine |
+| `Frosted-Glass-Film.jpg` | Legacy | Frosted Glass Film |
+| `Silicon-Sealant.jpg` | Legacy | Silicon Sealant |
 
 ---
 
 ## Service catalogue (`/images/<category>/*.png`)
 
-Category service thumbnails (services grid, service pages). All owner-supplied
-category photos. The rows below marked **Illustrative** are services with no
-dedicated photo yet; they reuse the nearest genuine category image and must not
-be captioned as a specific completed job.
+This inventory includes files retained from earlier designs. Filenames are
+historical. See `data.ts` and `config/servicePages.ts` for current use.
 
 ### Glass & Mirrors
 | File | Type | Service |
 |------|------|---------|
-| `images/glass-mirrors/office-glass-partitions.png` | Real | Office Glass Partitions |
-| `images/glass-mirrors/shower-glass-enclosures.png` | Real | Shower Glass Enclosures |
-| `images/glass-mirrors/12mm-toughened-glass.png` | Real | 12mm Toughened Glass |
-| `images/glass-mirrors/laminated-safety-glass.png` | Real | Laminated Safety Glass |
-| `images/glass-mirrors/led-bathroom-mirrors.png` | Real | LED Bathroom Mirrors |
-| `images/glass-mirrors/frameless-glass-doors.png` | Real | Frameless Glass Doors |
-| `images/glass-mirrors/retail-shop-fronts.png` | Real | Retail Shop Fronts |
-| `images/glass-mirrors/glass-balcony-railings.png` | Real | Glass Balcony Railings |
-| `images/glass-mirrors/glass-table-tops.png` | Real | Glass Table Tops |
-| `images/glass-mirrors/decorative-etched-glass.png` | Real | Decorative Etched Glass |
+| `images/glass-mirrors/office-glass-partitions.png` | Legacy | Office Glass Partitions |
+| `images/glass-mirrors/shower-glass-enclosures.png` | Legacy | Shower Glass Enclosures |
+| `images/glass-mirrors/12mm-toughened-glass.png` | Legacy | 12mm Toughened Glass |
+| `images/glass-mirrors/laminated-safety-glass.png` | Legacy | Metalworking detail used for aluminium fabrication |
+| `images/glass-mirrors/led-bathroom-mirrors.png` | Legacy | LED Bathroom Mirrors |
+| `images/glass-mirrors/frameless-glass-doors.png` | Legacy | Frameless Glass Doors |
+| `images/glass-mirrors/retail-shop-fronts.png` | Legacy | Retail Shop Fronts |
+| `images/glass-mirrors/glass-balcony-railings.png` | Legacy | Glass Balcony Railings |
+| `images/glass-mirrors/glass-table-tops.png` | Legacy | Glass Table Tops |
+| `images/glass-mirrors/decorative-etched-glass.png` | Legacy | Decorative Etched Glass |
 
 ### Aluminium & Steel
 | File | Type | Service |
 |------|------|---------|
-| `images/aluminum-steel/aluminum-office-partitions.png` | Real | Aluminium Office Partitions |
-| `images/aluminum-steel/aluminum-office-partitions.png` | Illustrative | Aluminium Sliding Windows (reuses office-partitions — no dedicated photo yet) |
-| `images/advanced-solutions/automatic-sliding-doors.png` | Illustrative | Heavy Duty Aluminium Doors (reuses automatic-sliding-doors — no dedicated photo yet) |
-| `images/aluminum-steel/steel-safety-grills.png` | Real | Steel Safety Grills |
-| `images/aluminum-steel/staircase-railings.png` | Real | Staircase Railings |
-| `images/aluminum-steel/automated-main-gates.png` | Real | Automated Main Gates |
-| `images/aluminum-steel/structural-steel-framing.png` | Real | Structural Steel Framing |
-| `images/aluminum-steel/aluminum-kitchen-cabinets.png` | Real | Aluminium Kitchen Cabinets |
+| `images/aluminum-steel/aluminum-office-partitions.png` | Legacy | Aluminium Office Partitions |
+| `images/aluminum-steel/steel-safety-grills.png` | Legacy | Steel Safety Grills |
+| `images/aluminum-steel/staircase-railings.png` | Legacy | Staircase Railings |
+| `images/aluminum-steel/automated-main-gates.png` | Legacy | Automated Main Gates |
+| `images/aluminum-steel/structural-steel-framing.png` | Legacy | Structural Steel Framing |
+| `images/aluminum-steel/aluminum-kitchen-cabinets.png` | Legacy | Aluminium Kitchen Cabinets |
 
 ### UPVC Solutions
 | File | Type | Service |
 |------|------|---------|
-| `images/upvc-solutions/upvc-casement-windows.png` | Real | UPVC Casement Windows |
-| `images/upvc-solutions/upvc-casement-windows.png` | Illustrative | UPVC Sliding Windows (reuses casement-windows — no dedicated photo yet) |
-| `images/upvc-solutions/upvc-french-doors.png` | Real | UPVC French Doors |
-| `images/upvc-solutions/wood-finish-upvc.png` | Real | Wood-Finish UPVC |
-| `images/upvc-solutions/soundproof-glazing.png` | Real | Soundproof Glazing |
+| `images/upvc-solutions/upvc-casement-windows.png` | Legacy | Timber-style frame example |
+| `images/upvc-solutions/upvc-french-doors.png` | Legacy | White patio frames |
+| `images/upvc-solutions/wood-finish-upvc.png` | Legacy | Wood-Finish UPVC |
+| `images/upvc-solutions/soundproof-glazing.png` | Legacy | Soundproof Glazing |
 
 ### Fiberglass Solutions
 | File | Type | Service |
 |------|------|---------|
-| `images/fiberglass-solutions/rooftop-fiber-shelters.png` | Real | Rooftop Fiber Shelters |
-| `images/fiberglass-solutions/rooftop-fiber-shelters.png` | Illustrative | Car Parking Sheds (reuses rooftop-fiber-shelters — no dedicated photo yet) |
-| `images/fiberglass-solutions/industrial-fiber-roofing.png` | Real | Industrial Fiber Roofing |
-| `images/fiberglass-solutions/fiberglass-domes.png` | Real | Fiberglass Domes |
-| `images/fiberglass-solutions/fiber-water-tank-covers.png` | Real | Fiber Water Tank Covers |
+| `images/fiberglass-solutions/rooftop-fiber-shelters.png` | Legacy | Rooftop Fiber Shelters |
+| `images/fiberglass-solutions/industrial-fiber-roofing.png` | Legacy | Industrial Fiber Roofing |
+| `images/fiberglass-solutions/fiberglass-domes.png` | Legacy | Fiberglass Domes |
+| `images/fiberglass-solutions/fiber-water-tank-covers.png` | Legacy | Fiber Water Tank Covers |
 
 ### Interior & Decorative
 | File | Type | Service |
 |------|------|---------|
-| `images/interior-decorative/window-blinds.png` | Real | Window Blinds |
-| `images/interior-decorative/window-blinds.png` | Illustrative | Decorative Wall Paneling (reuses window-blinds — no dedicated photo yet) |
+| `images/interior-decorative/window-blinds.png` | Legacy | Window Blinds |
+| `images/interior-decorative/window-blinds.png` | Illustrative | Decorative Wall Paneling (reuses window-blinds â€” no dedicated photo yet) |
 
 ### Advanced Solutions
 | File | Type | Service |
 |------|------|---------|
-| `images/advanced-solutions/spider-glazing-systems.png` | Real | Spider Glazing Systems |
-| `images/advanced-solutions/glass-skylights.png` | Real | Glass Skylights |
-| `images/advanced-solutions/automatic-sliding-doors.png` | Real | Automatic Sliding Doors |
-| `images/advanced-solutions/acp-cladding.png` | Real | ACP Cladding |
+| `images/advanced-solutions/spider-glazing-systems.png` | Legacy | Spider Glazing Systems |
+| `images/advanced-solutions/glass-skylights.png` | Legacy | Glass Skylights |
+| `images/advanced-solutions/automatic-sliding-doors.png` | Legacy | Automatic Sliding Doors |
+| `images/advanced-solutions/acp-cladding.png` | Legacy | ACP Cladding |
 
 ### Repair & Maintenance
 | File | Type | Service |
 |------|------|---------|
-| `images/repair-maintenance/door-closer-fixing.png` | Real | Door Closer Fixing |
-| `images/repair-maintenance/window-leakproofing.png` | Real | Window Leakproofing |
-| `images/repair-maintenance/glass-polishing.png` | Real | Glass Polishing |
-| `images/repair-maintenance/glass-polishing.png` | Illustrative | Emergency Glass Repair (reuses glass-polishing — no dedicated photo yet) |
-
----
-
-## Unused / legacy assets
-
-These sit in `/public` but are not referenced by `data.ts` or `config/`. Kept
-for potential future use; safe to delete if never wired up.
-
-| File | Note |
-|------|------|
-| `Aluminum-Sliding-Profile .jpg` | Referenced (product prod2). |
-| `Corporate-Office-Interiors .jpg` | Referenced (project p2). |
-
-_No stock/third-party imagery is used anywhere. If the owner later supplies
-dedicated photos for the four Illustrative services above, drop them into the
-matching `/images/<category>/` folder, update `data.ts`, and flip the rows to
-Real._
+| `images/repair-maintenance/door-closer-fixing.png` | Legacy | Door Closer Fixing |
+| `images/repair-maintenance/window-leakproofing.png` | Legacy | Window Leakproofing |
+| `images/repair-maintenance/glass-polishing.png` | Legacy | Glass Polishing |
 
 ---
 
 ## Brand identity (original vector artwork)
 
-Created in-house for Labbyak Glass & Aluminium — original SVG geometry, no stock
+Created in-house for Labbyak Glass & Aluminium â€” original SVG geometry, no stock
 or third-party source. Palette: charcoal `#0B1F2A`, glass blue `#55B6D2`,
 aluminium silver `#B8C2C8`. Raster favicons are generated from the mark by
 `scripts/generate-icons.mjs` (zero-dependency Node rasterizer, run at prebuild).
@@ -193,5 +171,5 @@ aluminium silver `#B8C2C8`. Raster favicons are generated from the mark by
 | `brand/labbyak-logo-dark.svg` | Original | One-colour charcoal (light backgrounds) |
 | `favicon.svg` | Original | SVG favicon (icon-only) |
 | `favicon.ico` `favicon-16x16.png` `favicon-32x32.png` | Generated | Browser tab icons |
-| `apple-touch-icon.png` | Generated | iOS home-screen icon (180×180) |
+| `apple-touch-icon.png` | Generated | iOS home-screen icon (180Ã—180) |
 | `android-chrome-192x192.png` `android-chrome-512x512.png` | Generated | PWA / manifest icons |

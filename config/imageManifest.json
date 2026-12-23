@@ -246,6 +246,78 @@
       735
     ]
   },
+  "/images/design/aluminium-doors.jpg": {
+    "base": "/images/design/optimized/aluminium-doors",
+    "widths": [
+      480,
+      768,
+      1200,
+      1536
+    ]
+  },
+  "/images/design/aluminium-sliding-windows.jpg": {
+    "base": "/images/design/optimized/aluminium-sliding-windows",
+    "widths": [
+      480,
+      768,
+      1200,
+      1536
+    ]
+  },
+  "/images/design/balcony-glass.jpg": {
+    "base": "/images/design/optimized/balcony-glass",
+    "widths": [
+      480,
+      768,
+      1200,
+      1536
+    ]
+  },
+  "/images/design/car-porch-canopy.jpg": {
+    "base": "/images/design/optimized/car-porch-canopy",
+    "widths": [
+      480,
+      768,
+      1200,
+      1536
+    ]
+  },
+  "/images/design/glass-replacement.jpg": {
+    "base": "/images/design/optimized/glass-replacement",
+    "widths": [
+      480,
+      768,
+      1200,
+      1536
+    ]
+  },
+  "/images/design/glass-shop-front.jpg": {
+    "base": "/images/design/optimized/glass-shop-front",
+    "widths": [
+      480,
+      768,
+      1200,
+      1536
+    ]
+  },
+  "/images/design/residential-glazing.jpg": {
+    "base": "/images/design/optimized/residential-glazing",
+    "widths": [
+      640,
+      960,
+      1280,
+      1672
+    ]
+  },
+  "/images/design/upvc-windows.jpg": {
+    "base": "/images/design/optimized/upvc-windows",
+    "widths": [
+      480,
+      768,
+      1200,
+      1536
+    ]
+  },
   "/images/fiberglass-solutions/fiber-water-tank-covers.png": {
     "base": "/images/fiberglass-solutions/optimized/fiber-water-tank-covers",
     "widths": [
