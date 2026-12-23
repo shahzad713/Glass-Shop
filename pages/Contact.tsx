@@ -196,7 +196,7 @@ export function Component() {
             ) : (
               <form method="post" action="/api/contact" onSubmit={handleSubmit} onInput={startAttempt} onChange={startAttempt} className="space-y-5" aria-busy={status === "submitting"}>
                 <h2 className="text-lg font-bold text-graphite-900">
-                  {house ? "Request a house quotation" : "Request a quotation"}
+                  {house ? "Request a house quotation" : commercial ? "Request a commercial quotation" : "Request a quotation"}
                 </h2>
 
                 <fieldset disabled={status === "submitting"} className="min-w-0 space-y-5">
@@ -216,7 +216,7 @@ export function Component() {
                     <select id="service" name="service" value={service} onChange={(event) => setService(event.target.value)} className="w-full rounded-xl border border-graphite-200 bg-surface px-2 py-3 text-graphite-900 sm:px-4">
                       <option value="">Choose a service (optional)</option>
                       <option value={houseService}>{houseService}</option>
-                      <option value={commercialService}>{commercialService}</option>
+                      <option value={commercialService}>Commercial project</option>
                       {servicePages.map((page) => <option key={page.slug} value={page.whatsappService}>{page.h1.replace(" in Lahore", "")}</option>)}
                       <option value="Other glass or aluminium work">Other glass or aluminium work</option>
                     </select>
@@ -271,7 +271,7 @@ export function Component() {
                   ) : (
                     <>
                       <Send className="h-4 w-4" aria-hidden="true" />
-                      {house ? "Request a house quotation" : "Send message"}
+                      {house ? "Request a house quotation" : commercial ? "Request a project quote" : "Send message"}
                     </>
                   )}
                 </button>

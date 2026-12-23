@@ -311,6 +311,14 @@ await test("production pages and enquiries", async (t) => {
       await page.getByText("Request a commercial quote", { exact: true }).click();
       await selected(commercialService);
       await page.waitForSelector("#boq-guidance");
+      await page.getByText("Request a commercial quotation", { exact: true }).waitFor();
+      assert.equal(await service.evaluate((el) => {
+        const ctx = document.createElement("canvas").getContext("2d");
+        const style = getComputedStyle(el);
+        ctx.font = style.fontSize + " " + style.fontFamily;
+        const room = el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 24;
+        return ctx.measureText(el.selectedOptions[0].textContent).width <= room;
+      }), true, "commercial label must fit at " + width + "px");
       await fits();
       await go(areasPath);
       const area = page.getByLabel("Area or society");
