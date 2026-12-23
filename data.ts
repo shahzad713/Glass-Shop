@@ -578,11 +578,32 @@ export const projects: ProjectItem[] = [
 // --- TEAM (6 Items) ---
 export const team: TeamMember[] = [
   {
+    id: "t1",
+    name: "Asif Munir",
+    role: "CEO & Founder",
+    bio: "Coordinates glass and aluminium projects, including commercial facade work.",
+    imageUrl: "/images/team/portraits/asif-munir.jpg",
+  },
+  {
+    id: "t2",
+    name: "Tanzeel Ahmad",
+    role: "Project Director",
+    bio: "Civil engineer specializing in structural glazing and high-rise installations in Bahria Town.",
+    imageUrl: "/images/team/portraits/tanzeel-ahmad.jpg",
+  },
+  {
     id: "t3",
     name: "Abrar Hussain",
     role: "Head of Fabrication",
     bio: "Works on aluminium and steel joinery, fabrication and fitting.",
     imageUrl: "/images/team/portraits/abrar-hussain.jpg",
+  },
+  {
+    id: "t4",
+    name: "Shahzad Munir",
+    role: "Interior Design Lead",
+    bio: "Creative visionary for decorative glass, wall paneling, and modern residential interiors.",
+    imageUrl: "/images/team/portraits/shahzad-munir.jpg",
   },
   {
     id: "t7",
@@ -595,27 +616,6 @@ export const team: TeamMember[] = [
     name: "Shakeel Ahmad",
     role: "Team Member",
     imageUrl: "/images/team/portraits/shakeel-ahmad.jpg",
-  },
-  {
-    id: "t4",
-    name: "Shahzad Munir",
-    role: "Interior Design Lead",
-    bio: "Creative visionary for decorative glass, wall paneling, and modern residential interiors.",
-    imageUrl: "/images/team/portraits/shahzad-munir.jpg",
-  },
-  {
-    id: "t2",
-    name: "Tanzeel Ahmad",
-    role: "Project Director",
-    bio: "Civil engineer specializing in structural glazing and high-rise installations in Bahria Town.",
-    imageUrl: "/images/team/portraits/tanzeel-ahmad.jpg",
-  },
-  {
-    id: "t1",
-    name: "Asif Munir",
-    role: "CEO & Founder",
-    bio: "Coordinates glass and aluminium projects, including commercial facade work.",
-    imageUrl: "/images/team/portraits/asif-munir.jpg",
   },
 ];
 

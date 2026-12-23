@@ -118,7 +118,7 @@ await test("production pages and enquiries", async (t) => {
   });
 
   await t.test("team portraits match the published order and labels on mobile and desktop", async () => {
-    const names = ["Abrar Hussain", "Yasir Munir", "Shakeel Ahmad", "Shahzad Munir", "Tanzeel Ahmad", "Asif Munir"];
+    const names = ["Asif Munir", "Tanzeel Ahmad", "Abrar Hussain", "Shahzad Munir", "Yasir Munir", "Shakeel Ahmad"];
     for (const width of [360, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/team");

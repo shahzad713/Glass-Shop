@@ -36,12 +36,12 @@ The backgrounds are illustrative. Keep the source photos out of the public site.
 
 | Portrait | Member |
 |---|---|
+| `asif-munir.jpg` | Asif Munir |
+| `tanzeel-ahmad.jpg` | Tanzeel Ahmad |
 | `abrar-hussain.jpg` | Abrar Hussain |
+| `shahzad-munir.jpg` | Shahzad Munir |
 | `yasir-munir.jpg` | Yasir Munir |
 | `shakeel-ahmad.jpg` | Shakeel Ahmad |
-| `shahzad-munir.jpg` | Shahzad Munir |
-| `tanzeel-ahmad.jpg` | Tanzeel Ahmad |
-| `asif-munir.jpg` | Asif Munir |
 
 Run `node scripts/optimize-images.mjs --team-only` to refresh the responsive
 images and manifest after replacing the portrait JPEGs.
